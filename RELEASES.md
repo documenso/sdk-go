@@ -99,3 +99,13 @@ Based on:
 - [go v0.6.0] .
 ### Releases
 - [Go v0.6.0] https://github.com/documenso/sdk-go/releases/tag/v0.6.0 - .
+
+## 2026-12-02 20:48:00
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.1 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.7.0] .
+### Releases
+- [Go v0.7.0] https://github.com/documenso/sdk-go/releases/tag/v0.7.0 - .
