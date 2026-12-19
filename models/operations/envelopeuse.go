@@ -100,7 +100,7 @@ type EnvelopeUsePayloadRecipient struct {
 	ID           float64               `json:"id"`
 	Email        EnvelopeUseEmailUnion `json:"email"`
 	Name         *string               `json:"name,omitempty"`
-	SigningOrder *float64              `json:"signingOrder,omitempty"`
+	SigningOrder *int64                `json:"signingOrder,omitempty"`
 }
 
 func (e *EnvelopeUsePayloadRecipient) GetID() float64 {
@@ -124,7 +124,7 @@ func (e *EnvelopeUsePayloadRecipient) GetName() *string {
 	return e.Name
 }
 
-func (e *EnvelopeUsePayloadRecipient) GetSigningOrder() *float64 {
+func (e *EnvelopeUsePayloadRecipient) GetSigningOrder() *int64 {
 	if e == nil {
 		return nil
 	}
@@ -792,12 +792,15 @@ const (
 	EnvelopeUseDateFormatYyyyMMddHhMmA            EnvelopeUseDateFormat = "yyyy-MM-dd hh:mm a"
 	EnvelopeUseDateFormatYyyyMMdd                 EnvelopeUseDateFormat = "yyyy-MM-dd"
 	EnvelopeUseDateFormatDdMmSlashYyyy            EnvelopeUseDateFormat = "dd/MM/yyyy"
+	EnvelopeUseDateFormatDdMmDashYyyy             EnvelopeUseDateFormat = "dd-MM-yyyy"
 	EnvelopeUseDateFormatMmDdSlashYyyy            EnvelopeUseDateFormat = "MM/dd/yyyy"
 	EnvelopeUseDateFormatYyMMdd                   EnvelopeUseDateFormat = "yy-MM-dd"
 	EnvelopeUseDateFormatMmmmDdCommaYyyy          EnvelopeUseDateFormat = "MMMM dd, yyyy"
 	EnvelopeUseDateFormatEeeeMmmmDdCommaYyyy      EnvelopeUseDateFormat = "EEEE, MMMM dd, yyyy"
 	EnvelopeUseDateFormatDdMmSlashYyyyHhMmA       EnvelopeUseDateFormat = "dd/MM/yyyy hh:mm a"
 	EnvelopeUseDateFormatDdMmSlashYyyyHHmm        EnvelopeUseDateFormat = "dd/MM/yyyy HH:mm"
+	EnvelopeUseDateFormatDdMmDashYyyyHhMmA        EnvelopeUseDateFormat = "dd-MM-yyyy hh:mm a"
+	EnvelopeUseDateFormatDdMmDashYyyyHHmm         EnvelopeUseDateFormat = "dd-MM-yyyy HH:mm"
 	EnvelopeUseDateFormatMmDdSlashYyyyHhMmA       EnvelopeUseDateFormat = "MM/dd/yyyy hh:mm a"
 	EnvelopeUseDateFormatMmDdSlashYyyyHHmm        EnvelopeUseDateFormat = "MM/dd/yyyy HH:mm"
 	EnvelopeUseDateFormatDdDotMmDotYyyy           EnvelopeUseDateFormat = "dd.MM.yyyy"
@@ -828,6 +831,8 @@ func (e *EnvelopeUseDateFormat) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "dd/MM/yyyy":
 		fallthrough
+	case "dd-MM-yyyy":
+		fallthrough
 	case "MM/dd/yyyy":
 		fallthrough
 	case "yy-MM-dd":
@@ -839,6 +844,10 @@ func (e *EnvelopeUseDateFormat) UnmarshalJSON(data []byte) error {
 	case "dd/MM/yyyy hh:mm a":
 		fallthrough
 	case "dd/MM/yyyy HH:mm":
+		fallthrough
+	case "dd-MM-yyyy hh:mm a":
+		fallthrough
+	case "dd-MM-yyyy HH:mm":
 		fallthrough
 	case "MM/dd/yyyy hh:mm a":
 		fallthrough
@@ -906,6 +915,8 @@ type EnvelopeUseEmailSettings struct {
 	DocumentCompleted       *bool `default:"true" json:"documentCompleted"`
 	DocumentDeleted         *bool `default:"true" json:"documentDeleted"`
 	OwnerDocumentCompleted  *bool `default:"true" json:"ownerDocumentCompleted"`
+	OwnerRecipientExpired   *bool `default:"true" json:"ownerRecipientExpired"`
+	OwnerDocumentCreated    *bool `default:"true" json:"ownerDocumentCreated"`
 }
 
 func (e EnvelopeUseEmailSettings) MarshalJSON() ([]byte, error) {
@@ -968,6 +979,20 @@ func (e *EnvelopeUseEmailSettings) GetOwnerDocumentCompleted() *bool {
 	return e.OwnerDocumentCompleted
 }
 
+func (e *EnvelopeUseEmailSettings) GetOwnerRecipientExpired() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerRecipientExpired
+}
+
+func (e *EnvelopeUseEmailSettings) GetOwnerDocumentCreated() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerDocumentCreated
+}
+
 type EnvelopeUseLanguage string
 
 const (
@@ -1021,20 +1046,168 @@ func (e *EnvelopeUseLanguage) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EnvelopeUseEnvelopeExpirationPeriod2 struct {
+	Disabled bool `json:"disabled"`
+}
+
+func (e EnvelopeUseEnvelopeExpirationPeriod2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeUseEnvelopeExpirationPeriod2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"disabled"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeUseEnvelopeExpirationPeriod2) GetDisabled() bool {
+	if e == nil {
+		return false
+	}
+	return e.Disabled
+}
+
+type EnvelopeUseUnit string
+
+const (
+	EnvelopeUseUnitDay   EnvelopeUseUnit = "day"
+	EnvelopeUseUnitWeek  EnvelopeUseUnit = "week"
+	EnvelopeUseUnitMonth EnvelopeUseUnit = "month"
+	EnvelopeUseUnitYear  EnvelopeUseUnit = "year"
+)
+
+func (e EnvelopeUseUnit) ToPointer() *EnvelopeUseUnit {
+	return &e
+}
+func (e *EnvelopeUseUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = EnvelopeUseUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeUseUnit: %v", v)
+	}
+}
+
+type EnvelopeUseEnvelopeExpirationPeriod1 struct {
+	Unit   EnvelopeUseUnit `json:"unit"`
+	Amount int64           `json:"amount"`
+}
+
+func (e EnvelopeUseEnvelopeExpirationPeriod1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeUseEnvelopeExpirationPeriod1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"unit", "amount"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeUseEnvelopeExpirationPeriod1) GetUnit() EnvelopeUseUnit {
+	if e == nil {
+		return EnvelopeUseUnit("")
+	}
+	return e.Unit
+}
+
+func (e *EnvelopeUseEnvelopeExpirationPeriod1) GetAmount() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+type EnvelopeUseEnvelopeExpirationPeriodUnionType string
+
+const (
+	EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod1 EnvelopeUseEnvelopeExpirationPeriodUnionType = "envelope_use_envelopeExpirationPeriod_1"
+	EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod2 EnvelopeUseEnvelopeExpirationPeriodUnionType = "envelope_use_envelopeExpirationPeriod_2"
+)
+
+type EnvelopeUseEnvelopeExpirationPeriodUnion struct {
+	EnvelopeUseEnvelopeExpirationPeriod1 *EnvelopeUseEnvelopeExpirationPeriod1 `queryParam:"inline" union:"member"`
+	EnvelopeUseEnvelopeExpirationPeriod2 *EnvelopeUseEnvelopeExpirationPeriod2 `queryParam:"inline" union:"member"`
+
+	Type EnvelopeUseEnvelopeExpirationPeriodUnionType
+}
+
+func CreateEnvelopeUseEnvelopeExpirationPeriodUnionEnvelopeUseEnvelopeExpirationPeriod1(envelopeUseEnvelopeExpirationPeriod1 EnvelopeUseEnvelopeExpirationPeriod1) EnvelopeUseEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod1
+
+	return EnvelopeUseEnvelopeExpirationPeriodUnion{
+		EnvelopeUseEnvelopeExpirationPeriod1: &envelopeUseEnvelopeExpirationPeriod1,
+		Type:                                 typ,
+	}
+}
+
+func CreateEnvelopeUseEnvelopeExpirationPeriodUnionEnvelopeUseEnvelopeExpirationPeriod2(envelopeUseEnvelopeExpirationPeriod2 EnvelopeUseEnvelopeExpirationPeriod2) EnvelopeUseEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod2
+
+	return EnvelopeUseEnvelopeExpirationPeriodUnion{
+		EnvelopeUseEnvelopeExpirationPeriod2: &envelopeUseEnvelopeExpirationPeriod2,
+		Type:                                 typ,
+	}
+}
+
+func (u *EnvelopeUseEnvelopeExpirationPeriodUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeUseEnvelopeExpirationPeriod1 EnvelopeUseEnvelopeExpirationPeriod1 = EnvelopeUseEnvelopeExpirationPeriod1{}
+	if err := utils.UnmarshalJSON(data, &envelopeUseEnvelopeExpirationPeriod1, "", true, nil); err == nil {
+		u.EnvelopeUseEnvelopeExpirationPeriod1 = &envelopeUseEnvelopeExpirationPeriod1
+		u.Type = EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod1
+		return nil
+	}
+
+	var envelopeUseEnvelopeExpirationPeriod2 EnvelopeUseEnvelopeExpirationPeriod2 = EnvelopeUseEnvelopeExpirationPeriod2{}
+	if err := utils.UnmarshalJSON(data, &envelopeUseEnvelopeExpirationPeriod2, "", true, nil); err == nil {
+		u.EnvelopeUseEnvelopeExpirationPeriod2 = &envelopeUseEnvelopeExpirationPeriod2
+		u.Type = EnvelopeUseEnvelopeExpirationPeriodUnionTypeEnvelopeUseEnvelopeExpirationPeriod2
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeUseEnvelopeExpirationPeriodUnion", string(data))
+}
+
+func (u EnvelopeUseEnvelopeExpirationPeriodUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeUseEnvelopeExpirationPeriod1 != nil {
+		return utils.MarshalJSON(u.EnvelopeUseEnvelopeExpirationPeriod1, "", true)
+	}
+
+	if u.EnvelopeUseEnvelopeExpirationPeriod2 != nil {
+		return utils.MarshalJSON(u.EnvelopeUseEnvelopeExpirationPeriod2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeUseEnvelopeExpirationPeriodUnion: all fields are null")
+}
+
 type EnvelopeUseOverride struct {
-	Title                  *string                        `json:"title,omitempty"`
-	Subject                *string                        `json:"subject,omitempty"`
-	Message                *string                        `json:"message,omitempty"`
-	Timezone               *string                        `json:"timezone,omitempty"`
-	DateFormat             *EnvelopeUseDateFormat         `json:"dateFormat,omitempty"`
-	RedirectURL            *string                        `json:"redirectUrl,omitempty"`
-	DistributionMethod     *EnvelopeUseDistributionMethod `json:"distributionMethod,omitempty"`
-	EmailSettings          *EnvelopeUseEmailSettings      `json:"emailSettings,omitempty"`
-	Language               *EnvelopeUseLanguage           `json:"language,omitempty"`
-	TypedSignatureEnabled  *bool                          `json:"typedSignatureEnabled,omitempty"`
-	UploadSignatureEnabled *bool                          `json:"uploadSignatureEnabled,omitempty"`
-	DrawSignatureEnabled   *bool                          `json:"drawSignatureEnabled,omitempty"`
-	AllowDictateNextSigner *bool                          `json:"allowDictateNextSigner,omitempty"`
+	Title                    *string                                   `json:"title,omitempty"`
+	Subject                  *string                                   `json:"subject,omitempty"`
+	Message                  *string                                   `json:"message,omitempty"`
+	Timezone                 *string                                   `json:"timezone,omitempty"`
+	DateFormat               *EnvelopeUseDateFormat                    `json:"dateFormat,omitempty"`
+	RedirectURL              *string                                   `json:"redirectUrl,omitempty"`
+	DistributionMethod       *EnvelopeUseDistributionMethod            `json:"distributionMethod,omitempty"`
+	EmailSettings            *EnvelopeUseEmailSettings                 `json:"emailSettings,omitempty"`
+	Language                 *EnvelopeUseLanguage                      `json:"language,omitempty"`
+	TypedSignatureEnabled    *bool                                     `json:"typedSignatureEnabled,omitempty"`
+	UploadSignatureEnabled   *bool                                     `json:"uploadSignatureEnabled,omitempty"`
+	DrawSignatureEnabled     *bool                                     `json:"drawSignatureEnabled,omitempty"`
+	AllowDictateNextSigner   *bool                                     `json:"allowDictateNextSigner,omitempty"`
+	EnvelopeExpirationPeriod *EnvelopeUseEnvelopeExpirationPeriodUnion `json:"envelopeExpirationPeriod,omitempty"`
 }
 
 func (e *EnvelopeUseOverride) GetTitle() *string {
@@ -1126,6 +1299,13 @@ func (e *EnvelopeUseOverride) GetAllowDictateNextSigner() *bool {
 		return nil
 	}
 	return e.AllowDictateNextSigner
+}
+
+func (e *EnvelopeUseOverride) GetEnvelopeExpirationPeriod() *EnvelopeUseEnvelopeExpirationPeriodUnion {
+	if e == nil {
+		return nil
+	}
+	return e.EnvelopeExpirationPeriod
 }
 
 type EnvelopeUseTypeLink string
@@ -1279,12 +1459,24 @@ type EnvelopeUsePayload struct {
 	ExternalID         *string                          `json:"externalId,omitempty"`
 	Recipients         []EnvelopeUsePayloadRecipient    `json:"recipients,omitempty"`
 	DistributeDocument *bool                            `json:"distributeDocument,omitempty"`
+	IncludeContents    *bool                            `default:"true" json:"includeContents"`
 	CustomDocumentData []EnvelopeUseCustomDocumentDatum `json:"customDocumentData,omitempty"`
 	FolderID           *string                          `json:"folderId,omitempty"`
 	PrefillFields      []EnvelopeUsePrefillFieldUnion   `json:"prefillFields,omitempty"`
 	Override           *EnvelopeUseOverride             `json:"override,omitempty"`
 	Attachments        []EnvelopeUseAttachment          `json:"attachments,omitempty"`
 	FormValues         map[string]EnvelopeUseFormValues `json:"formValues,omitempty"`
+}
+
+func (e EnvelopeUsePayload) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeUsePayload) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (e *EnvelopeUsePayload) GetEnvelopeID() string {
@@ -1313,6 +1505,13 @@ func (e *EnvelopeUsePayload) GetDistributeDocument() *bool {
 		return nil
 	}
 	return e.DistributeDocument
+}
+
+func (e *EnvelopeUsePayload) GetIncludeContents() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IncludeContents
 }
 
 func (e *EnvelopeUsePayload) GetCustomDocumentData() []EnvelopeUseCustomDocumentDatum {

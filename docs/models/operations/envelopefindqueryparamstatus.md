@@ -11,3 +11,4 @@ Filter envelopes by the current status.
 | `EnvelopeFindQueryParamStatusPending`   | PENDING                                 |
 | `EnvelopeFindQueryParamStatusCompleted` | COMPLETED                               |
 | `EnvelopeFindQueryParamStatusRejected`  | REJECTED                                |
+| `EnvelopeFindQueryParamStatusCancelled` | CANCELLED                               |

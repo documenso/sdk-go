@@ -9,3 +9,4 @@
 | `EnvelopeFindDataStatusPending`   | PENDING                           |
 | `EnvelopeFindDataStatusCompleted` | COMPLETED                         |
 | `EnvelopeFindDataStatusRejected`  | REJECTED                          |
+| `EnvelopeFindDataStatusCancelled` | CANCELLED                         |
