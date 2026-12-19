@@ -9,3 +9,4 @@
 | `DocumentGetStatusPending`   | PENDING                      |
 | `DocumentGetStatusCompleted` | COMPLETED                    |
 | `DocumentGetStatusRejected`  | REJECTED                     |
+| `DocumentGetStatusCancelled` | CANCELLED                    |

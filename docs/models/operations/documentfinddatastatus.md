@@ -9,3 +9,4 @@
 | `DocumentFindDataStatusPending`   | PENDING                           |
 | `DocumentFindDataStatusCompleted` | COMPLETED                         |
 | `DocumentFindDataStatusRejected`  | REJECTED                          |
+| `DocumentFindDataStatusCancelled` | CANCELLED                         |

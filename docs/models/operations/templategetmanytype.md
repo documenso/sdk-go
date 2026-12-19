@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                         | Value                        |
-| ---------------------------- | ---------------------------- |
-| `TemplateGetManyTypePublic`  | PUBLIC                       |
-| `TemplateGetManyTypePrivate` | PRIVATE                      |
+| Name                              | Value                             |
+| --------------------------------- | --------------------------------- |
+| `TemplateGetManyTypePublic`       | PUBLIC                            |
+| `TemplateGetManyTypePrivate`      | PRIVATE                           |
+| `TemplateGetManyTypeOrganisation` | ORGANISATION                      |

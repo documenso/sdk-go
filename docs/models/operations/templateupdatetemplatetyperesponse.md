@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                                        | Value                                       |
-| ------------------------------------------- | ------------------------------------------- |
-| `TemplateUpdateTemplateTypeResponsePublic`  | PUBLIC                                      |
-| `TemplateUpdateTemplateTypeResponsePrivate` | PRIVATE                                     |
+| Name                                             | Value                                            |
+| ------------------------------------------------ | ------------------------------------------------ |
+| `TemplateUpdateTemplateTypeResponsePublic`       | PUBLIC                                           |
+| `TemplateUpdateTemplateTypeResponsePrivate`      | PRIVATE                                          |
+| `TemplateUpdateTemplateTypeResponseOrganisation` | ORGANISATION                                     |
