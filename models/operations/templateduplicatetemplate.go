@@ -23,8 +23,9 @@ func (t *TemplateDuplicateTemplateRequest) GetTemplateID() float64 {
 type TemplateDuplicateTemplateType string
 
 const (
-	TemplateDuplicateTemplateTypePublic  TemplateDuplicateTemplateType = "PUBLIC"
-	TemplateDuplicateTemplateTypePrivate TemplateDuplicateTemplateType = "PRIVATE"
+	TemplateDuplicateTemplateTypePublic       TemplateDuplicateTemplateType = "PUBLIC"
+	TemplateDuplicateTemplateTypePrivate      TemplateDuplicateTemplateType = "PRIVATE"
+	TemplateDuplicateTemplateTypeOrganisation TemplateDuplicateTemplateType = "ORGANISATION"
 )
 
 func (e TemplateDuplicateTemplateType) ToPointer() *TemplateDuplicateTemplateType {
@@ -39,6 +40,8 @@ func (e *TemplateDuplicateTemplateType) UnmarshalJSON(data []byte) error {
 	case "PUBLIC":
 		fallthrough
 	case "PRIVATE":
+		fallthrough
+	case "ORGANISATION":
 		*e = TemplateDuplicateTemplateType(v)
 		return nil
 	default:
@@ -78,8 +81,9 @@ func (e *TemplateDuplicateTemplateVisibility) UnmarshalJSON(data []byte) error {
 type TemplateDuplicateTemplateGlobalAccessAuth string
 
 const (
-	TemplateDuplicateTemplateGlobalAccessAuthAccount       TemplateDuplicateTemplateGlobalAccessAuth = "ACCOUNT"
-	TemplateDuplicateTemplateGlobalAccessAuthTwoFactorAuth TemplateDuplicateTemplateGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	TemplateDuplicateTemplateGlobalAccessAuthAccount               TemplateDuplicateTemplateGlobalAccessAuth = "ACCOUNT"
+	TemplateDuplicateTemplateGlobalAccessAuthTwoFactorAuth         TemplateDuplicateTemplateGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	TemplateDuplicateTemplateGlobalAccessAuthExternalTwoFactorAuth TemplateDuplicateTemplateGlobalAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e TemplateDuplicateTemplateGlobalAccessAuth) ToPointer() *TemplateDuplicateTemplateGlobalAccessAuth {
@@ -94,6 +98,8 @@ func (e *TemplateDuplicateTemplateGlobalAccessAuth) UnmarshalJSON(data []byte) e
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = TemplateDuplicateTemplateGlobalAccessAuth(v)
 		return nil
 	default:

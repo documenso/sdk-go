@@ -9,3 +9,4 @@
 | `DocumentDistributeStatusPending`   | PENDING                             |
 | `DocumentDistributeStatusCompleted` | COMPLETED                           |
 | `DocumentDistributeStatusRejected`  | REJECTED                            |
+| `DocumentDistributeStatusCancelled` | CANCELLED                           |

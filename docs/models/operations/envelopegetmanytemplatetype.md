@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                                 | Value                                |
-| ------------------------------------ | ------------------------------------ |
-| `EnvelopeGetManyTemplateTypePublic`  | PUBLIC                               |
-| `EnvelopeGetManyTemplateTypePrivate` | PRIVATE                              |
+| Name                                      | Value                                     |
+| ----------------------------------------- | ----------------------------------------- |
+| `EnvelopeGetManyTemplateTypePublic`       | PUBLIC                                    |
+| `EnvelopeGetManyTemplateTypePrivate`      | PRIVATE                                   |
+| `EnvelopeGetManyTemplateTypeOrganisation` | ORGANISATION                              |

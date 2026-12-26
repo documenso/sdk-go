@@ -9,3 +9,4 @@
 | `EnvelopeGetManyStatusPending`   | PENDING                          |
 | `EnvelopeGetManyStatusCompleted` | COMPLETED                        |
 | `EnvelopeGetManyStatusRejected`  | REJECTED                         |
+| `EnvelopeGetManyStatusCancelled` | CANCELLED                        |

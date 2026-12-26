@@ -1,0 +1,17 @@
+# TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponseUnion
+
+
+## Supported Types
+
+### TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse1
+
+```go
+templateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponseUnion := operations.CreateTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponseUnionTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse1(operations.TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse1{/* values here */})
+```
+
+### TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse2
+
+```go
+templateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponseUnion := operations.CreateTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponseUnionTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse2(operations.TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodResponse2{/* values here */})
+```
+

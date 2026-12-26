@@ -51,15 +51,16 @@ func Pointer[T any](v T) *T { return &v }
 //
 // This API provides access to our system, which you can use to integrate applications, automate workflows, or build custom tools.
 type Documenso struct {
-	SDKVersion string
-	Envelopes  *Envelopes
-	Envelope   *Envelope
-	Documents  *Documents
-	Document   *Document
-	Templates  *Templates
-	Folders    *Folders
-	Template   *Template
-	Embedding  *Embedding
+	SDKVersion         string
+	Envelopes          *Envelopes
+	EnvelopeRecipients *EnvelopeRecipients
+	Envelope           *Envelope
+	Documents          *Documents
+	Document           *Document
+	Templates          *Templates
+	Folders            *Folders
+	Template           *Template
+	Embedding          *Embedding
 
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
@@ -136,9 +137,9 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *Documenso {
 	sdk := &Documenso{
-		SDKVersion: "0.6.0",
+		SDKVersion: "0.6.1",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 0.6.0 2.811.4 1.0.0 github.com/documenso/sdk-go",
+			UserAgent:  "speakeasy-sdk/go 0.6.1 2.811.4 1.0.0 github.com/documenso/sdk-go",
 			ServerList: ServerList,
 		},
 		hooks: hooks.New(),
@@ -167,6 +168,7 @@ func New(opts ...SDKOption) *Documenso {
 	}
 
 	sdk.Envelopes = newEnvelopes(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.EnvelopeRecipients = newEnvelopeRecipients(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Envelope = newEnvelope(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Documents = newDocuments(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Document = newDocument(sdk, sdk.sdkConfiguration, sdk.hooks)

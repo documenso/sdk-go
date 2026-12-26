@@ -46,8 +46,9 @@ func (e *RecipientCreateTemplateRecipientRoleRequest) UnmarshalJSON(data []byte)
 type RecipientCreateTemplateRecipientAccessAuthRequest string
 
 const (
-	RecipientCreateTemplateRecipientAccessAuthRequestAccount       RecipientCreateTemplateRecipientAccessAuthRequest = "ACCOUNT"
-	RecipientCreateTemplateRecipientAccessAuthRequestTwoFactorAuth RecipientCreateTemplateRecipientAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientCreateTemplateRecipientAccessAuthRequestAccount               RecipientCreateTemplateRecipientAccessAuthRequest = "ACCOUNT"
+	RecipientCreateTemplateRecipientAccessAuthRequestTwoFactorAuth         RecipientCreateTemplateRecipientAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientCreateTemplateRecipientAccessAuthRequestExternalTwoFactorAuth RecipientCreateTemplateRecipientAccessAuthRequest = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientCreateTemplateRecipientAccessAuthRequest) ToPointer() *RecipientCreateTemplateRecipientAccessAuthRequest {
@@ -62,6 +63,8 @@ func (e *RecipientCreateTemplateRecipientAccessAuthRequest) UnmarshalJSON(data [
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientCreateTemplateRecipientAccessAuthRequest(v)
 		return nil
 	default:
@@ -108,7 +111,7 @@ type RecipientCreateTemplateRecipientRecipient struct {
 	Email        string                                              `json:"email"`
 	Name         string                                              `json:"name"`
 	Role         RecipientCreateTemplateRecipientRoleRequest         `json:"role"`
-	SigningOrder *float64                                            `json:"signingOrder,omitempty"`
+	SigningOrder *int64                                              `json:"signingOrder,omitempty"`
 	AccessAuth   []RecipientCreateTemplateRecipientAccessAuthRequest `json:"accessAuth,omitempty"`
 	ActionAuth   []RecipientCreateTemplateRecipientActionAuthRequest `json:"actionAuth,omitempty"`
 }
@@ -134,7 +137,7 @@ func (r *RecipientCreateTemplateRecipientRecipient) GetRole() RecipientCreateTem
 	return r.Role
 }
 
-func (r *RecipientCreateTemplateRecipientRecipient) GetSigningOrder() *float64 {
+func (r *RecipientCreateTemplateRecipientRecipient) GetSigningOrder() *int64 {
 	if r == nil {
 		return nil
 	}
@@ -293,8 +296,9 @@ func (e *RecipientCreateTemplateRecipientSendStatus) UnmarshalJSON(data []byte) 
 type RecipientCreateTemplateRecipientAuthOptionsAccessAuth string
 
 const (
-	RecipientCreateTemplateRecipientAuthOptionsAccessAuthAccount       RecipientCreateTemplateRecipientAuthOptionsAccessAuth = "ACCOUNT"
-	RecipientCreateTemplateRecipientAuthOptionsAccessAuthTwoFactorAuth RecipientCreateTemplateRecipientAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientCreateTemplateRecipientAuthOptionsAccessAuthAccount               RecipientCreateTemplateRecipientAuthOptionsAccessAuth = "ACCOUNT"
+	RecipientCreateTemplateRecipientAuthOptionsAccessAuthTwoFactorAuth         RecipientCreateTemplateRecipientAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientCreateTemplateRecipientAuthOptionsAccessAuthExternalTwoFactorAuth RecipientCreateTemplateRecipientAuthOptionsAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientCreateTemplateRecipientAuthOptionsAccessAuth) ToPointer() *RecipientCreateTemplateRecipientAuthOptionsAccessAuth {
@@ -309,6 +313,8 @@ func (e *RecipientCreateTemplateRecipientAuthOptionsAccessAuth) UnmarshalJSON(da
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientCreateTemplateRecipientAuthOptionsAccessAuth(v)
 		return nil
 	default:
@@ -372,23 +378,25 @@ func (r *RecipientCreateTemplateRecipientAuthOptions) GetActionAuth() []Recipien
 
 // RecipientCreateTemplateRecipientResponseBody - Successful response
 type RecipientCreateTemplateRecipientResponseBody struct {
-	EnvelopeID        string                                        `json:"envelopeId"`
-	Role              RecipientCreateTemplateRecipientRoleResponse  `json:"role"`
-	ReadStatus        RecipientCreateTemplateRecipientReadStatus    `json:"readStatus"`
-	SigningStatus     RecipientCreateTemplateRecipientSigningStatus `json:"signingStatus"`
-	SendStatus        RecipientCreateTemplateRecipientSendStatus    `json:"sendStatus"`
-	ID                float64                                       `json:"id"`
-	Email             string                                        `json:"email"`
-	Name              string                                        `json:"name"`
-	Token             string                                        `json:"token"`
-	DocumentDeletedAt *string                                       `json:"documentDeletedAt"`
-	Expired           *string                                       `json:"expired"`
-	SignedAt          *string                                       `json:"signedAt"`
-	AuthOptions       *RecipientCreateTemplateRecipientAuthOptions  `json:"authOptions"`
-	SigningOrder      *float64                                      `json:"signingOrder"`
-	RejectionReason   *string                                       `json:"rejectionReason"`
-	DocumentID        *float64                                      `json:"documentId,omitempty"`
-	TemplateID        *float64                                      `json:"templateId,omitempty"`
+	EnvelopeID           string                                        `json:"envelopeId"`
+	Role                 RecipientCreateTemplateRecipientRoleResponse  `json:"role"`
+	ReadStatus           RecipientCreateTemplateRecipientReadStatus    `json:"readStatus"`
+	SigningStatus        RecipientCreateTemplateRecipientSigningStatus `json:"signingStatus"`
+	SendStatus           RecipientCreateTemplateRecipientSendStatus    `json:"sendStatus"`
+	ID                   float64                                       `json:"id"`
+	Email                string                                        `json:"email"`
+	Name                 string                                        `json:"name"`
+	Token                string                                        `json:"token"`
+	DocumentDeletedAt    *string                                       `json:"documentDeletedAt"`
+	Expired              *string                                       `json:"expired"`
+	ExpiresAt            *string                                       `json:"expiresAt"`
+	ExpirationNotifiedAt *string                                       `json:"expirationNotifiedAt"`
+	SignedAt             *string                                       `json:"signedAt"`
+	AuthOptions          *RecipientCreateTemplateRecipientAuthOptions  `json:"authOptions"`
+	SigningOrder         *float64                                      `json:"signingOrder"`
+	RejectionReason      *string                                       `json:"rejectionReason"`
+	DocumentID           *float64                                      `json:"documentId,omitempty"`
+	TemplateID           *float64                                      `json:"templateId,omitempty"`
 }
 
 func (r *RecipientCreateTemplateRecipientResponseBody) GetEnvelopeID() string {
@@ -466,6 +474,20 @@ func (r *RecipientCreateTemplateRecipientResponseBody) GetExpired() *string {
 		return nil
 	}
 	return r.Expired
+}
+
+func (r *RecipientCreateTemplateRecipientResponseBody) GetExpiresAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpiresAt
+}
+
+func (r *RecipientCreateTemplateRecipientResponseBody) GetExpirationNotifiedAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpirationNotifiedAt
 }
 
 func (r *RecipientCreateTemplateRecipientResponseBody) GetSignedAt() *string {

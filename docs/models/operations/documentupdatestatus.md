@@ -9,3 +9,4 @@
 | `DocumentUpdateStatusPending`   | PENDING                         |
 | `DocumentUpdateStatusCompleted` | COMPLETED                       |
 | `DocumentUpdateStatusRejected`  | REJECTED                        |
+| `DocumentUpdateStatusCancelled` | CANCELLED                       |

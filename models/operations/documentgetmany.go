@@ -57,6 +57,7 @@ const (
 	DocumentGetManyStatusPending   DocumentGetManyStatus = "PENDING"
 	DocumentGetManyStatusCompleted DocumentGetManyStatus = "COMPLETED"
 	DocumentGetManyStatusRejected  DocumentGetManyStatus = "REJECTED"
+	DocumentGetManyStatusCancelled DocumentGetManyStatus = "CANCELLED"
 )
 
 func (e DocumentGetManyStatus) ToPointer() *DocumentGetManyStatus {
@@ -75,6 +76,8 @@ func (e *DocumentGetManyStatus) UnmarshalJSON(data []byte) error {
 	case "COMPLETED":
 		fallthrough
 	case "REJECTED":
+		fallthrough
+	case "CANCELLED":
 		*e = DocumentGetManyStatus(v)
 		return nil
 	default:
@@ -114,8 +117,9 @@ func (e *DocumentGetManySource) UnmarshalJSON(data []byte) error {
 type DocumentGetManyGlobalAccessAuth string
 
 const (
-	DocumentGetManyGlobalAccessAuthAccount       DocumentGetManyGlobalAccessAuth = "ACCOUNT"
-	DocumentGetManyGlobalAccessAuthTwoFactorAuth DocumentGetManyGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	DocumentGetManyGlobalAccessAuthAccount               DocumentGetManyGlobalAccessAuth = "ACCOUNT"
+	DocumentGetManyGlobalAccessAuthTwoFactorAuth         DocumentGetManyGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	DocumentGetManyGlobalAccessAuthExternalTwoFactorAuth DocumentGetManyGlobalAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e DocumentGetManyGlobalAccessAuth) ToPointer() *DocumentGetManyGlobalAccessAuth {
@@ -130,6 +134,8 @@ func (e *DocumentGetManyGlobalAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = DocumentGetManyGlobalAccessAuth(v)
 		return nil
 	default:
@@ -419,8 +425,9 @@ func (e *DocumentGetManySendStatus) UnmarshalJSON(data []byte) error {
 type DocumentGetManyAccessAuth string
 
 const (
-	DocumentGetManyAccessAuthAccount       DocumentGetManyAccessAuth = "ACCOUNT"
-	DocumentGetManyAccessAuthTwoFactorAuth DocumentGetManyAccessAuth = "TWO_FACTOR_AUTH"
+	DocumentGetManyAccessAuthAccount               DocumentGetManyAccessAuth = "ACCOUNT"
+	DocumentGetManyAccessAuthTwoFactorAuth         DocumentGetManyAccessAuth = "TWO_FACTOR_AUTH"
+	DocumentGetManyAccessAuthExternalTwoFactorAuth DocumentGetManyAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e DocumentGetManyAccessAuth) ToPointer() *DocumentGetManyAccessAuth {
@@ -435,6 +442,8 @@ func (e *DocumentGetManyAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = DocumentGetManyAccessAuth(v)
 		return nil
 	default:
@@ -497,23 +506,25 @@ func (d *DocumentGetManyRecipientAuthOptions) GetActionAuth() []DocumentGetManyA
 }
 
 type DocumentGetManyRecipient struct {
-	EnvelopeID        string                               `json:"envelopeId"`
-	Role              DocumentGetManyRole                  `json:"role"`
-	ReadStatus        DocumentGetManyReadStatus            `json:"readStatus"`
-	SigningStatus     DocumentGetManySigningStatus         `json:"signingStatus"`
-	SendStatus        DocumentGetManySendStatus            `json:"sendStatus"`
-	ID                float64                              `json:"id"`
-	Email             string                               `json:"email"`
-	Name              string                               `json:"name"`
-	Token             string                               `json:"token"`
-	DocumentDeletedAt *string                              `json:"documentDeletedAt"`
-	Expired           *string                              `json:"expired"`
-	SignedAt          *string                              `json:"signedAt"`
-	AuthOptions       *DocumentGetManyRecipientAuthOptions `json:"authOptions"`
-	SigningOrder      *float64                             `json:"signingOrder"`
-	RejectionReason   *string                              `json:"rejectionReason"`
-	DocumentID        *float64                             `json:"documentId,omitempty"`
-	TemplateID        *float64                             `json:"templateId,omitempty"`
+	EnvelopeID           string                               `json:"envelopeId"`
+	Role                 DocumentGetManyRole                  `json:"role"`
+	ReadStatus           DocumentGetManyReadStatus            `json:"readStatus"`
+	SigningStatus        DocumentGetManySigningStatus         `json:"signingStatus"`
+	SendStatus           DocumentGetManySendStatus            `json:"sendStatus"`
+	ID                   float64                              `json:"id"`
+	Email                string                               `json:"email"`
+	Name                 string                               `json:"name"`
+	Token                string                               `json:"token"`
+	DocumentDeletedAt    *string                              `json:"documentDeletedAt"`
+	Expired              *string                              `json:"expired"`
+	ExpiresAt            *string                              `json:"expiresAt"`
+	ExpirationNotifiedAt *string                              `json:"expirationNotifiedAt"`
+	SignedAt             *string                              `json:"signedAt"`
+	AuthOptions          *DocumentGetManyRecipientAuthOptions `json:"authOptions"`
+	SigningOrder         *float64                             `json:"signingOrder"`
+	RejectionReason      *string                              `json:"rejectionReason"`
+	DocumentID           *float64                             `json:"documentId,omitempty"`
+	TemplateID           *float64                             `json:"templateId,omitempty"`
 }
 
 func (d *DocumentGetManyRecipient) GetEnvelopeID() string {
@@ -591,6 +602,20 @@ func (d *DocumentGetManyRecipient) GetExpired() *string {
 		return nil
 	}
 	return d.Expired
+}
+
+func (d *DocumentGetManyRecipient) GetExpiresAt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ExpiresAt
+}
+
+func (d *DocumentGetManyRecipient) GetExpirationNotifiedAt() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ExpirationNotifiedAt
 }
 
 func (d *DocumentGetManyRecipient) GetSignedAt() *string {

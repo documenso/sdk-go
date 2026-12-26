@@ -39,7 +39,9 @@ func newTemplates(rootSDK *Documenso, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // Find templates
-// Find templates based on a search criteria
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Find templates based on a search criteria
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Find(ctx context.Context, request operations.TemplateFindTemplatesRequest, opts ...operations.Option) (*operations.TemplateFindTemplatesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -373,6 +375,9 @@ func (s *Templates) Find(ctx context.Context, request operations.TemplateFindTem
 }
 
 // Get template
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Get(ctx context.Context, templateID float64, opts ...operations.Option) (*operations.TemplateGetTemplateByIDResponse, error) {
 	request := operations.TemplateGetTemplateByIDRequest{
 		TemplateID: templateID,
@@ -706,7 +711,9 @@ func (s *Templates) Get(ctx context.Context, templateID float64, opts ...operati
 }
 
 // Create template
-// Create a new template
+// Create a new template. Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Create(ctx context.Context, request operations.TemplateCreateTemplateRequest, opts ...operations.Option) (*operations.TemplateCreateTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1018,6 +1025,9 @@ func (s *Templates) Create(ctx context.Context, request operations.TemplateCreat
 }
 
 // Update template
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Update(ctx context.Context, request operations.TemplateUpdateTemplateRequest, opts ...operations.Option) (*operations.TemplateUpdateTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1329,6 +1339,9 @@ func (s *Templates) Update(ctx context.Context, request operations.TemplateUpdat
 }
 
 // Duplicate template
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Duplicate(ctx context.Context, request operations.TemplateDuplicateTemplateRequest, opts ...operations.Option) (*operations.TemplateDuplicateTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1640,6 +1653,9 @@ func (s *Templates) Duplicate(ctx context.Context, request operations.TemplateDu
 }
 
 // Delete template
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Delete(ctx context.Context, request operations.TemplateDeleteTemplateRequest, opts ...operations.Option) (*operations.TemplateDeleteTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1951,7 +1967,9 @@ func (s *Templates) Delete(ctx context.Context, request operations.TemplateDelet
 }
 
 // Use template
-// Use the template to create a document
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Use the template to create a document
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Templates) Use(ctx context.Context, request operations.TemplateCreateDocumentFromTemplateRequest, opts ...operations.Option) (*operations.TemplateCreateDocumentFromTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
