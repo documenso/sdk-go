@@ -12,3 +12,5 @@
 | `DocumentCompleted`       | **bool*                   | :heavy_minus_sign:        | N/A                       |
 | `DocumentDeleted`         | **bool*                   | :heavy_minus_sign:        | N/A                       |
 | `OwnerDocumentCompleted`  | **bool*                   | :heavy_minus_sign:        | N/A                       |
+| `OwnerRecipientExpired`   | **bool*                   | :heavy_minus_sign:        | N/A                       |
+| `OwnerDocumentCreated`    | **bool*                   | :heavy_minus_sign:        | N/A                       |

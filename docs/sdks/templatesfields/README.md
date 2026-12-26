@@ -1,19 +1,24 @@
-# Templates.Fields
+# ~~Templates.Fields~~
+
+> [!WARNING]
+> This SDK is **DEPRECATED**
 
 ## Overview
 
 ### Available Operations
 
-* [Create](#create) - Create template field
-* [Get](#get) - Get template field
-* [CreateMany](#createmany) - Create template fields
-* [Update](#update) - Update template field
-* [UpdateMany](#updatemany) - Update template fields
-* [Delete](#delete) - Delete template field
+* [~~Create~~](#create) - Create template field :warning: **Deprecated**
+* [~~Get~~](#get) - Get template field :warning: **Deprecated**
+* [~~CreateMany~~](#createmany) - Create template fields :warning: **Deprecated**
+* [~~Update~~](#update) - Update template field :warning: **Deprecated**
+* [~~UpdateMany~~](#updatemany) - Update template fields :warning: **Deprecated**
+* [~~Delete~~](#delete) - Delete template field :warning: **Deprecated**
 
-## Create
+## ~~Create~~
 
-Create a single field for a template.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Create a single field for a template.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -81,9 +86,11 @@ func main() {
 | apierrors.FieldCreateTemplateFieldInternalServerError | 500                                                   | application/json                                      |
 | apierrors.APIError                                    | 4XX, 5XX                                              | \*/\*                                                 |
 
-## Get
+## ~~Get~~
 
-Returns a single field. If you want to retrieve all the fields for a template, use the "Get Template" endpoint.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Returns a single field. If you want to retrieve all the fields for a template, use the "Get Template" endpoint.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -138,9 +145,11 @@ func main() {
 | apierrors.FieldGetTemplateFieldInternalServerError | 500                                                | application/json                                   |
 | apierrors.APIError                                 | 4XX, 5XX                                           | \*/\*                                              |
 
-## CreateMany
+## ~~CreateMany~~
 
-Create multiple fields for a template.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Create multiple fields for a template.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -210,9 +219,11 @@ func main() {
 | apierrors.FieldCreateTemplateFieldsInternalServerError | 500                                                    | application/json                                       |
 | apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
 
-## Update
+## ~~Update~~
 
-Update a single field for a template.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Update a single field for a template.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -275,9 +286,11 @@ func main() {
 | apierrors.FieldUpdateTemplateFieldInternalServerError | 500                                                   | application/json                                      |
 | apierrors.APIError                                    | 4XX, 5XX                                              | \*/\*                                                 |
 
-## UpdateMany
+## ~~UpdateMany~~
 
-Update multiple fields for a template.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Update multiple fields for a template.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -342,9 +355,11 @@ func main() {
 | apierrors.FieldUpdateTemplateFieldsInternalServerError | 500                                                    | application/json                                       |
 | apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
 
-## Delete
+## ~~Delete~~
 
-Delete template field
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 

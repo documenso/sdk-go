@@ -68,8 +68,9 @@ func (e *EnvelopeCreateVisibility) UnmarshalJSON(data []byte) error {
 type EnvelopeCreateGlobalAccessAuth string
 
 const (
-	EnvelopeCreateGlobalAccessAuthAccount       EnvelopeCreateGlobalAccessAuth = "ACCOUNT"
-	EnvelopeCreateGlobalAccessAuthTwoFactorAuth EnvelopeCreateGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeCreateGlobalAccessAuthAccount               EnvelopeCreateGlobalAccessAuth = "ACCOUNT"
+	EnvelopeCreateGlobalAccessAuthTwoFactorAuth         EnvelopeCreateGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeCreateGlobalAccessAuthExternalTwoFactorAuth EnvelopeCreateGlobalAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeCreateGlobalAccessAuth) ToPointer() *EnvelopeCreateGlobalAccessAuth {
@@ -84,6 +85,8 @@ func (e *EnvelopeCreateGlobalAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeCreateGlobalAccessAuth(v)
 		return nil
 	default:
@@ -332,8 +335,9 @@ func (e *EnvelopeCreateRole) UnmarshalJSON(data []byte) error {
 type EnvelopeCreateAccessAuth string
 
 const (
-	EnvelopeCreateAccessAuthAccount       EnvelopeCreateAccessAuth = "ACCOUNT"
-	EnvelopeCreateAccessAuthTwoFactorAuth EnvelopeCreateAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeCreateAccessAuthAccount               EnvelopeCreateAccessAuth = "ACCOUNT"
+	EnvelopeCreateAccessAuthTwoFactorAuth         EnvelopeCreateAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeCreateAccessAuthExternalTwoFactorAuth EnvelopeCreateAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeCreateAccessAuth) ToPointer() *EnvelopeCreateAccessAuth {
@@ -348,6 +352,8 @@ func (e *EnvelopeCreateAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeCreateAccessAuth(v)
 		return nil
 	default:
@@ -413,6 +419,38 @@ func (e *EnvelopeCreateTypeDropdown1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EnvelopeCreateOverflowDropdown string
+
+const (
+	EnvelopeCreateOverflowDropdownAuto       EnvelopeCreateOverflowDropdown = "auto"
+	EnvelopeCreateOverflowDropdownHorizontal EnvelopeCreateOverflowDropdown = "horizontal"
+	EnvelopeCreateOverflowDropdownVertical   EnvelopeCreateOverflowDropdown = "vertical"
+	EnvelopeCreateOverflowDropdownCrop       EnvelopeCreateOverflowDropdown = "crop"
+)
+
+func (e EnvelopeCreateOverflowDropdown) ToPointer() *EnvelopeCreateOverflowDropdown {
+	return &e
+}
+func (e *EnvelopeCreateOverflowDropdown) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowDropdown(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowDropdown: %v", v)
+	}
+}
+
 type EnvelopeCreateTypeDropdown2 string
 
 const (
@@ -459,14 +497,15 @@ func (e *EnvelopeCreateValueDropdown) GetValue() string {
 }
 
 type EnvelopeCreateFieldMetaDropdown struct {
-	Label        *string                       `json:"label,omitempty"`
-	Placeholder  *string                       `json:"placeholder,omitempty"`
-	Required     *bool                         `json:"required,omitempty"`
-	ReadOnly     *bool                         `json:"readOnly,omitempty"`
-	FontSize     *float64                      `default:"12" json:"fontSize"`
-	Type         EnvelopeCreateTypeDropdown2   `json:"type"`
-	Values       []EnvelopeCreateValueDropdown `json:"values,omitempty"`
-	DefaultValue *string                       `json:"defaultValue,omitempty"`
+	Label        *string                         `json:"label,omitempty"`
+	Placeholder  *string                         `json:"placeholder,omitempty"`
+	Required     *bool                           `json:"required,omitempty"`
+	ReadOnly     *bool                           `json:"readOnly,omitempty"`
+	FontSize     *float64                        `default:"12" json:"fontSize"`
+	Overflow     *EnvelopeCreateOverflowDropdown `json:"overflow,omitempty"`
+	Type         EnvelopeCreateTypeDropdown2     `json:"type"`
+	Values       []EnvelopeCreateValueDropdown   `json:"values,omitempty"`
+	DefaultValue *string                         `json:"defaultValue,omitempty"`
 }
 
 func (e EnvelopeCreateFieldMetaDropdown) MarshalJSON() ([]byte, error) {
@@ -515,6 +554,13 @@ func (e *EnvelopeCreateFieldMetaDropdown) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaDropdown) GetOverflow() *EnvelopeCreateOverflowDropdown {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaDropdown) GetType() EnvelopeCreateTypeDropdown2 {
 	if e == nil {
 		return EnvelopeCreateTypeDropdown2("")
@@ -539,13 +585,13 @@ func (e *EnvelopeCreateFieldMetaDropdown) GetDefaultValue() *string {
 type EnvelopeCreateIdentifier11Type string
 
 const (
-	EnvelopeCreateIdentifier11TypeStr    EnvelopeCreateIdentifier11Type = "str"
-	EnvelopeCreateIdentifier11TypeNumber EnvelopeCreateIdentifier11Type = "number"
+	EnvelopeCreateIdentifier11TypeStr     EnvelopeCreateIdentifier11Type = "str"
+	EnvelopeCreateIdentifier11TypeInteger EnvelopeCreateIdentifier11Type = "integer"
 )
 
 type EnvelopeCreateIdentifier11 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier11Type
 }
@@ -559,12 +605,12 @@ func CreateEnvelopeCreateIdentifier11Str(str string) EnvelopeCreateIdentifier11 
 	}
 }
 
-func CreateEnvelopeCreateIdentifier11Number(number float64) EnvelopeCreateIdentifier11 {
-	typ := EnvelopeCreateIdentifier11TypeNumber
+func CreateEnvelopeCreateIdentifier11Integer(integer int64) EnvelopeCreateIdentifier11 {
+	typ := EnvelopeCreateIdentifier11TypeInteger
 
 	return EnvelopeCreateIdentifier11{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -577,10 +623,10 @@ func (u *EnvelopeCreateIdentifier11) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier11TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier11TypeInteger
 		return nil
 	}
 
@@ -592,8 +638,8 @@ func (u EnvelopeCreateIdentifier11) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier11: all fields are null")
@@ -608,6 +654,8 @@ type EnvelopeCreateFieldDropdown struct {
 	PositionY  float64                          `json:"positionY"`
 	Width      float64                          `json:"width"`
 	Height     float64                          `json:"height"`
+	GroupID    *string                          `json:"groupId,omitempty"`
+	ExternalID *string                          `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldDropdown) MarshalJSON() ([]byte, error) {
@@ -677,6 +725,20 @@ func (e *EnvelopeCreateFieldDropdown) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldDropdown) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldDropdown) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeCheckbox1 string
 
 const (
@@ -697,6 +759,38 @@ func (e *EnvelopeCreateTypeCheckbox1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeCheckbox1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowCheckbox string
+
+const (
+	EnvelopeCreateOverflowCheckboxAuto       EnvelopeCreateOverflowCheckbox = "auto"
+	EnvelopeCreateOverflowCheckboxHorizontal EnvelopeCreateOverflowCheckbox = "horizontal"
+	EnvelopeCreateOverflowCheckboxVertical   EnvelopeCreateOverflowCheckbox = "vertical"
+	EnvelopeCreateOverflowCheckboxCrop       EnvelopeCreateOverflowCheckbox = "crop"
+)
+
+func (e EnvelopeCreateOverflowCheckbox) ToPointer() *EnvelopeCreateOverflowCheckbox {
+	return &e
+}
+func (e *EnvelopeCreateOverflowCheckbox) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowCheckbox(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowCheckbox: %v", v)
 	}
 }
 
@@ -793,7 +887,9 @@ type EnvelopeCreateFieldMetaCheckbox struct {
 	Required         *bool                            `json:"required,omitempty"`
 	ReadOnly         *bool                            `json:"readOnly,omitempty"`
 	FontSize         *float64                         `default:"12" json:"fontSize"`
+	Overflow         *EnvelopeCreateOverflowCheckbox  `json:"overflow,omitempty"`
 	Type             EnvelopeCreateTypeCheckbox2      `json:"type"`
+	HideLabel        *bool                            `json:"hideLabel,omitempty"`
 	Values           []EnvelopeCreateValueCheckbox    `json:"values,omitempty"`
 	ValidationRule   *string                          `json:"validationRule,omitempty"`
 	ValidationLength *float64                         `json:"validationLength,omitempty"`
@@ -846,11 +942,25 @@ func (e *EnvelopeCreateFieldMetaCheckbox) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaCheckbox) GetOverflow() *EnvelopeCreateOverflowCheckbox {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaCheckbox) GetType() EnvelopeCreateTypeCheckbox2 {
 	if e == nil {
 		return EnvelopeCreateTypeCheckbox2("")
 	}
 	return e.Type
+}
+
+func (e *EnvelopeCreateFieldMetaCheckbox) GetHideLabel() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.HideLabel
 }
 
 func (e *EnvelopeCreateFieldMetaCheckbox) GetValues() []EnvelopeCreateValueCheckbox {
@@ -884,13 +994,13 @@ func (e *EnvelopeCreateFieldMetaCheckbox) GetDirection() *EnvelopeCreateDirectio
 type EnvelopeCreateIdentifier10Type string
 
 const (
-	EnvelopeCreateIdentifier10TypeStr    EnvelopeCreateIdentifier10Type = "str"
-	EnvelopeCreateIdentifier10TypeNumber EnvelopeCreateIdentifier10Type = "number"
+	EnvelopeCreateIdentifier10TypeStr     EnvelopeCreateIdentifier10Type = "str"
+	EnvelopeCreateIdentifier10TypeInteger EnvelopeCreateIdentifier10Type = "integer"
 )
 
 type EnvelopeCreateIdentifier10 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier10Type
 }
@@ -904,12 +1014,12 @@ func CreateEnvelopeCreateIdentifier10Str(str string) EnvelopeCreateIdentifier10 
 	}
 }
 
-func CreateEnvelopeCreateIdentifier10Number(number float64) EnvelopeCreateIdentifier10 {
-	typ := EnvelopeCreateIdentifier10TypeNumber
+func CreateEnvelopeCreateIdentifier10Integer(integer int64) EnvelopeCreateIdentifier10 {
+	typ := EnvelopeCreateIdentifier10TypeInteger
 
 	return EnvelopeCreateIdentifier10{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -922,10 +1032,10 @@ func (u *EnvelopeCreateIdentifier10) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier10TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier10TypeInteger
 		return nil
 	}
 
@@ -937,8 +1047,8 @@ func (u EnvelopeCreateIdentifier10) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier10: all fields are null")
@@ -953,6 +1063,8 @@ type EnvelopeCreateFieldCheckbox struct {
 	PositionY  float64                          `json:"positionY"`
 	Width      float64                          `json:"width"`
 	Height     float64                          `json:"height"`
+	GroupID    *string                          `json:"groupId,omitempty"`
+	ExternalID *string                          `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldCheckbox) MarshalJSON() ([]byte, error) {
@@ -1022,6 +1134,20 @@ func (e *EnvelopeCreateFieldCheckbox) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldCheckbox) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldCheckbox) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeRadio1 string
 
 const (
@@ -1042,6 +1168,38 @@ func (e *EnvelopeCreateTypeRadio1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeRadio1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowRadio string
+
+const (
+	EnvelopeCreateOverflowRadioAuto       EnvelopeCreateOverflowRadio = "auto"
+	EnvelopeCreateOverflowRadioHorizontal EnvelopeCreateOverflowRadio = "horizontal"
+	EnvelopeCreateOverflowRadioVertical   EnvelopeCreateOverflowRadio = "vertical"
+	EnvelopeCreateOverflowRadioCrop       EnvelopeCreateOverflowRadio = "crop"
+)
+
+func (e EnvelopeCreateOverflowRadio) ToPointer() *EnvelopeCreateOverflowRadio {
+	return &e
+}
+func (e *EnvelopeCreateOverflowRadio) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowRadio(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowRadio: %v", v)
 	}
 }
 
@@ -1138,7 +1296,9 @@ type EnvelopeCreateFieldMetaRadio struct {
 	Required    *bool                         `json:"required,omitempty"`
 	ReadOnly    *bool                         `json:"readOnly,omitempty"`
 	FontSize    *float64                      `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowRadio  `json:"overflow,omitempty"`
 	Type        EnvelopeCreateTypeRadio2      `json:"type"`
+	HideLabel   *bool                         `json:"hideLabel,omitempty"`
 	Values      []EnvelopeCreateValueRadio    `json:"values,omitempty"`
 	Direction   *EnvelopeCreateDirectionRadio `default:"vertical" json:"direction"`
 }
@@ -1189,11 +1349,25 @@ func (e *EnvelopeCreateFieldMetaRadio) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaRadio) GetOverflow() *EnvelopeCreateOverflowRadio {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaRadio) GetType() EnvelopeCreateTypeRadio2 {
 	if e == nil {
 		return EnvelopeCreateTypeRadio2("")
 	}
 	return e.Type
+}
+
+func (e *EnvelopeCreateFieldMetaRadio) GetHideLabel() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.HideLabel
 }
 
 func (e *EnvelopeCreateFieldMetaRadio) GetValues() []EnvelopeCreateValueRadio {
@@ -1213,13 +1387,13 @@ func (e *EnvelopeCreateFieldMetaRadio) GetDirection() *EnvelopeCreateDirectionRa
 type EnvelopeCreateIdentifier9Type string
 
 const (
-	EnvelopeCreateIdentifier9TypeStr    EnvelopeCreateIdentifier9Type = "str"
-	EnvelopeCreateIdentifier9TypeNumber EnvelopeCreateIdentifier9Type = "number"
+	EnvelopeCreateIdentifier9TypeStr     EnvelopeCreateIdentifier9Type = "str"
+	EnvelopeCreateIdentifier9TypeInteger EnvelopeCreateIdentifier9Type = "integer"
 )
 
 type EnvelopeCreateIdentifier9 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier9Type
 }
@@ -1233,12 +1407,12 @@ func CreateEnvelopeCreateIdentifier9Str(str string) EnvelopeCreateIdentifier9 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier9Number(number float64) EnvelopeCreateIdentifier9 {
-	typ := EnvelopeCreateIdentifier9TypeNumber
+func CreateEnvelopeCreateIdentifier9Integer(integer int64) EnvelopeCreateIdentifier9 {
+	typ := EnvelopeCreateIdentifier9TypeInteger
 
 	return EnvelopeCreateIdentifier9{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -1251,10 +1425,10 @@ func (u *EnvelopeCreateIdentifier9) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier9TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier9TypeInteger
 		return nil
 	}
 
@@ -1266,8 +1440,8 @@ func (u EnvelopeCreateIdentifier9) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier9: all fields are null")
@@ -1282,6 +1456,8 @@ type EnvelopeCreateFieldRadio struct {
 	PositionY  float64                       `json:"positionY"`
 	Width      float64                       `json:"width"`
 	Height     float64                       `json:"height"`
+	GroupID    *string                       `json:"groupId,omitempty"`
+	ExternalID *string                       `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldRadio) MarshalJSON() ([]byte, error) {
@@ -1351,6 +1527,20 @@ func (e *EnvelopeCreateFieldRadio) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldRadio) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldRadio) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeNumber1 string
 
 const (
@@ -1371,6 +1561,38 @@ func (e *EnvelopeCreateTypeNumber1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeNumber1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowNumber string
+
+const (
+	EnvelopeCreateOverflowNumberAuto       EnvelopeCreateOverflowNumber = "auto"
+	EnvelopeCreateOverflowNumberHorizontal EnvelopeCreateOverflowNumber = "horizontal"
+	EnvelopeCreateOverflowNumberVertical   EnvelopeCreateOverflowNumber = "vertical"
+	EnvelopeCreateOverflowNumberCrop       EnvelopeCreateOverflowNumber = "crop"
+)
+
+func (e EnvelopeCreateOverflowNumber) ToPointer() *EnvelopeCreateOverflowNumber {
+	return &e
+}
+func (e *EnvelopeCreateOverflowNumber) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowNumber(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowNumber: %v", v)
 	}
 }
 
@@ -1461,6 +1683,7 @@ type EnvelopeCreateFieldMetaNumber struct {
 	Required      *bool                              `json:"required,omitempty"`
 	ReadOnly      *bool                              `json:"readOnly,omitempty"`
 	FontSize      *float64                           `default:"12" json:"fontSize"`
+	Overflow      *EnvelopeCreateOverflowNumber      `json:"overflow,omitempty"`
 	Type          EnvelopeCreateTypeNumber2          `json:"type"`
 	NumberFormat  *string                            `json:"numberFormat,omitempty"`
 	Value         *string                            `json:"value,omitempty"`
@@ -1516,6 +1739,13 @@ func (e *EnvelopeCreateFieldMetaNumber) GetFontSize() *float64 {
 		return nil
 	}
 	return e.FontSize
+}
+
+func (e *EnvelopeCreateFieldMetaNumber) GetOverflow() *EnvelopeCreateOverflowNumber {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
 }
 
 func (e *EnvelopeCreateFieldMetaNumber) GetType() EnvelopeCreateTypeNumber2 {
@@ -1584,13 +1814,13 @@ func (e *EnvelopeCreateFieldMetaNumber) GetVerticalAlign() *EnvelopeCreateVertic
 type EnvelopeCreateIdentifier8Type string
 
 const (
-	EnvelopeCreateIdentifier8TypeStr    EnvelopeCreateIdentifier8Type = "str"
-	EnvelopeCreateIdentifier8TypeNumber EnvelopeCreateIdentifier8Type = "number"
+	EnvelopeCreateIdentifier8TypeStr     EnvelopeCreateIdentifier8Type = "str"
+	EnvelopeCreateIdentifier8TypeInteger EnvelopeCreateIdentifier8Type = "integer"
 )
 
 type EnvelopeCreateIdentifier8 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier8Type
 }
@@ -1604,12 +1834,12 @@ func CreateEnvelopeCreateIdentifier8Str(str string) EnvelopeCreateIdentifier8 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier8Number(number float64) EnvelopeCreateIdentifier8 {
-	typ := EnvelopeCreateIdentifier8TypeNumber
+func CreateEnvelopeCreateIdentifier8Integer(integer int64) EnvelopeCreateIdentifier8 {
+	typ := EnvelopeCreateIdentifier8TypeInteger
 
 	return EnvelopeCreateIdentifier8{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -1622,10 +1852,10 @@ func (u *EnvelopeCreateIdentifier8) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier8TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier8TypeInteger
 		return nil
 	}
 
@@ -1637,8 +1867,8 @@ func (u EnvelopeCreateIdentifier8) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier8: all fields are null")
@@ -1653,6 +1883,8 @@ type EnvelopeCreateFieldNumber struct {
 	PositionY  float64                        `json:"positionY"`
 	Width      float64                        `json:"width"`
 	Height     float64                        `json:"height"`
+	GroupID    *string                        `json:"groupId,omitempty"`
+	ExternalID *string                        `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldNumber) MarshalJSON() ([]byte, error) {
@@ -1722,6 +1954,20 @@ func (e *EnvelopeCreateFieldNumber) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldNumber) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldNumber) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeText1 string
 
 const (
@@ -1742,6 +1988,38 @@ func (e *EnvelopeCreateTypeText1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeText1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowText string
+
+const (
+	EnvelopeCreateOverflowTextAuto       EnvelopeCreateOverflowText = "auto"
+	EnvelopeCreateOverflowTextHorizontal EnvelopeCreateOverflowText = "horizontal"
+	EnvelopeCreateOverflowTextVertical   EnvelopeCreateOverflowText = "vertical"
+	EnvelopeCreateOverflowTextCrop       EnvelopeCreateOverflowText = "crop"
+)
+
+func (e EnvelopeCreateOverflowText) ToPointer() *EnvelopeCreateOverflowText {
+	return &e
+}
+func (e *EnvelopeCreateOverflowText) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowText(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowText: %v", v)
 	}
 }
 
@@ -1832,6 +2110,7 @@ type EnvelopeCreateFieldMetaText struct {
 	Required       *bool                            `json:"required,omitempty"`
 	ReadOnly       *bool                            `json:"readOnly,omitempty"`
 	FontSize       *float64                         `default:"12" json:"fontSize"`
+	Overflow       *EnvelopeCreateOverflowText      `json:"overflow,omitempty"`
 	Type           EnvelopeCreateTypeText2          `json:"type"`
 	Text           *string                          `json:"text,omitempty"`
 	CharacterLimit *float64                         `json:"characterLimit,omitempty"`
@@ -1887,6 +2166,13 @@ func (e *EnvelopeCreateFieldMetaText) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaText) GetOverflow() *EnvelopeCreateOverflowText {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaText) GetType() EnvelopeCreateTypeText2 {
 	if e == nil {
 		return EnvelopeCreateTypeText2("")
@@ -1939,13 +2225,13 @@ func (e *EnvelopeCreateFieldMetaText) GetVerticalAlign() *EnvelopeCreateVertical
 type EnvelopeCreateIdentifier7Type string
 
 const (
-	EnvelopeCreateIdentifier7TypeStr    EnvelopeCreateIdentifier7Type = "str"
-	EnvelopeCreateIdentifier7TypeNumber EnvelopeCreateIdentifier7Type = "number"
+	EnvelopeCreateIdentifier7TypeStr     EnvelopeCreateIdentifier7Type = "str"
+	EnvelopeCreateIdentifier7TypeInteger EnvelopeCreateIdentifier7Type = "integer"
 )
 
 type EnvelopeCreateIdentifier7 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier7Type
 }
@@ -1959,12 +2245,12 @@ func CreateEnvelopeCreateIdentifier7Str(str string) EnvelopeCreateIdentifier7 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier7Number(number float64) EnvelopeCreateIdentifier7 {
-	typ := EnvelopeCreateIdentifier7TypeNumber
+func CreateEnvelopeCreateIdentifier7Integer(integer int64) EnvelopeCreateIdentifier7 {
+	typ := EnvelopeCreateIdentifier7TypeInteger
 
 	return EnvelopeCreateIdentifier7{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -1977,10 +2263,10 @@ func (u *EnvelopeCreateIdentifier7) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier7TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier7TypeInteger
 		return nil
 	}
 
@@ -1992,8 +2278,8 @@ func (u EnvelopeCreateIdentifier7) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier7: all fields are null")
@@ -2008,6 +2294,8 @@ type EnvelopeCreateFieldText struct {
 	PositionY  float64                      `json:"positionY"`
 	Width      float64                      `json:"width"`
 	Height     float64                      `json:"height"`
+	GroupID    *string                      `json:"groupId,omitempty"`
+	ExternalID *string                      `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldText) MarshalJSON() ([]byte, error) {
@@ -2077,6 +2365,20 @@ func (e *EnvelopeCreateFieldText) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldText) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldText) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeDate1 string
 
 const (
@@ -2097,6 +2399,38 @@ func (e *EnvelopeCreateTypeDate1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeDate1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowDate string
+
+const (
+	EnvelopeCreateOverflowDateAuto       EnvelopeCreateOverflowDate = "auto"
+	EnvelopeCreateOverflowDateHorizontal EnvelopeCreateOverflowDate = "horizontal"
+	EnvelopeCreateOverflowDateVertical   EnvelopeCreateOverflowDate = "vertical"
+	EnvelopeCreateOverflowDateCrop       EnvelopeCreateOverflowDate = "crop"
+)
+
+func (e EnvelopeCreateOverflowDate) ToPointer() *EnvelopeCreateOverflowDate {
+	return &e
+}
+func (e *EnvelopeCreateOverflowDate) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowDate(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowDate: %v", v)
 	}
 }
 
@@ -2158,6 +2492,7 @@ type EnvelopeCreateFieldMetaDate struct {
 	Required    *bool                        `json:"required,omitempty"`
 	ReadOnly    *bool                        `json:"readOnly,omitempty"`
 	FontSize    *float64                     `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowDate  `default:"auto" json:"overflow"`
 	Type        EnvelopeCreateTypeDate2      `json:"type"`
 	TextAlign   *EnvelopeCreateTextAlignDate `json:"textAlign,omitempty"`
 }
@@ -2208,6 +2543,13 @@ func (e *EnvelopeCreateFieldMetaDate) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaDate) GetOverflow() *EnvelopeCreateOverflowDate {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaDate) GetType() EnvelopeCreateTypeDate2 {
 	if e == nil {
 		return EnvelopeCreateTypeDate2("")
@@ -2225,13 +2567,13 @@ func (e *EnvelopeCreateFieldMetaDate) GetTextAlign() *EnvelopeCreateTextAlignDat
 type EnvelopeCreateIdentifier6Type string
 
 const (
-	EnvelopeCreateIdentifier6TypeStr    EnvelopeCreateIdentifier6Type = "str"
-	EnvelopeCreateIdentifier6TypeNumber EnvelopeCreateIdentifier6Type = "number"
+	EnvelopeCreateIdentifier6TypeStr     EnvelopeCreateIdentifier6Type = "str"
+	EnvelopeCreateIdentifier6TypeInteger EnvelopeCreateIdentifier6Type = "integer"
 )
 
 type EnvelopeCreateIdentifier6 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier6Type
 }
@@ -2245,12 +2587,12 @@ func CreateEnvelopeCreateIdentifier6Str(str string) EnvelopeCreateIdentifier6 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier6Number(number float64) EnvelopeCreateIdentifier6 {
-	typ := EnvelopeCreateIdentifier6TypeNumber
+func CreateEnvelopeCreateIdentifier6Integer(integer int64) EnvelopeCreateIdentifier6 {
+	typ := EnvelopeCreateIdentifier6TypeInteger
 
 	return EnvelopeCreateIdentifier6{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -2263,10 +2605,10 @@ func (u *EnvelopeCreateIdentifier6) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier6TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier6TypeInteger
 		return nil
 	}
 
@@ -2278,8 +2620,8 @@ func (u EnvelopeCreateIdentifier6) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier6: all fields are null")
@@ -2294,6 +2636,8 @@ type EnvelopeCreateFieldDate struct {
 	PositionY  float64                      `json:"positionY"`
 	Width      float64                      `json:"width"`
 	Height     float64                      `json:"height"`
+	GroupID    *string                      `json:"groupId,omitempty"`
+	ExternalID *string                      `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldDate) MarshalJSON() ([]byte, error) {
@@ -2363,6 +2707,20 @@ func (e *EnvelopeCreateFieldDate) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldDate) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldDate) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeEmail1 string
 
 const (
@@ -2383,6 +2741,38 @@ func (e *EnvelopeCreateTypeEmail1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeEmail1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowEmail string
+
+const (
+	EnvelopeCreateOverflowEmailAuto       EnvelopeCreateOverflowEmail = "auto"
+	EnvelopeCreateOverflowEmailHorizontal EnvelopeCreateOverflowEmail = "horizontal"
+	EnvelopeCreateOverflowEmailVertical   EnvelopeCreateOverflowEmail = "vertical"
+	EnvelopeCreateOverflowEmailCrop       EnvelopeCreateOverflowEmail = "crop"
+)
+
+func (e EnvelopeCreateOverflowEmail) ToPointer() *EnvelopeCreateOverflowEmail {
+	return &e
+}
+func (e *EnvelopeCreateOverflowEmail) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowEmail(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowEmail: %v", v)
 	}
 }
 
@@ -2444,6 +2834,7 @@ type EnvelopeCreateFieldMetaEmail struct {
 	Required    *bool                         `json:"required,omitempty"`
 	ReadOnly    *bool                         `json:"readOnly,omitempty"`
 	FontSize    *float64                      `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowEmail  `default:"auto" json:"overflow"`
 	Type        EnvelopeCreateTypeEmail2      `json:"type"`
 	TextAlign   *EnvelopeCreateTextAlignEmail `json:"textAlign,omitempty"`
 }
@@ -2494,6 +2885,13 @@ func (e *EnvelopeCreateFieldMetaEmail) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaEmail) GetOverflow() *EnvelopeCreateOverflowEmail {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaEmail) GetType() EnvelopeCreateTypeEmail2 {
 	if e == nil {
 		return EnvelopeCreateTypeEmail2("")
@@ -2511,13 +2909,13 @@ func (e *EnvelopeCreateFieldMetaEmail) GetTextAlign() *EnvelopeCreateTextAlignEm
 type EnvelopeCreateIdentifier5Type string
 
 const (
-	EnvelopeCreateIdentifier5TypeStr    EnvelopeCreateIdentifier5Type = "str"
-	EnvelopeCreateIdentifier5TypeNumber EnvelopeCreateIdentifier5Type = "number"
+	EnvelopeCreateIdentifier5TypeStr     EnvelopeCreateIdentifier5Type = "str"
+	EnvelopeCreateIdentifier5TypeInteger EnvelopeCreateIdentifier5Type = "integer"
 )
 
 type EnvelopeCreateIdentifier5 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier5Type
 }
@@ -2531,12 +2929,12 @@ func CreateEnvelopeCreateIdentifier5Str(str string) EnvelopeCreateIdentifier5 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier5Number(number float64) EnvelopeCreateIdentifier5 {
-	typ := EnvelopeCreateIdentifier5TypeNumber
+func CreateEnvelopeCreateIdentifier5Integer(integer int64) EnvelopeCreateIdentifier5 {
+	typ := EnvelopeCreateIdentifier5TypeInteger
 
 	return EnvelopeCreateIdentifier5{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -2549,10 +2947,10 @@ func (u *EnvelopeCreateIdentifier5) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier5TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier5TypeInteger
 		return nil
 	}
 
@@ -2564,8 +2962,8 @@ func (u EnvelopeCreateIdentifier5) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier5: all fields are null")
@@ -2580,6 +2978,8 @@ type EnvelopeCreateFieldEmail struct {
 	PositionY  float64                       `json:"positionY"`
 	Width      float64                       `json:"width"`
 	Height     float64                       `json:"height"`
+	GroupID    *string                       `json:"groupId,omitempty"`
+	ExternalID *string                       `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldEmail) MarshalJSON() ([]byte, error) {
@@ -2649,6 +3049,20 @@ func (e *EnvelopeCreateFieldEmail) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldEmail) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldEmail) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeName1 string
 
 const (
@@ -2669,6 +3083,38 @@ func (e *EnvelopeCreateTypeName1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeName1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowName string
+
+const (
+	EnvelopeCreateOverflowNameAuto       EnvelopeCreateOverflowName = "auto"
+	EnvelopeCreateOverflowNameHorizontal EnvelopeCreateOverflowName = "horizontal"
+	EnvelopeCreateOverflowNameVertical   EnvelopeCreateOverflowName = "vertical"
+	EnvelopeCreateOverflowNameCrop       EnvelopeCreateOverflowName = "crop"
+)
+
+func (e EnvelopeCreateOverflowName) ToPointer() *EnvelopeCreateOverflowName {
+	return &e
+}
+func (e *EnvelopeCreateOverflowName) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowName(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowName: %v", v)
 	}
 }
 
@@ -2730,6 +3176,7 @@ type EnvelopeCreateFieldMetaName struct {
 	Required    *bool                        `json:"required,omitempty"`
 	ReadOnly    *bool                        `json:"readOnly,omitempty"`
 	FontSize    *float64                     `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowName  `json:"overflow,omitempty"`
 	Type        EnvelopeCreateTypeName2      `json:"type"`
 	TextAlign   *EnvelopeCreateTextAlignName `json:"textAlign,omitempty"`
 }
@@ -2780,6 +3227,13 @@ func (e *EnvelopeCreateFieldMetaName) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaName) GetOverflow() *EnvelopeCreateOverflowName {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaName) GetType() EnvelopeCreateTypeName2 {
 	if e == nil {
 		return EnvelopeCreateTypeName2("")
@@ -2797,13 +3251,13 @@ func (e *EnvelopeCreateFieldMetaName) GetTextAlign() *EnvelopeCreateTextAlignNam
 type EnvelopeCreateIdentifier4Type string
 
 const (
-	EnvelopeCreateIdentifier4TypeStr    EnvelopeCreateIdentifier4Type = "str"
-	EnvelopeCreateIdentifier4TypeNumber EnvelopeCreateIdentifier4Type = "number"
+	EnvelopeCreateIdentifier4TypeStr     EnvelopeCreateIdentifier4Type = "str"
+	EnvelopeCreateIdentifier4TypeInteger EnvelopeCreateIdentifier4Type = "integer"
 )
 
 type EnvelopeCreateIdentifier4 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier4Type
 }
@@ -2817,12 +3271,12 @@ func CreateEnvelopeCreateIdentifier4Str(str string) EnvelopeCreateIdentifier4 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier4Number(number float64) EnvelopeCreateIdentifier4 {
-	typ := EnvelopeCreateIdentifier4TypeNumber
+func CreateEnvelopeCreateIdentifier4Integer(integer int64) EnvelopeCreateIdentifier4 {
+	typ := EnvelopeCreateIdentifier4TypeInteger
 
 	return EnvelopeCreateIdentifier4{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -2835,10 +3289,10 @@ func (u *EnvelopeCreateIdentifier4) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier4TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier4TypeInteger
 		return nil
 	}
 
@@ -2850,8 +3304,8 @@ func (u EnvelopeCreateIdentifier4) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier4: all fields are null")
@@ -2866,6 +3320,8 @@ type EnvelopeCreateFieldName struct {
 	PositionY  float64                      `json:"positionY"`
 	Width      float64                      `json:"width"`
 	Height     float64                      `json:"height"`
+	GroupID    *string                      `json:"groupId,omitempty"`
+	ExternalID *string                      `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldName) MarshalJSON() ([]byte, error) {
@@ -2935,6 +3391,20 @@ func (e *EnvelopeCreateFieldName) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldName) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldName) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeInitials1 string
 
 const (
@@ -2955,6 +3425,38 @@ func (e *EnvelopeCreateTypeInitials1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeInitials1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowInitials string
+
+const (
+	EnvelopeCreateOverflowInitialsAuto       EnvelopeCreateOverflowInitials = "auto"
+	EnvelopeCreateOverflowInitialsHorizontal EnvelopeCreateOverflowInitials = "horizontal"
+	EnvelopeCreateOverflowInitialsVertical   EnvelopeCreateOverflowInitials = "vertical"
+	EnvelopeCreateOverflowInitialsCrop       EnvelopeCreateOverflowInitials = "crop"
+)
+
+func (e EnvelopeCreateOverflowInitials) ToPointer() *EnvelopeCreateOverflowInitials {
+	return &e
+}
+func (e *EnvelopeCreateOverflowInitials) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowInitials(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowInitials: %v", v)
 	}
 }
 
@@ -3010,14 +3512,42 @@ func (e *EnvelopeCreateTextAlignInitials) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EnvelopeCreateFontFamily string
+
+const (
+	EnvelopeCreateFontFamilySansSerif   EnvelopeCreateFontFamily = "sans-serif"
+	EnvelopeCreateFontFamilyHandwriting EnvelopeCreateFontFamily = "handwriting"
+)
+
+func (e EnvelopeCreateFontFamily) ToPointer() *EnvelopeCreateFontFamily {
+	return &e
+}
+func (e *EnvelopeCreateFontFamily) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "sans-serif":
+		fallthrough
+	case "handwriting":
+		*e = EnvelopeCreateFontFamily(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateFontFamily: %v", v)
+	}
+}
+
 type EnvelopeCreateFieldMetaInitials struct {
 	Label       *string                          `json:"label,omitempty"`
 	Placeholder *string                          `json:"placeholder,omitempty"`
 	Required    *bool                            `json:"required,omitempty"`
 	ReadOnly    *bool                            `json:"readOnly,omitempty"`
 	FontSize    *float64                         `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowInitials  `json:"overflow,omitempty"`
 	Type        EnvelopeCreateTypeInitials2      `json:"type"`
 	TextAlign   *EnvelopeCreateTextAlignInitials `json:"textAlign,omitempty"`
+	FontFamily  *EnvelopeCreateFontFamily        `json:"fontFamily,omitempty"`
 }
 
 func (e EnvelopeCreateFieldMetaInitials) MarshalJSON() ([]byte, error) {
@@ -3066,6 +3596,13 @@ func (e *EnvelopeCreateFieldMetaInitials) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaInitials) GetOverflow() *EnvelopeCreateOverflowInitials {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaInitials) GetType() EnvelopeCreateTypeInitials2 {
 	if e == nil {
 		return EnvelopeCreateTypeInitials2("")
@@ -3080,16 +3617,23 @@ func (e *EnvelopeCreateFieldMetaInitials) GetTextAlign() *EnvelopeCreateTextAlig
 	return e.TextAlign
 }
 
+func (e *EnvelopeCreateFieldMetaInitials) GetFontFamily() *EnvelopeCreateFontFamily {
+	if e == nil {
+		return nil
+	}
+	return e.FontFamily
+}
+
 type EnvelopeCreateIdentifier3Type string
 
 const (
-	EnvelopeCreateIdentifier3TypeStr    EnvelopeCreateIdentifier3Type = "str"
-	EnvelopeCreateIdentifier3TypeNumber EnvelopeCreateIdentifier3Type = "number"
+	EnvelopeCreateIdentifier3TypeStr     EnvelopeCreateIdentifier3Type = "str"
+	EnvelopeCreateIdentifier3TypeInteger EnvelopeCreateIdentifier3Type = "integer"
 )
 
 type EnvelopeCreateIdentifier3 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier3Type
 }
@@ -3103,12 +3647,12 @@ func CreateEnvelopeCreateIdentifier3Str(str string) EnvelopeCreateIdentifier3 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier3Number(number float64) EnvelopeCreateIdentifier3 {
-	typ := EnvelopeCreateIdentifier3TypeNumber
+func CreateEnvelopeCreateIdentifier3Integer(integer int64) EnvelopeCreateIdentifier3 {
+	typ := EnvelopeCreateIdentifier3TypeInteger
 
 	return EnvelopeCreateIdentifier3{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -3121,10 +3665,10 @@ func (u *EnvelopeCreateIdentifier3) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier3TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier3TypeInteger
 		return nil
 	}
 
@@ -3136,8 +3680,8 @@ func (u EnvelopeCreateIdentifier3) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier3: all fields are null")
@@ -3152,6 +3696,8 @@ type EnvelopeCreateFieldInitials struct {
 	PositionY  float64                          `json:"positionY"`
 	Width      float64                          `json:"width"`
 	Height     float64                          `json:"height"`
+	GroupID    *string                          `json:"groupId,omitempty"`
+	ExternalID *string                          `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldInitials) MarshalJSON() ([]byte, error) {
@@ -3221,6 +3767,20 @@ func (e *EnvelopeCreateFieldInitials) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldInitials) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldInitials) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeFreeSignature string
 
 const (
@@ -3247,13 +3807,13 @@ func (e *EnvelopeCreateTypeFreeSignature) UnmarshalJSON(data []byte) error {
 type EnvelopeCreateIdentifier2Type string
 
 const (
-	EnvelopeCreateIdentifier2TypeStr    EnvelopeCreateIdentifier2Type = "str"
-	EnvelopeCreateIdentifier2TypeNumber EnvelopeCreateIdentifier2Type = "number"
+	EnvelopeCreateIdentifier2TypeStr     EnvelopeCreateIdentifier2Type = "str"
+	EnvelopeCreateIdentifier2TypeInteger EnvelopeCreateIdentifier2Type = "integer"
 )
 
 type EnvelopeCreateIdentifier2 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier2Type
 }
@@ -3267,12 +3827,12 @@ func CreateEnvelopeCreateIdentifier2Str(str string) EnvelopeCreateIdentifier2 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier2Number(number float64) EnvelopeCreateIdentifier2 {
-	typ := EnvelopeCreateIdentifier2TypeNumber
+func CreateEnvelopeCreateIdentifier2Integer(integer int64) EnvelopeCreateIdentifier2 {
+	typ := EnvelopeCreateIdentifier2TypeInteger
 
 	return EnvelopeCreateIdentifier2{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -3285,10 +3845,10 @@ func (u *EnvelopeCreateIdentifier2) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier2TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier2TypeInteger
 		return nil
 	}
 
@@ -3300,8 +3860,8 @@ func (u EnvelopeCreateIdentifier2) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier2: all fields are null")
@@ -3315,6 +3875,8 @@ type EnvelopeCreateFieldFreeSignature struct {
 	PositionY  float64                         `json:"positionY"`
 	Width      float64                         `json:"width"`
 	Height     float64                         `json:"height"`
+	GroupID    *string                         `json:"groupId,omitempty"`
+	ExternalID *string                         `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldFreeSignature) MarshalJSON() ([]byte, error) {
@@ -3377,6 +3939,20 @@ func (e *EnvelopeCreateFieldFreeSignature) GetHeight() float64 {
 	return e.Height
 }
 
+func (e *EnvelopeCreateFieldFreeSignature) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldFreeSignature) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
 type EnvelopeCreateTypeSignature1 string
 
 const (
@@ -3397,6 +3973,38 @@ func (e *EnvelopeCreateTypeSignature1) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeCreateTypeSignature1: %v", v)
+	}
+}
+
+type EnvelopeCreateOverflowSignature string
+
+const (
+	EnvelopeCreateOverflowSignatureAuto       EnvelopeCreateOverflowSignature = "auto"
+	EnvelopeCreateOverflowSignatureHorizontal EnvelopeCreateOverflowSignature = "horizontal"
+	EnvelopeCreateOverflowSignatureVertical   EnvelopeCreateOverflowSignature = "vertical"
+	EnvelopeCreateOverflowSignatureCrop       EnvelopeCreateOverflowSignature = "crop"
+)
+
+func (e EnvelopeCreateOverflowSignature) ToPointer() *EnvelopeCreateOverflowSignature {
+	return &e
+}
+func (e *EnvelopeCreateOverflowSignature) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeCreateOverflowSignature(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateOverflowSignature: %v", v)
 	}
 }
 
@@ -3424,12 +4032,13 @@ func (e *EnvelopeCreateTypeSignature2) UnmarshalJSON(data []byte) error {
 }
 
 type EnvelopeCreateFieldMetaSignature struct {
-	Label       *string                      `json:"label,omitempty"`
-	Placeholder *string                      `json:"placeholder,omitempty"`
-	Required    *bool                        `json:"required,omitempty"`
-	ReadOnly    *bool                        `json:"readOnly,omitempty"`
-	FontSize    *float64                     `default:"12" json:"fontSize"`
-	Type        EnvelopeCreateTypeSignature2 `json:"type"`
+	Label       *string                          `json:"label,omitempty"`
+	Placeholder *string                          `json:"placeholder,omitempty"`
+	Required    *bool                            `json:"required,omitempty"`
+	ReadOnly    *bool                            `json:"readOnly,omitempty"`
+	FontSize    *float64                         `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeCreateOverflowSignature `default:"auto" json:"overflow"`
+	Type        EnvelopeCreateTypeSignature2     `json:"type"`
 }
 
 func (e EnvelopeCreateFieldMetaSignature) MarshalJSON() ([]byte, error) {
@@ -3478,6 +4087,13 @@ func (e *EnvelopeCreateFieldMetaSignature) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeCreateFieldMetaSignature) GetOverflow() *EnvelopeCreateOverflowSignature {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeCreateFieldMetaSignature) GetType() EnvelopeCreateTypeSignature2 {
 	if e == nil {
 		return EnvelopeCreateTypeSignature2("")
@@ -3488,13 +4104,13 @@ func (e *EnvelopeCreateFieldMetaSignature) GetType() EnvelopeCreateTypeSignature
 type EnvelopeCreateIdentifier1Type string
 
 const (
-	EnvelopeCreateIdentifier1TypeStr    EnvelopeCreateIdentifier1Type = "str"
-	EnvelopeCreateIdentifier1TypeNumber EnvelopeCreateIdentifier1Type = "number"
+	EnvelopeCreateIdentifier1TypeStr     EnvelopeCreateIdentifier1Type = "str"
+	EnvelopeCreateIdentifier1TypeInteger EnvelopeCreateIdentifier1Type = "integer"
 )
 
 type EnvelopeCreateIdentifier1 struct {
-	Str    *string  `queryParam:"inline" union:"member"`
-	Number *float64 `queryParam:"inline" union:"member"`
+	Str     *string `queryParam:"inline" union:"member"`
+	Integer *int64  `queryParam:"inline" union:"member"`
 
 	Type EnvelopeCreateIdentifier1Type
 }
@@ -3508,12 +4124,12 @@ func CreateEnvelopeCreateIdentifier1Str(str string) EnvelopeCreateIdentifier1 {
 	}
 }
 
-func CreateEnvelopeCreateIdentifier1Number(number float64) EnvelopeCreateIdentifier1 {
-	typ := EnvelopeCreateIdentifier1TypeNumber
+func CreateEnvelopeCreateIdentifier1Integer(integer int64) EnvelopeCreateIdentifier1 {
+	typ := EnvelopeCreateIdentifier1TypeInteger
 
 	return EnvelopeCreateIdentifier1{
-		Number: &number,
-		Type:   typ,
+		Integer: &integer,
+		Type:    typ,
 	}
 }
 
@@ -3526,10 +4142,10 @@ func (u *EnvelopeCreateIdentifier1) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = EnvelopeCreateIdentifier1TypeNumber
+	var integer int64 = int64(0)
+	if err := utils.UnmarshalJSON(data, &integer, "", true, nil); err == nil {
+		u.Integer = &integer
+		u.Type = EnvelopeCreateIdentifier1TypeInteger
 		return nil
 	}
 
@@ -3541,8 +4157,8 @@ func (u EnvelopeCreateIdentifier1) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
 
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
+	if u.Integer != nil {
+		return utils.MarshalJSON(u.Integer, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeCreateIdentifier1: all fields are null")
@@ -3557,6 +4173,8 @@ type EnvelopeCreateFieldSignature struct {
 	PositionY  float64                           `json:"positionY"`
 	Width      float64                           `json:"width"`
 	Height     float64                           `json:"height"`
+	GroupID    *string                           `json:"groupId,omitempty"`
+	ExternalID *string                           `json:"externalId,omitempty"`
 }
 
 func (e EnvelopeCreateFieldSignature) MarshalJSON() ([]byte, error) {
@@ -3624,6 +4242,20 @@ func (e *EnvelopeCreateFieldSignature) GetHeight() float64 {
 		return 0.0
 	}
 	return e.Height
+}
+
+func (e *EnvelopeCreateFieldSignature) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeCreateFieldSignature) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
 }
 
 type EnvelopeCreateFieldUnionType string
@@ -3891,7 +4523,7 @@ type EnvelopeCreateRecipient struct {
 	Email        EnvelopeCreateEmailUnion   `json:"email"`
 	Name         string                     `json:"name"`
 	Role         EnvelopeCreateRole         `json:"role"`
-	SigningOrder *float64                   `json:"signingOrder,omitempty"`
+	SigningOrder *int64                     `json:"signingOrder,omitempty"`
 	AccessAuth   []EnvelopeCreateAccessAuth `json:"accessAuth,omitempty"`
 	ActionAuth   []EnvelopeCreateActionAuth `json:"actionAuth,omitempty"`
 	Fields       []EnvelopeCreateFieldUnion `json:"fields,omitempty"`
@@ -3918,7 +4550,7 @@ func (e *EnvelopeCreateRecipient) GetRole() EnvelopeCreateRole {
 	return e.Role
 }
 
-func (e *EnvelopeCreateRecipient) GetSigningOrder() *float64 {
+func (e *EnvelopeCreateRecipient) GetSigningOrder() *int64 {
 	if e == nil {
 		return nil
 	}
@@ -3952,12 +4584,15 @@ const (
 	EnvelopeCreateDateFormatYyyyMMddHhMmA            EnvelopeCreateDateFormat = "yyyy-MM-dd hh:mm a"
 	EnvelopeCreateDateFormatYyyyMMdd                 EnvelopeCreateDateFormat = "yyyy-MM-dd"
 	EnvelopeCreateDateFormatDdMmSlashYyyy            EnvelopeCreateDateFormat = "dd/MM/yyyy"
+	EnvelopeCreateDateFormatDdMmDashYyyy             EnvelopeCreateDateFormat = "dd-MM-yyyy"
 	EnvelopeCreateDateFormatMmDdSlashYyyy            EnvelopeCreateDateFormat = "MM/dd/yyyy"
 	EnvelopeCreateDateFormatYyMMdd                   EnvelopeCreateDateFormat = "yy-MM-dd"
 	EnvelopeCreateDateFormatMmmmDdCommaYyyy          EnvelopeCreateDateFormat = "MMMM dd, yyyy"
 	EnvelopeCreateDateFormatEeeeMmmmDdCommaYyyy      EnvelopeCreateDateFormat = "EEEE, MMMM dd, yyyy"
 	EnvelopeCreateDateFormatDdMmSlashYyyyHhMmA       EnvelopeCreateDateFormat = "dd/MM/yyyy hh:mm a"
 	EnvelopeCreateDateFormatDdMmSlashYyyyHHmm        EnvelopeCreateDateFormat = "dd/MM/yyyy HH:mm"
+	EnvelopeCreateDateFormatDdMmDashYyyyHhMmA        EnvelopeCreateDateFormat = "dd-MM-yyyy hh:mm a"
+	EnvelopeCreateDateFormatDdMmDashYyyyHHmm         EnvelopeCreateDateFormat = "dd-MM-yyyy HH:mm"
 	EnvelopeCreateDateFormatMmDdSlashYyyyHhMmA       EnvelopeCreateDateFormat = "MM/dd/yyyy hh:mm a"
 	EnvelopeCreateDateFormatMmDdSlashYyyyHHmm        EnvelopeCreateDateFormat = "MM/dd/yyyy HH:mm"
 	EnvelopeCreateDateFormatDdDotMmDotYyyy           EnvelopeCreateDateFormat = "dd.MM.yyyy"
@@ -3988,6 +4623,8 @@ func (e *EnvelopeCreateDateFormat) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "dd/MM/yyyy":
 		fallthrough
+	case "dd-MM-yyyy":
+		fallthrough
 	case "MM/dd/yyyy":
 		fallthrough
 	case "yy-MM-dd":
@@ -3999,6 +4636,10 @@ func (e *EnvelopeCreateDateFormat) UnmarshalJSON(data []byte) error {
 	case "dd/MM/yyyy hh:mm a":
 		fallthrough
 	case "dd/MM/yyyy HH:mm":
+		fallthrough
+	case "dd-MM-yyyy hh:mm a":
+		fallthrough
+	case "dd-MM-yyyy HH:mm":
 		fallthrough
 	case "MM/dd/yyyy hh:mm a":
 		fallthrough
@@ -4145,6 +4786,8 @@ type EnvelopeCreateEmailSettings struct {
 	DocumentCompleted       *bool `default:"true" json:"documentCompleted"`
 	DocumentDeleted         *bool `default:"true" json:"documentDeleted"`
 	OwnerDocumentCompleted  *bool `default:"true" json:"ownerDocumentCompleted"`
+	OwnerRecipientExpired   *bool `default:"true" json:"ownerRecipientExpired"`
+	OwnerDocumentCreated    *bool `default:"true" json:"ownerDocumentCreated"`
 }
 
 func (e EnvelopeCreateEmailSettings) MarshalJSON() ([]byte, error) {
@@ -4207,22 +4850,492 @@ func (e *EnvelopeCreateEmailSettings) GetOwnerDocumentCompleted() *bool {
 	return e.OwnerDocumentCompleted
 }
 
+func (e *EnvelopeCreateEmailSettings) GetOwnerRecipientExpired() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerRecipientExpired
+}
+
+func (e *EnvelopeCreateEmailSettings) GetOwnerDocumentCreated() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerDocumentCreated
+}
+
+type EnvelopeCreateEnvelopeExpirationPeriod2 struct {
+	Disabled bool `json:"disabled"`
+}
+
+func (e EnvelopeCreateEnvelopeExpirationPeriod2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateEnvelopeExpirationPeriod2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"disabled"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateEnvelopeExpirationPeriod2) GetDisabled() bool {
+	if e == nil {
+		return false
+	}
+	return e.Disabled
+}
+
+type EnvelopeCreateEnvelopeExpirationPeriodUnit string
+
+const (
+	EnvelopeCreateEnvelopeExpirationPeriodUnitDay   EnvelopeCreateEnvelopeExpirationPeriodUnit = "day"
+	EnvelopeCreateEnvelopeExpirationPeriodUnitWeek  EnvelopeCreateEnvelopeExpirationPeriodUnit = "week"
+	EnvelopeCreateEnvelopeExpirationPeriodUnitMonth EnvelopeCreateEnvelopeExpirationPeriodUnit = "month"
+	EnvelopeCreateEnvelopeExpirationPeriodUnitYear  EnvelopeCreateEnvelopeExpirationPeriodUnit = "year"
+)
+
+func (e EnvelopeCreateEnvelopeExpirationPeriodUnit) ToPointer() *EnvelopeCreateEnvelopeExpirationPeriodUnit {
+	return &e
+}
+func (e *EnvelopeCreateEnvelopeExpirationPeriodUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = EnvelopeCreateEnvelopeExpirationPeriodUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateEnvelopeExpirationPeriodUnit: %v", v)
+	}
+}
+
+type EnvelopeCreateEnvelopeExpirationPeriod1 struct {
+	Unit   EnvelopeCreateEnvelopeExpirationPeriodUnit `json:"unit"`
+	Amount int64                                      `json:"amount"`
+}
+
+func (e EnvelopeCreateEnvelopeExpirationPeriod1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateEnvelopeExpirationPeriod1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"unit", "amount"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateEnvelopeExpirationPeriod1) GetUnit() EnvelopeCreateEnvelopeExpirationPeriodUnit {
+	if e == nil {
+		return EnvelopeCreateEnvelopeExpirationPeriodUnit("")
+	}
+	return e.Unit
+}
+
+func (e *EnvelopeCreateEnvelopeExpirationPeriod1) GetAmount() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+type EnvelopeCreateEnvelopeExpirationPeriodUnionType string
+
+const (
+	EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod1 EnvelopeCreateEnvelopeExpirationPeriodUnionType = "envelope_create_envelopeExpirationPeriod_1"
+	EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod2 EnvelopeCreateEnvelopeExpirationPeriodUnionType = "envelope_create_envelopeExpirationPeriod_2"
+)
+
+type EnvelopeCreateEnvelopeExpirationPeriodUnion struct {
+	EnvelopeCreateEnvelopeExpirationPeriod1 *EnvelopeCreateEnvelopeExpirationPeriod1 `queryParam:"inline" union:"member"`
+	EnvelopeCreateEnvelopeExpirationPeriod2 *EnvelopeCreateEnvelopeExpirationPeriod2 `queryParam:"inline" union:"member"`
+
+	Type EnvelopeCreateEnvelopeExpirationPeriodUnionType
+}
+
+func CreateEnvelopeCreateEnvelopeExpirationPeriodUnionEnvelopeCreateEnvelopeExpirationPeriod1(envelopeCreateEnvelopeExpirationPeriod1 EnvelopeCreateEnvelopeExpirationPeriod1) EnvelopeCreateEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod1
+
+	return EnvelopeCreateEnvelopeExpirationPeriodUnion{
+		EnvelopeCreateEnvelopeExpirationPeriod1: &envelopeCreateEnvelopeExpirationPeriod1,
+		Type:                                    typ,
+	}
+}
+
+func CreateEnvelopeCreateEnvelopeExpirationPeriodUnionEnvelopeCreateEnvelopeExpirationPeriod2(envelopeCreateEnvelopeExpirationPeriod2 EnvelopeCreateEnvelopeExpirationPeriod2) EnvelopeCreateEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod2
+
+	return EnvelopeCreateEnvelopeExpirationPeriodUnion{
+		EnvelopeCreateEnvelopeExpirationPeriod2: &envelopeCreateEnvelopeExpirationPeriod2,
+		Type:                                    typ,
+	}
+}
+
+func (u *EnvelopeCreateEnvelopeExpirationPeriodUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeCreateEnvelopeExpirationPeriod1 EnvelopeCreateEnvelopeExpirationPeriod1 = EnvelopeCreateEnvelopeExpirationPeriod1{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateEnvelopeExpirationPeriod1, "", true, nil); err == nil {
+		u.EnvelopeCreateEnvelopeExpirationPeriod1 = &envelopeCreateEnvelopeExpirationPeriod1
+		u.Type = EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod1
+		return nil
+	}
+
+	var envelopeCreateEnvelopeExpirationPeriod2 EnvelopeCreateEnvelopeExpirationPeriod2 = EnvelopeCreateEnvelopeExpirationPeriod2{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateEnvelopeExpirationPeriod2, "", true, nil); err == nil {
+		u.EnvelopeCreateEnvelopeExpirationPeriod2 = &envelopeCreateEnvelopeExpirationPeriod2
+		u.Type = EnvelopeCreateEnvelopeExpirationPeriodUnionTypeEnvelopeCreateEnvelopeExpirationPeriod2
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeCreateEnvelopeExpirationPeriodUnion", string(data))
+}
+
+func (u EnvelopeCreateEnvelopeExpirationPeriodUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeCreateEnvelopeExpirationPeriod1 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateEnvelopeExpirationPeriod1, "", true)
+	}
+
+	if u.EnvelopeCreateEnvelopeExpirationPeriod2 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateEnvelopeExpirationPeriod2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeCreateEnvelopeExpirationPeriodUnion: all fields are null")
+}
+
+type EnvelopeCreateSendAfter2 struct {
+	Disabled bool `json:"disabled"`
+}
+
+func (e EnvelopeCreateSendAfter2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateSendAfter2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"disabled"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateSendAfter2) GetDisabled() bool {
+	if e == nil {
+		return false
+	}
+	return e.Disabled
+}
+
+type EnvelopeCreateSendAfterUnit string
+
+const (
+	EnvelopeCreateSendAfterUnitDay   EnvelopeCreateSendAfterUnit = "day"
+	EnvelopeCreateSendAfterUnitWeek  EnvelopeCreateSendAfterUnit = "week"
+	EnvelopeCreateSendAfterUnitMonth EnvelopeCreateSendAfterUnit = "month"
+)
+
+func (e EnvelopeCreateSendAfterUnit) ToPointer() *EnvelopeCreateSendAfterUnit {
+	return &e
+}
+func (e *EnvelopeCreateSendAfterUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		*e = EnvelopeCreateSendAfterUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateSendAfterUnit: %v", v)
+	}
+}
+
+type EnvelopeCreateSendAfter1 struct {
+	Unit   EnvelopeCreateSendAfterUnit `json:"unit"`
+	Amount int64                       `json:"amount"`
+}
+
+func (e EnvelopeCreateSendAfter1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateSendAfter1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"unit", "amount"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateSendAfter1) GetUnit() EnvelopeCreateSendAfterUnit {
+	if e == nil {
+		return EnvelopeCreateSendAfterUnit("")
+	}
+	return e.Unit
+}
+
+func (e *EnvelopeCreateSendAfter1) GetAmount() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+type EnvelopeCreateSendAfterUnionType string
+
+const (
+	EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter1 EnvelopeCreateSendAfterUnionType = "envelope_create_sendAfter_1"
+	EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter2 EnvelopeCreateSendAfterUnionType = "envelope_create_sendAfter_2"
+)
+
+type EnvelopeCreateSendAfterUnion struct {
+	EnvelopeCreateSendAfter1 *EnvelopeCreateSendAfter1 `queryParam:"inline" union:"member"`
+	EnvelopeCreateSendAfter2 *EnvelopeCreateSendAfter2 `queryParam:"inline" union:"member"`
+
+	Type EnvelopeCreateSendAfterUnionType
+}
+
+func CreateEnvelopeCreateSendAfterUnionEnvelopeCreateSendAfter1(envelopeCreateSendAfter1 EnvelopeCreateSendAfter1) EnvelopeCreateSendAfterUnion {
+	typ := EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter1
+
+	return EnvelopeCreateSendAfterUnion{
+		EnvelopeCreateSendAfter1: &envelopeCreateSendAfter1,
+		Type:                     typ,
+	}
+}
+
+func CreateEnvelopeCreateSendAfterUnionEnvelopeCreateSendAfter2(envelopeCreateSendAfter2 EnvelopeCreateSendAfter2) EnvelopeCreateSendAfterUnion {
+	typ := EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter2
+
+	return EnvelopeCreateSendAfterUnion{
+		EnvelopeCreateSendAfter2: &envelopeCreateSendAfter2,
+		Type:                     typ,
+	}
+}
+
+func (u *EnvelopeCreateSendAfterUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeCreateSendAfter1 EnvelopeCreateSendAfter1 = EnvelopeCreateSendAfter1{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateSendAfter1, "", true, nil); err == nil {
+		u.EnvelopeCreateSendAfter1 = &envelopeCreateSendAfter1
+		u.Type = EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter1
+		return nil
+	}
+
+	var envelopeCreateSendAfter2 EnvelopeCreateSendAfter2 = EnvelopeCreateSendAfter2{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateSendAfter2, "", true, nil); err == nil {
+		u.EnvelopeCreateSendAfter2 = &envelopeCreateSendAfter2
+		u.Type = EnvelopeCreateSendAfterUnionTypeEnvelopeCreateSendAfter2
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeCreateSendAfterUnion", string(data))
+}
+
+func (u EnvelopeCreateSendAfterUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeCreateSendAfter1 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateSendAfter1, "", true)
+	}
+
+	if u.EnvelopeCreateSendAfter2 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateSendAfter2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeCreateSendAfterUnion: all fields are null")
+}
+
+type EnvelopeCreateRepeatEvery2 struct {
+	Disabled bool `json:"disabled"`
+}
+
+func (e EnvelopeCreateRepeatEvery2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateRepeatEvery2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"disabled"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateRepeatEvery2) GetDisabled() bool {
+	if e == nil {
+		return false
+	}
+	return e.Disabled
+}
+
+type EnvelopeCreateRepeatEveryUnit string
+
+const (
+	EnvelopeCreateRepeatEveryUnitDay   EnvelopeCreateRepeatEveryUnit = "day"
+	EnvelopeCreateRepeatEveryUnitWeek  EnvelopeCreateRepeatEveryUnit = "week"
+	EnvelopeCreateRepeatEveryUnitMonth EnvelopeCreateRepeatEveryUnit = "month"
+)
+
+func (e EnvelopeCreateRepeatEveryUnit) ToPointer() *EnvelopeCreateRepeatEveryUnit {
+	return &e
+}
+func (e *EnvelopeCreateRepeatEveryUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		*e = EnvelopeCreateRepeatEveryUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeCreateRepeatEveryUnit: %v", v)
+	}
+}
+
+type EnvelopeCreateRepeatEvery1 struct {
+	Unit   EnvelopeCreateRepeatEveryUnit `json:"unit"`
+	Amount int64                         `json:"amount"`
+}
+
+func (e EnvelopeCreateRepeatEvery1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeCreateRepeatEvery1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"unit", "amount"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeCreateRepeatEvery1) GetUnit() EnvelopeCreateRepeatEveryUnit {
+	if e == nil {
+		return EnvelopeCreateRepeatEveryUnit("")
+	}
+	return e.Unit
+}
+
+func (e *EnvelopeCreateRepeatEvery1) GetAmount() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+type EnvelopeCreateRepeatEveryUnionType string
+
+const (
+	EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery1 EnvelopeCreateRepeatEveryUnionType = "envelope_create_repeatEvery_1"
+	EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery2 EnvelopeCreateRepeatEveryUnionType = "envelope_create_repeatEvery_2"
+)
+
+type EnvelopeCreateRepeatEveryUnion struct {
+	EnvelopeCreateRepeatEvery1 *EnvelopeCreateRepeatEvery1 `queryParam:"inline" union:"member"`
+	EnvelopeCreateRepeatEvery2 *EnvelopeCreateRepeatEvery2 `queryParam:"inline" union:"member"`
+
+	Type EnvelopeCreateRepeatEveryUnionType
+}
+
+func CreateEnvelopeCreateRepeatEveryUnionEnvelopeCreateRepeatEvery1(envelopeCreateRepeatEvery1 EnvelopeCreateRepeatEvery1) EnvelopeCreateRepeatEveryUnion {
+	typ := EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery1
+
+	return EnvelopeCreateRepeatEveryUnion{
+		EnvelopeCreateRepeatEvery1: &envelopeCreateRepeatEvery1,
+		Type:                       typ,
+	}
+}
+
+func CreateEnvelopeCreateRepeatEveryUnionEnvelopeCreateRepeatEvery2(envelopeCreateRepeatEvery2 EnvelopeCreateRepeatEvery2) EnvelopeCreateRepeatEveryUnion {
+	typ := EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery2
+
+	return EnvelopeCreateRepeatEveryUnion{
+		EnvelopeCreateRepeatEvery2: &envelopeCreateRepeatEvery2,
+		Type:                       typ,
+	}
+}
+
+func (u *EnvelopeCreateRepeatEveryUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeCreateRepeatEvery1 EnvelopeCreateRepeatEvery1 = EnvelopeCreateRepeatEvery1{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateRepeatEvery1, "", true, nil); err == nil {
+		u.EnvelopeCreateRepeatEvery1 = &envelopeCreateRepeatEvery1
+		u.Type = EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery1
+		return nil
+	}
+
+	var envelopeCreateRepeatEvery2 EnvelopeCreateRepeatEvery2 = EnvelopeCreateRepeatEvery2{}
+	if err := utils.UnmarshalJSON(data, &envelopeCreateRepeatEvery2, "", true, nil); err == nil {
+		u.EnvelopeCreateRepeatEvery2 = &envelopeCreateRepeatEvery2
+		u.Type = EnvelopeCreateRepeatEveryUnionTypeEnvelopeCreateRepeatEvery2
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeCreateRepeatEveryUnion", string(data))
+}
+
+func (u EnvelopeCreateRepeatEveryUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeCreateRepeatEvery1 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateRepeatEvery1, "", true)
+	}
+
+	if u.EnvelopeCreateRepeatEvery2 != nil {
+		return utils.MarshalJSON(u.EnvelopeCreateRepeatEvery2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeCreateRepeatEveryUnion: all fields are null")
+}
+
+type EnvelopeCreateReminderSettings struct {
+	SendAfter   EnvelopeCreateSendAfterUnion   `json:"sendAfter"`
+	RepeatEvery EnvelopeCreateRepeatEveryUnion `json:"repeatEvery"`
+}
+
+func (e *EnvelopeCreateReminderSettings) GetSendAfter() EnvelopeCreateSendAfterUnion {
+	if e == nil {
+		return EnvelopeCreateSendAfterUnion{}
+	}
+	return e.SendAfter
+}
+
+func (e *EnvelopeCreateReminderSettings) GetRepeatEvery() EnvelopeCreateRepeatEveryUnion {
+	if e == nil {
+		return EnvelopeCreateRepeatEveryUnion{}
+	}
+	return e.RepeatEvery
+}
+
 type EnvelopeCreateMeta struct {
-	Subject                *string                           `json:"subject,omitempty"`
-	Message                *string                           `json:"message,omitempty"`
-	Timezone               *string                           `json:"timezone,omitempty"`
-	DateFormat             *EnvelopeCreateDateFormat         `json:"dateFormat,omitempty"`
-	DistributionMethod     *EnvelopeCreateDistributionMethod `json:"distributionMethod,omitempty"`
-	SigningOrder           *EnvelopeCreateSigningOrder       `json:"signingOrder,omitempty"`
-	AllowDictateNextSigner *bool                             `json:"allowDictateNextSigner,omitempty"`
-	RedirectURL            *string                           `json:"redirectUrl,omitempty"`
-	Language               *EnvelopeCreateLanguage           `json:"language,omitempty"`
-	TypedSignatureEnabled  *bool                             `json:"typedSignatureEnabled,omitempty"`
-	UploadSignatureEnabled *bool                             `json:"uploadSignatureEnabled,omitempty"`
-	DrawSignatureEnabled   *bool                             `json:"drawSignatureEnabled,omitempty"`
-	EmailID                *string                           `json:"emailId,omitempty"`
-	EmailReplyTo           *string                           `json:"emailReplyTo,omitempty"`
-	EmailSettings          *EnvelopeCreateEmailSettings      `json:"emailSettings,omitempty"`
+	Subject                  *string                                      `json:"subject,omitempty"`
+	Message                  *string                                      `json:"message,omitempty"`
+	Timezone                 *string                                      `json:"timezone,omitempty"`
+	DateFormat               *EnvelopeCreateDateFormat                    `json:"dateFormat,omitempty"`
+	DistributionMethod       *EnvelopeCreateDistributionMethod            `json:"distributionMethod,omitempty"`
+	SigningOrder             *EnvelopeCreateSigningOrder                  `json:"signingOrder,omitempty"`
+	AllowDictateNextSigner   *bool                                        `json:"allowDictateNextSigner,omitempty"`
+	RedirectURL              *string                                      `json:"redirectUrl,omitempty"`
+	Language                 *EnvelopeCreateLanguage                      `json:"language,omitempty"`
+	TypedSignatureEnabled    *bool                                        `json:"typedSignatureEnabled,omitempty"`
+	UploadSignatureEnabled   *bool                                        `json:"uploadSignatureEnabled,omitempty"`
+	DrawSignatureEnabled     *bool                                        `json:"drawSignatureEnabled,omitempty"`
+	EmailID                  *string                                      `json:"emailId,omitempty"`
+	EmailReplyTo             *string                                      `json:"emailReplyTo,omitempty"`
+	EmailSettings            *EnvelopeCreateEmailSettings                 `json:"emailSettings,omitempty"`
+	EnvelopeExpirationPeriod *EnvelopeCreateEnvelopeExpirationPeriodUnion `json:"envelopeExpirationPeriod,omitempty"`
+	ReminderSettings         *EnvelopeCreateReminderSettings              `json:"reminderSettings,omitempty"`
 }
 
 func (e *EnvelopeCreateMeta) GetSubject() *string {
@@ -4328,6 +5441,20 @@ func (e *EnvelopeCreateMeta) GetEmailSettings() *EnvelopeCreateEmailSettings {
 		return nil
 	}
 	return e.EmailSettings
+}
+
+func (e *EnvelopeCreateMeta) GetEnvelopeExpirationPeriod() *EnvelopeCreateEnvelopeExpirationPeriodUnion {
+	if e == nil {
+		return nil
+	}
+	return e.EnvelopeExpirationPeriod
+}
+
+func (e *EnvelopeCreateMeta) GetReminderSettings() *EnvelopeCreateReminderSettings {
+	if e == nil {
+		return nil
+	}
+	return e.ReminderSettings
 }
 
 type EnvelopeCreateTypeLink string

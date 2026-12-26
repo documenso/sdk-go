@@ -46,8 +46,9 @@ func (e *RecipientCreateDocumentRecipientsRoleRequest) UnmarshalJSON(data []byte
 type RecipientCreateDocumentRecipientsAccessAuthRequest string
 
 const (
-	RecipientCreateDocumentRecipientsAccessAuthRequestAccount       RecipientCreateDocumentRecipientsAccessAuthRequest = "ACCOUNT"
-	RecipientCreateDocumentRecipientsAccessAuthRequestTwoFactorAuth RecipientCreateDocumentRecipientsAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientCreateDocumentRecipientsAccessAuthRequestAccount               RecipientCreateDocumentRecipientsAccessAuthRequest = "ACCOUNT"
+	RecipientCreateDocumentRecipientsAccessAuthRequestTwoFactorAuth         RecipientCreateDocumentRecipientsAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientCreateDocumentRecipientsAccessAuthRequestExternalTwoFactorAuth RecipientCreateDocumentRecipientsAccessAuthRequest = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientCreateDocumentRecipientsAccessAuthRequest) ToPointer() *RecipientCreateDocumentRecipientsAccessAuthRequest {
@@ -62,6 +63,8 @@ func (e *RecipientCreateDocumentRecipientsAccessAuthRequest) UnmarshalJSON(data 
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientCreateDocumentRecipientsAccessAuthRequest(v)
 		return nil
 	default:
@@ -108,7 +111,7 @@ type RecipientCreateDocumentRecipientsRecipientRequest struct {
 	Email        string                                               `json:"email"`
 	Name         string                                               `json:"name"`
 	Role         RecipientCreateDocumentRecipientsRoleRequest         `json:"role"`
-	SigningOrder *float64                                             `json:"signingOrder,omitempty"`
+	SigningOrder *int64                                               `json:"signingOrder,omitempty"`
 	AccessAuth   []RecipientCreateDocumentRecipientsAccessAuthRequest `json:"accessAuth,omitempty"`
 	ActionAuth   []RecipientCreateDocumentRecipientsActionAuthRequest `json:"actionAuth,omitempty"`
 }
@@ -134,7 +137,7 @@ func (r *RecipientCreateDocumentRecipientsRecipientRequest) GetRole() RecipientC
 	return r.Role
 }
 
-func (r *RecipientCreateDocumentRecipientsRecipientRequest) GetSigningOrder() *float64 {
+func (r *RecipientCreateDocumentRecipientsRecipientRequest) GetSigningOrder() *int64 {
 	if r == nil {
 		return nil
 	}
@@ -293,8 +296,9 @@ func (e *RecipientCreateDocumentRecipientsSendStatus) UnmarshalJSON(data []byte)
 type RecipientCreateDocumentRecipientsAuthOptionsAccessAuth string
 
 const (
-	RecipientCreateDocumentRecipientsAuthOptionsAccessAuthAccount       RecipientCreateDocumentRecipientsAuthOptionsAccessAuth = "ACCOUNT"
-	RecipientCreateDocumentRecipientsAuthOptionsAccessAuthTwoFactorAuth RecipientCreateDocumentRecipientsAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientCreateDocumentRecipientsAuthOptionsAccessAuthAccount               RecipientCreateDocumentRecipientsAuthOptionsAccessAuth = "ACCOUNT"
+	RecipientCreateDocumentRecipientsAuthOptionsAccessAuthTwoFactorAuth         RecipientCreateDocumentRecipientsAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientCreateDocumentRecipientsAuthOptionsAccessAuthExternalTwoFactorAuth RecipientCreateDocumentRecipientsAuthOptionsAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientCreateDocumentRecipientsAuthOptionsAccessAuth) ToPointer() *RecipientCreateDocumentRecipientsAuthOptionsAccessAuth {
@@ -309,6 +313,8 @@ func (e *RecipientCreateDocumentRecipientsAuthOptionsAccessAuth) UnmarshalJSON(d
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientCreateDocumentRecipientsAuthOptionsAccessAuth(v)
 		return nil
 	default:
@@ -371,23 +377,25 @@ func (r *RecipientCreateDocumentRecipientsAuthOptions) GetActionAuth() []Recipie
 }
 
 type RecipientCreateDocumentRecipientsRecipientResponse struct {
-	EnvelopeID        string                                         `json:"envelopeId"`
-	Role              RecipientCreateDocumentRecipientsRoleResponse  `json:"role"`
-	ReadStatus        RecipientCreateDocumentRecipientsReadStatus    `json:"readStatus"`
-	SigningStatus     RecipientCreateDocumentRecipientsSigningStatus `json:"signingStatus"`
-	SendStatus        RecipientCreateDocumentRecipientsSendStatus    `json:"sendStatus"`
-	ID                float64                                        `json:"id"`
-	Email             string                                         `json:"email"`
-	Name              string                                         `json:"name"`
-	Token             string                                         `json:"token"`
-	DocumentDeletedAt *string                                        `json:"documentDeletedAt"`
-	Expired           *string                                        `json:"expired"`
-	SignedAt          *string                                        `json:"signedAt"`
-	AuthOptions       *RecipientCreateDocumentRecipientsAuthOptions  `json:"authOptions"`
-	SigningOrder      *float64                                       `json:"signingOrder"`
-	RejectionReason   *string                                        `json:"rejectionReason"`
-	DocumentID        *float64                                       `json:"documentId,omitempty"`
-	TemplateID        *float64                                       `json:"templateId,omitempty"`
+	EnvelopeID           string                                         `json:"envelopeId"`
+	Role                 RecipientCreateDocumentRecipientsRoleResponse  `json:"role"`
+	ReadStatus           RecipientCreateDocumentRecipientsReadStatus    `json:"readStatus"`
+	SigningStatus        RecipientCreateDocumentRecipientsSigningStatus `json:"signingStatus"`
+	SendStatus           RecipientCreateDocumentRecipientsSendStatus    `json:"sendStatus"`
+	ID                   float64                                        `json:"id"`
+	Email                string                                         `json:"email"`
+	Name                 string                                         `json:"name"`
+	Token                string                                         `json:"token"`
+	DocumentDeletedAt    *string                                        `json:"documentDeletedAt"`
+	Expired              *string                                        `json:"expired"`
+	ExpiresAt            *string                                        `json:"expiresAt"`
+	ExpirationNotifiedAt *string                                        `json:"expirationNotifiedAt"`
+	SignedAt             *string                                        `json:"signedAt"`
+	AuthOptions          *RecipientCreateDocumentRecipientsAuthOptions  `json:"authOptions"`
+	SigningOrder         *float64                                       `json:"signingOrder"`
+	RejectionReason      *string                                        `json:"rejectionReason"`
+	DocumentID           *float64                                       `json:"documentId,omitempty"`
+	TemplateID           *float64                                       `json:"templateId,omitempty"`
 }
 
 func (r *RecipientCreateDocumentRecipientsRecipientResponse) GetEnvelopeID() string {
@@ -465,6 +473,20 @@ func (r *RecipientCreateDocumentRecipientsRecipientResponse) GetExpired() *strin
 		return nil
 	}
 	return r.Expired
+}
+
+func (r *RecipientCreateDocumentRecipientsRecipientResponse) GetExpiresAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpiresAt
+}
+
+func (r *RecipientCreateDocumentRecipientsRecipientResponse) GetExpirationNotifiedAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpirationNotifiedAt
 }
 
 func (r *RecipientCreateDocumentRecipientsRecipientResponse) GetSignedAt() *string {

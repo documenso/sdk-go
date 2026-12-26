@@ -134,8 +134,9 @@ func (e *EnvelopeRecipientCreateManyRoleRequest) UnmarshalJSON(data []byte) erro
 type EnvelopeRecipientCreateManyAccessAuthRequest string
 
 const (
-	EnvelopeRecipientCreateManyAccessAuthRequestAccount       EnvelopeRecipientCreateManyAccessAuthRequest = "ACCOUNT"
-	EnvelopeRecipientCreateManyAccessAuthRequestTwoFactorAuth EnvelopeRecipientCreateManyAccessAuthRequest = "TWO_FACTOR_AUTH"
+	EnvelopeRecipientCreateManyAccessAuthRequestAccount               EnvelopeRecipientCreateManyAccessAuthRequest = "ACCOUNT"
+	EnvelopeRecipientCreateManyAccessAuthRequestTwoFactorAuth         EnvelopeRecipientCreateManyAccessAuthRequest = "TWO_FACTOR_AUTH"
+	EnvelopeRecipientCreateManyAccessAuthRequestExternalTwoFactorAuth EnvelopeRecipientCreateManyAccessAuthRequest = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeRecipientCreateManyAccessAuthRequest) ToPointer() *EnvelopeRecipientCreateManyAccessAuthRequest {
@@ -150,6 +151,8 @@ func (e *EnvelopeRecipientCreateManyAccessAuthRequest) UnmarshalJSON(data []byte
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeRecipientCreateManyAccessAuthRequest(v)
 		return nil
 	default:
@@ -196,7 +199,7 @@ type EnvelopeRecipientCreateManyDataRequest struct {
 	Email        EnvelopeRecipientCreateManyEmailUnion          `json:"email"`
 	Name         string                                         `json:"name"`
 	Role         EnvelopeRecipientCreateManyRoleRequest         `json:"role"`
-	SigningOrder *float64                                       `json:"signingOrder,omitempty"`
+	SigningOrder *int64                                         `json:"signingOrder,omitempty"`
 	AccessAuth   []EnvelopeRecipientCreateManyAccessAuthRequest `json:"accessAuth,omitempty"`
 	ActionAuth   []EnvelopeRecipientCreateManyActionAuthRequest `json:"actionAuth,omitempty"`
 }
@@ -222,7 +225,7 @@ func (e *EnvelopeRecipientCreateManyDataRequest) GetRole() EnvelopeRecipientCrea
 	return e.Role
 }
 
-func (e *EnvelopeRecipientCreateManyDataRequest) GetSigningOrder() *float64 {
+func (e *EnvelopeRecipientCreateManyDataRequest) GetSigningOrder() *int64 {
 	if e == nil {
 		return nil
 	}
@@ -381,8 +384,9 @@ func (e *EnvelopeRecipientCreateManySendStatus) UnmarshalJSON(data []byte) error
 type EnvelopeRecipientCreateManyAuthOptionsAccessAuth string
 
 const (
-	EnvelopeRecipientCreateManyAuthOptionsAccessAuthAccount       EnvelopeRecipientCreateManyAuthOptionsAccessAuth = "ACCOUNT"
-	EnvelopeRecipientCreateManyAuthOptionsAccessAuthTwoFactorAuth EnvelopeRecipientCreateManyAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeRecipientCreateManyAuthOptionsAccessAuthAccount               EnvelopeRecipientCreateManyAuthOptionsAccessAuth = "ACCOUNT"
+	EnvelopeRecipientCreateManyAuthOptionsAccessAuthTwoFactorAuth         EnvelopeRecipientCreateManyAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeRecipientCreateManyAuthOptionsAccessAuthExternalTwoFactorAuth EnvelopeRecipientCreateManyAuthOptionsAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeRecipientCreateManyAuthOptionsAccessAuth) ToPointer() *EnvelopeRecipientCreateManyAuthOptionsAccessAuth {
@@ -397,6 +401,8 @@ func (e *EnvelopeRecipientCreateManyAuthOptionsAccessAuth) UnmarshalJSON(data []
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeRecipientCreateManyAuthOptionsAccessAuth(v)
 		return nil
 	default:
@@ -459,21 +465,23 @@ func (e *EnvelopeRecipientCreateManyAuthOptions) GetActionAuth() []EnvelopeRecip
 }
 
 type EnvelopeRecipientCreateManyDataResponse struct {
-	EnvelopeID        string                                   `json:"envelopeId"`
-	Role              EnvelopeRecipientCreateManyRoleResponse  `json:"role"`
-	ReadStatus        EnvelopeRecipientCreateManyReadStatus    `json:"readStatus"`
-	SigningStatus     EnvelopeRecipientCreateManySigningStatus `json:"signingStatus"`
-	SendStatus        EnvelopeRecipientCreateManySendStatus    `json:"sendStatus"`
-	ID                float64                                  `json:"id"`
-	Email             string                                   `json:"email"`
-	Name              string                                   `json:"name"`
-	Token             string                                   `json:"token"`
-	DocumentDeletedAt *string                                  `json:"documentDeletedAt"`
-	Expired           *string                                  `json:"expired"`
-	SignedAt          *string                                  `json:"signedAt"`
-	AuthOptions       *EnvelopeRecipientCreateManyAuthOptions  `json:"authOptions"`
-	SigningOrder      *float64                                 `json:"signingOrder"`
-	RejectionReason   *string                                  `json:"rejectionReason"`
+	EnvelopeID           string                                   `json:"envelopeId"`
+	Role                 EnvelopeRecipientCreateManyRoleResponse  `json:"role"`
+	ReadStatus           EnvelopeRecipientCreateManyReadStatus    `json:"readStatus"`
+	SigningStatus        EnvelopeRecipientCreateManySigningStatus `json:"signingStatus"`
+	SendStatus           EnvelopeRecipientCreateManySendStatus    `json:"sendStatus"`
+	ID                   float64                                  `json:"id"`
+	Email                string                                   `json:"email"`
+	Name                 string                                   `json:"name"`
+	Token                string                                   `json:"token"`
+	DocumentDeletedAt    *string                                  `json:"documentDeletedAt"`
+	Expired              *string                                  `json:"expired"`
+	ExpiresAt            *string                                  `json:"expiresAt"`
+	ExpirationNotifiedAt *string                                  `json:"expirationNotifiedAt"`
+	SignedAt             *string                                  `json:"signedAt"`
+	AuthOptions          *EnvelopeRecipientCreateManyAuthOptions  `json:"authOptions"`
+	SigningOrder         *float64                                 `json:"signingOrder"`
+	RejectionReason      *string                                  `json:"rejectionReason"`
 }
 
 func (e *EnvelopeRecipientCreateManyDataResponse) GetEnvelopeID() string {
@@ -551,6 +559,20 @@ func (e *EnvelopeRecipientCreateManyDataResponse) GetExpired() *string {
 		return nil
 	}
 	return e.Expired
+}
+
+func (e *EnvelopeRecipientCreateManyDataResponse) GetExpiresAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpiresAt
+}
+
+func (e *EnvelopeRecipientCreateManyDataResponse) GetExpirationNotifiedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpirationNotifiedAt
 }
 
 func (e *EnvelopeRecipientCreateManyDataResponse) GetSignedAt() *string {

@@ -2,19 +2,19 @@ speakeasyVersion: 1.708.2
 sources:
     documenso-OAS:
         sourceNamespace: documenso-v-2-beta-api
-        sourceRevisionDigest: sha256:e67a76191098517a8f35f6e19c0da9d6c2a68c62ecc84aff8f42146b2b10f751
-        sourceBlobDigest: sha256:75d5449aadff4a6f58c7af31b9fb170bef57450de48d6046c45769c025f99351
+        sourceRevisionDigest: sha256:42550ebff7a0ef94cc6e539d0311ce0a3fc4795f542621aa5d629952fe5d844c
+        sourceBlobDigest: sha256:a2d68964f7bb8984c751f39942af70ade3daa277a5c486530953760f7ab0ffac
         tags:
             - latest
-            - speakeasy-sdk-regen-1770165375
+            - speakeasy-sdk-regen-1797164832
 targets:
     documenso:
         source: documenso-OAS
         sourceNamespace: documenso-v-2-beta-api
-        sourceRevisionDigest: sha256:e67a76191098517a8f35f6e19c0da9d6c2a68c62ecc84aff8f42146b2b10f751
-        sourceBlobDigest: sha256:75d5449aadff4a6f58c7af31b9fb170bef57450de48d6046c45769c025f99351
+        sourceRevisionDigest: sha256:42550ebff7a0ef94cc6e539d0311ce0a3fc4795f542621aa5d629952fe5d844c
+        sourceBlobDigest: sha256:a2d68964f7bb8984c751f39942af70ade3daa277a5c486530953760f7ab0ffac
         codeSamplesNamespace: documenso-oas-go-code-samples
-        codeSamplesRevisionDigest: sha256:ec608f34b79bb7e9e7694df199b2bd450e0a49a795fe1682fda4f00c5fad5bbb
+        codeSamplesRevisionDigest: sha256:240a3faabc422e9e32499682fd56a5d50c66c624abaf73b8aff8c42f09a04f04
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

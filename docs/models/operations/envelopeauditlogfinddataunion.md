@@ -15,6 +15,18 @@ envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionD
 envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemDeleted(operations.DataEnvelopeItemDeleted{/* values here */})
 ```
 
+### DataEnvelopeItemUpdated
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemUpdated(operations.DataEnvelopeItemUpdated{/* values here */})
+```
+
+### DataEnvelopeItemPdfReplaced
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemPdfReplaced(operations.DataEnvelopeItemPdfReplaced{/* values here */})
+```
+
 ### DataEmailSent
 
 ```go
@@ -37,6 +49,12 @@ envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionD
 
 ```go
 envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentDeleted(operations.DataDocumentDeleted{/* values here */})
+```
+
+### DataDocumentCancelled
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentCancelled(operations.DataDocumentCancelled{/* values here */})
 ```
 
 ### DataDocumentMovedToTeam
@@ -159,6 +177,24 @@ envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionD
 envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentExternalIDUpdated(operations.DataDocumentExternalIDUpdated{/* values here */})
 ```
 
+### DataContentCreated
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataContentCreated(operations.DataContentCreated{/* values here */})
+```
+
+### DataContentDeleted
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataContentDeleted(operations.DataContentDeleted{/* values here */})
+```
+
+### DataContentUpdated
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataContentUpdated(operations.DataContentUpdated{/* values here */})
+```
+
 ### DataFieldCreated
 
 ```go
@@ -193,5 +229,41 @@ envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionD
 
 ```go
 envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataRecipientDeleted(operations.DataRecipientDeleted{/* values here */})
+```
+
+### DataDocumentRecipientExpired
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientExpired(operations.DataDocumentRecipientExpired{/* values here */})
+```
+
+### DataDocumentRecipientCscAuthenticated
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthenticated(operations.DataDocumentRecipientCscAuthenticated{/* values here */})
+```
+
+### DataDocumentRecipientCscAuthenticationFailed
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthenticationFailed(operations.DataDocumentRecipientCscAuthenticationFailed{/* values here */})
+```
+
+### DataDocumentRecipientCscSignRequested
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscSignRequested(operations.DataDocumentRecipientCscSignRequested{/* values here */})
+```
+
+### DataDocumentRecipientCscAuthorized
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthorized(operations.DataDocumentRecipientCscAuthorized{/* values here */})
+```
+
+### DataDocumentRecipientCscSigned
+
+```go
+envelopeAuditLogFindDataUnion := operations.CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscSigned(operations.DataDocumentRecipientCscSigned{/* values here */})
 ```
 

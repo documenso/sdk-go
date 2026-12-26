@@ -11,3 +11,4 @@
 | `EmailTypeAssistingRequest`  | ASSISTING_REQUEST            |
 | `EmailTypeCc`                | CC                           |
 | `EmailTypeDocumentCompleted` | DOCUMENT_COMPLETED           |
+| `EmailTypeReminder`          | REMINDER                     |

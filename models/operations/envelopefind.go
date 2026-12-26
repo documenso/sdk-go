@@ -75,6 +75,7 @@ const (
 	EnvelopeFindQueryParamStatusPending   EnvelopeFindQueryParamStatus = "PENDING"
 	EnvelopeFindQueryParamStatusCompleted EnvelopeFindQueryParamStatus = "COMPLETED"
 	EnvelopeFindQueryParamStatusRejected  EnvelopeFindQueryParamStatus = "REJECTED"
+	EnvelopeFindQueryParamStatusCancelled EnvelopeFindQueryParamStatus = "CANCELLED"
 )
 
 func (e EnvelopeFindQueryParamStatus) ToPointer() *EnvelopeFindQueryParamStatus {
@@ -93,10 +94,39 @@ func (e *EnvelopeFindQueryParamStatus) UnmarshalJSON(data []byte) error {
 	case "COMPLETED":
 		fallthrough
 	case "REJECTED":
+		fallthrough
+	case "CANCELLED":
 		*e = EnvelopeFindQueryParamStatus(v)
 		return nil
 	default:
 		return fmt.Errorf("invalid value for EnvelopeFindQueryParamStatus: %v", v)
+	}
+}
+
+// EnvelopeFindHasExpiredRecipients - Filter for envelopes that have at least one recipient whose signing link has expired.
+type EnvelopeFindHasExpiredRecipients string
+
+const (
+	EnvelopeFindHasExpiredRecipientsTrue  EnvelopeFindHasExpiredRecipients = "true"
+	EnvelopeFindHasExpiredRecipientsFalse EnvelopeFindHasExpiredRecipients = "false"
+)
+
+func (e EnvelopeFindHasExpiredRecipients) ToPointer() *EnvelopeFindHasExpiredRecipients {
+	return &e
+}
+func (e *EnvelopeFindHasExpiredRecipients) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "true":
+		fallthrough
+	case "false":
+		*e = EnvelopeFindHasExpiredRecipients(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeFindHasExpiredRecipients: %v", v)
 	}
 }
 
@@ -165,7 +195,9 @@ type EnvelopeFindRequest struct {
 	Source *EnvelopeFindQueryParamSource `queryParam:"style=form,explode=true,name=source"`
 	// Filter envelopes by the current status.
 	Status *EnvelopeFindQueryParamStatus `queryParam:"style=form,explode=true,name=status"`
-	// Filter envelopes by folder ID.
+	// Filter for envelopes that have at least one recipient whose signing link has expired.
+	HasExpiredRecipients *EnvelopeFindHasExpiredRecipients `queryParam:"style=form,explode=true,name=hasExpiredRecipients"`
+	// Filter envelopes by folder ID. When omitted, only root-level envelopes (not in any folder) are returned.
 	FolderID      *string                    `queryParam:"style=form,explode=true,name=folderId"`
 	OrderByColumn *EnvelopeFindOrderByColumn `queryParam:"style=form,explode=true,name=orderByColumn"`
 	// Sort direction.
@@ -232,6 +264,13 @@ func (e *EnvelopeFindRequest) GetStatus() *EnvelopeFindQueryParamStatus {
 	return e.Status
 }
 
+func (e *EnvelopeFindRequest) GetHasExpiredRecipients() *EnvelopeFindHasExpiredRecipients {
+	if e == nil {
+		return nil
+	}
+	return e.HasExpiredRecipients
+}
+
 func (e *EnvelopeFindRequest) GetFolderID() *string {
 	if e == nil {
 		return nil
@@ -286,6 +325,7 @@ const (
 	EnvelopeFindDataStatusPending   EnvelopeFindDataStatus = "PENDING"
 	EnvelopeFindDataStatusCompleted EnvelopeFindDataStatus = "COMPLETED"
 	EnvelopeFindDataStatusRejected  EnvelopeFindDataStatus = "REJECTED"
+	EnvelopeFindDataStatusCancelled EnvelopeFindDataStatus = "CANCELLED"
 )
 
 func (e EnvelopeFindDataStatus) ToPointer() *EnvelopeFindDataStatus {
@@ -304,6 +344,8 @@ func (e *EnvelopeFindDataStatus) UnmarshalJSON(data []byte) error {
 	case "COMPLETED":
 		fallthrough
 	case "REJECTED":
+		fallthrough
+	case "CANCELLED":
 		*e = EnvelopeFindDataStatus(v)
 		return nil
 	default:
@@ -372,8 +414,9 @@ func (e *EnvelopeFindVisibility) UnmarshalJSON(data []byte) error {
 type EnvelopeFindTemplateType string
 
 const (
-	EnvelopeFindTemplateTypePublic  EnvelopeFindTemplateType = "PUBLIC"
-	EnvelopeFindTemplateTypePrivate EnvelopeFindTemplateType = "PRIVATE"
+	EnvelopeFindTemplateTypePublic       EnvelopeFindTemplateType = "PUBLIC"
+	EnvelopeFindTemplateTypePrivate      EnvelopeFindTemplateType = "PRIVATE"
+	EnvelopeFindTemplateTypeOrganisation EnvelopeFindTemplateType = "ORGANISATION"
 )
 
 func (e EnvelopeFindTemplateType) ToPointer() *EnvelopeFindTemplateType {
@@ -388,6 +431,8 @@ func (e *EnvelopeFindTemplateType) UnmarshalJSON(data []byte) error {
 	case "PUBLIC":
 		fallthrough
 	case "PRIVATE":
+		fallthrough
+	case "ORGANISATION":
 		*e = EnvelopeFindTemplateType(v)
 		return nil
 	default:
@@ -398,8 +443,9 @@ func (e *EnvelopeFindTemplateType) UnmarshalJSON(data []byte) error {
 type EnvelopeFindGlobalAccessAuth string
 
 const (
-	EnvelopeFindGlobalAccessAuthAccount       EnvelopeFindGlobalAccessAuth = "ACCOUNT"
-	EnvelopeFindGlobalAccessAuthTwoFactorAuth EnvelopeFindGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeFindGlobalAccessAuthAccount               EnvelopeFindGlobalAccessAuth = "ACCOUNT"
+	EnvelopeFindGlobalAccessAuthTwoFactorAuth         EnvelopeFindGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeFindGlobalAccessAuthExternalTwoFactorAuth EnvelopeFindGlobalAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeFindGlobalAccessAuth) ToPointer() *EnvelopeFindGlobalAccessAuth {
@@ -414,6 +460,8 @@ func (e *EnvelopeFindGlobalAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeFindGlobalAccessAuth(v)
 		return nil
 	default:
@@ -703,8 +751,9 @@ func (e *EnvelopeFindSendStatus) UnmarshalJSON(data []byte) error {
 type EnvelopeFindAccessAuth string
 
 const (
-	EnvelopeFindAccessAuthAccount       EnvelopeFindAccessAuth = "ACCOUNT"
-	EnvelopeFindAccessAuthTwoFactorAuth EnvelopeFindAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeFindAccessAuthAccount               EnvelopeFindAccessAuth = "ACCOUNT"
+	EnvelopeFindAccessAuthTwoFactorAuth         EnvelopeFindAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeFindAccessAuthExternalTwoFactorAuth EnvelopeFindAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeFindAccessAuth) ToPointer() *EnvelopeFindAccessAuth {
@@ -719,6 +768,8 @@ func (e *EnvelopeFindAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeFindAccessAuth(v)
 		return nil
 	default:
@@ -781,21 +832,23 @@ func (e *EnvelopeFindRecipientAuthOptions) GetActionAuth() []EnvelopeFindActionA
 }
 
 type EnvelopeFindRecipient struct {
-	EnvelopeID        string                            `json:"envelopeId"`
-	Role              EnvelopeFindRole                  `json:"role"`
-	ReadStatus        EnvelopeFindReadStatus            `json:"readStatus"`
-	SigningStatus     EnvelopeFindSigningStatus         `json:"signingStatus"`
-	SendStatus        EnvelopeFindSendStatus            `json:"sendStatus"`
-	ID                float64                           `json:"id"`
-	Email             string                            `json:"email"`
-	Name              string                            `json:"name"`
-	Token             string                            `json:"token"`
-	DocumentDeletedAt *string                           `json:"documentDeletedAt"`
-	Expired           *string                           `json:"expired"`
-	SignedAt          *string                           `json:"signedAt"`
-	AuthOptions       *EnvelopeFindRecipientAuthOptions `json:"authOptions"`
-	SigningOrder      *float64                          `json:"signingOrder"`
-	RejectionReason   *string                           `json:"rejectionReason"`
+	EnvelopeID           string                            `json:"envelopeId"`
+	Role                 EnvelopeFindRole                  `json:"role"`
+	ReadStatus           EnvelopeFindReadStatus            `json:"readStatus"`
+	SigningStatus        EnvelopeFindSigningStatus         `json:"signingStatus"`
+	SendStatus           EnvelopeFindSendStatus            `json:"sendStatus"`
+	ID                   float64                           `json:"id"`
+	Email                string                            `json:"email"`
+	Name                 string                            `json:"name"`
+	Token                string                            `json:"token"`
+	DocumentDeletedAt    *string                           `json:"documentDeletedAt"`
+	Expired              *string                           `json:"expired"`
+	ExpiresAt            *string                           `json:"expiresAt"`
+	ExpirationNotifiedAt *string                           `json:"expirationNotifiedAt"`
+	SignedAt             *string                           `json:"signedAt"`
+	AuthOptions          *EnvelopeFindRecipientAuthOptions `json:"authOptions"`
+	SigningOrder         *float64                          `json:"signingOrder"`
+	RejectionReason      *string                           `json:"rejectionReason"`
 }
 
 func (e *EnvelopeFindRecipient) GetEnvelopeID() string {
@@ -873,6 +926,20 @@ func (e *EnvelopeFindRecipient) GetExpired() *string {
 		return nil
 	}
 	return e.Expired
+}
+
+func (e *EnvelopeFindRecipient) GetExpiresAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpiresAt
+}
+
+func (e *EnvelopeFindRecipient) GetExpirationNotifiedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpirationNotifiedAt
 }
 
 func (e *EnvelopeFindRecipient) GetSignedAt() *string {

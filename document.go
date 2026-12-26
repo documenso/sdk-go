@@ -32,7 +32,9 @@ func newDocument(rootSDK *Documenso, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // DocumentGetMany - Get multiple documents
-// Retrieve multiple documents by their IDs
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Retrieve multiple documents by their IDs
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Document) DocumentGetMany(ctx context.Context, request operations.DocumentGetManyRequest, opts ...operations.Option) (*operations.DocumentGetManyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -344,7 +346,9 @@ func (s *Document) DocumentGetMany(ctx context.Context, request operations.Docum
 }
 
 // DocumentDownload - Download document (beta)
-// Get a pre-signed download URL for the original or signed version of a document
+// Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Get a pre-signed download URL for the original or signed version of a document
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Document) DocumentDownload(ctx context.Context, documentID float64, version *operations.DocumentDownloadBetaVersion, opts ...operations.Option) (*operations.DocumentDownloadBetaResponse, error) {
 	request := operations.DocumentDownloadBetaRequest{
 		DocumentID: documentID,

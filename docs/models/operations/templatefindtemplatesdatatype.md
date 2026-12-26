@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                                   | Value                                  |
-| -------------------------------------- | -------------------------------------- |
-| `TemplateFindTemplatesDataTypePublic`  | PUBLIC                                 |
-| `TemplateFindTemplatesDataTypePrivate` | PRIVATE                                |
+| Name                                        | Value                                       |
+| ------------------------------------------- | ------------------------------------------- |
+| `TemplateFindTemplatesDataTypePublic`       | PUBLIC                                      |
+| `TemplateFindTemplatesDataTypePrivate`      | PRIVATE                                     |
+| `TemplateFindTemplatesDataTypeOrganisation` | ORGANISATION                                |
