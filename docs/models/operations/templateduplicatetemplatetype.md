@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                                   | Value                                  |
-| -------------------------------------- | -------------------------------------- |
-| `TemplateDuplicateTemplateTypePublic`  | PUBLIC                                 |
-| `TemplateDuplicateTemplateTypePrivate` | PRIVATE                                |
+| Name                                        | Value                                       |
+| ------------------------------------------- | ------------------------------------------- |
+| `TemplateDuplicateTemplateTypePublic`       | PUBLIC                                      |
+| `TemplateDuplicateTemplateTypePrivate`      | PRIVATE                                     |
+| `TemplateDuplicateTemplateTypeOrganisation` | ORGANISATION                                |

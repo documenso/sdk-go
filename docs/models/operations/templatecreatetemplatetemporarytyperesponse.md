@@ -3,7 +3,8 @@
 
 ## Values
 
-| Name                                                 | Value                                                |
-| ---------------------------------------------------- | ---------------------------------------------------- |
-| `TemplateCreateTemplateTemporaryTypeResponsePublic`  | PUBLIC                                               |
-| `TemplateCreateTemplateTemporaryTypeResponsePrivate` | PRIVATE                                              |
+| Name                                                      | Value                                                     |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| `TemplateCreateTemplateTemporaryTypeResponsePublic`       | PUBLIC                                                    |
+| `TemplateCreateTemplateTemporaryTypeResponsePrivate`      | PRIVATE                                                   |
+| `TemplateCreateTemplateTemporaryTypeResponseOrganisation` | ORGANISATION                                              |

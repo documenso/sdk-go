@@ -11,3 +11,4 @@ Filter documents by the current status
 | `DocumentFindQueryParamStatusPending`   | PENDING                                 |
 | `DocumentFindQueryParamStatusCompleted` | COMPLETED                               |
 | `DocumentFindQueryParamStatusRejected`  | REJECTED                                |
+| `DocumentFindQueryParamStatusCancelled` | CANCELLED                               |

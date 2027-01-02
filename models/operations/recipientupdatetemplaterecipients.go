@@ -48,8 +48,9 @@ func (e *RecipientUpdateTemplateRecipientsRoleRequest) UnmarshalJSON(data []byte
 type RecipientUpdateTemplateRecipientsAccessAuthRequest string
 
 const (
-	RecipientUpdateTemplateRecipientsAccessAuthRequestAccount       RecipientUpdateTemplateRecipientsAccessAuthRequest = "ACCOUNT"
-	RecipientUpdateTemplateRecipientsAccessAuthRequestTwoFactorAuth RecipientUpdateTemplateRecipientsAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientUpdateTemplateRecipientsAccessAuthRequestAccount               RecipientUpdateTemplateRecipientsAccessAuthRequest = "ACCOUNT"
+	RecipientUpdateTemplateRecipientsAccessAuthRequestTwoFactorAuth         RecipientUpdateTemplateRecipientsAccessAuthRequest = "TWO_FACTOR_AUTH"
+	RecipientUpdateTemplateRecipientsAccessAuthRequestExternalTwoFactorAuth RecipientUpdateTemplateRecipientsAccessAuthRequest = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientUpdateTemplateRecipientsAccessAuthRequest) ToPointer() *RecipientUpdateTemplateRecipientsAccessAuthRequest {
@@ -64,6 +65,8 @@ func (e *RecipientUpdateTemplateRecipientsAccessAuthRequest) UnmarshalJSON(data 
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientUpdateTemplateRecipientsAccessAuthRequest(v)
 		return nil
 	default:
@@ -111,7 +114,7 @@ type RecipientUpdateTemplateRecipientsRecipientRequest struct {
 	Email        *string                                              `json:"email,omitempty"`
 	Name         *string                                              `json:"name,omitempty"`
 	Role         *RecipientUpdateTemplateRecipientsRoleRequest        `json:"role,omitempty"`
-	SigningOrder *float64                                             `json:"signingOrder,omitempty"`
+	SigningOrder *int64                                               `json:"signingOrder,omitempty"`
 	AccessAuth   []RecipientUpdateTemplateRecipientsAccessAuthRequest `json:"accessAuth,omitempty"`
 	ActionAuth   []RecipientUpdateTemplateRecipientsActionAuthRequest `json:"actionAuth,omitempty"`
 }
@@ -144,7 +147,7 @@ func (r *RecipientUpdateTemplateRecipientsRecipientRequest) GetRole() *Recipient
 	return r.Role
 }
 
-func (r *RecipientUpdateTemplateRecipientsRecipientRequest) GetSigningOrder() *float64 {
+func (r *RecipientUpdateTemplateRecipientsRecipientRequest) GetSigningOrder() *int64 {
 	if r == nil {
 		return nil
 	}
@@ -303,8 +306,9 @@ func (e *RecipientUpdateTemplateRecipientsSendStatus) UnmarshalJSON(data []byte)
 type RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth string
 
 const (
-	RecipientUpdateTemplateRecipientsAuthOptionsAccessAuthAccount       RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth = "ACCOUNT"
-	RecipientUpdateTemplateRecipientsAuthOptionsAccessAuthTwoFactorAuth RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientUpdateTemplateRecipientsAuthOptionsAccessAuthAccount               RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth = "ACCOUNT"
+	RecipientUpdateTemplateRecipientsAuthOptionsAccessAuthTwoFactorAuth         RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientUpdateTemplateRecipientsAuthOptionsAccessAuthExternalTwoFactorAuth RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth) ToPointer() *RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth {
@@ -319,6 +323,8 @@ func (e *RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth) UnmarshalJSON(d
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientUpdateTemplateRecipientsAuthOptionsAccessAuth(v)
 		return nil
 	default:
@@ -433,6 +439,38 @@ func (e *RecipientUpdateTemplateRecipientsType) UnmarshalJSON(data []byte) error
 	}
 }
 
+type RecipientUpdateTemplateRecipientsOverflow10 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow10Auto       RecipientUpdateTemplateRecipientsOverflow10 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow10Horizontal RecipientUpdateTemplateRecipientsOverflow10 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow10Vertical   RecipientUpdateTemplateRecipientsOverflow10 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow10Crop       RecipientUpdateTemplateRecipientsOverflow10 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow10) ToPointer() *RecipientUpdateTemplateRecipientsOverflow10 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow10) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow10(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow10: %v", v)
+	}
+}
+
 type RecipientUpdateTemplateRecipientsFieldMetaTypeDropdown string
 
 const (
@@ -484,6 +522,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaDropdown struct {
 	Required     *bool                                                  `json:"required,omitempty"`
 	ReadOnly     *bool                                                  `json:"readOnly,omitempty"`
 	FontSize     *float64                                               `default:"12" json:"fontSize"`
+	Overflow     *RecipientUpdateTemplateRecipientsOverflow10           `json:"overflow,omitempty"`
 	Type         RecipientUpdateTemplateRecipientsFieldMetaTypeDropdown `json:"type"`
 	Values       []RecipientUpdateTemplateRecipientsValue3              `json:"values,omitempty"`
 	DefaultValue *string                                                `json:"defaultValue,omitempty"`
@@ -535,6 +574,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaDropdown) GetFontSize() *floa
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaDropdown) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow10 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaDropdown) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeDropdown {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeDropdown("")
@@ -554,6 +600,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaDropdown) GetDefaultValue() *
 		return nil
 	}
 	return r.DefaultValue
+}
+
+type RecipientUpdateTemplateRecipientsOverflow9 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow9Auto       RecipientUpdateTemplateRecipientsOverflow9 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow9Horizontal RecipientUpdateTemplateRecipientsOverflow9 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow9Vertical   RecipientUpdateTemplateRecipientsOverflow9 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow9Crop       RecipientUpdateTemplateRecipientsOverflow9 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow9) ToPointer() *RecipientUpdateTemplateRecipientsOverflow9 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow9) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow9(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow9: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeCheckbox string
@@ -649,7 +727,9 @@ type RecipientUpdateTemplateRecipientsFieldMetaCheckbox struct {
 	Required         *bool                                                  `json:"required,omitempty"`
 	ReadOnly         *bool                                                  `json:"readOnly,omitempty"`
 	FontSize         *float64                                               `default:"12" json:"fontSize"`
+	Overflow         *RecipientUpdateTemplateRecipientsOverflow9            `json:"overflow,omitempty"`
 	Type             RecipientUpdateTemplateRecipientsFieldMetaTypeCheckbox `json:"type"`
+	HideLabel        *bool                                                  `json:"hideLabel,omitempty"`
 	Values           []RecipientUpdateTemplateRecipientsValue2              `json:"values,omitempty"`
 	ValidationRule   *string                                                `json:"validationRule,omitempty"`
 	ValidationLength *float64                                               `json:"validationLength,omitempty"`
@@ -702,11 +782,25 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetFontSize() *floa
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow9 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeCheckbox {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeCheckbox("")
 	}
 	return r.Type
+}
+
+func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetHideLabel() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.HideLabel
 }
 
 func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetValues() []RecipientUpdateTemplateRecipientsValue2 {
@@ -735,6 +829,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaCheckbox) GetDirection() *Rec
 		return nil
 	}
 	return r.Direction
+}
+
+type RecipientUpdateTemplateRecipientsOverflow8 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow8Auto       RecipientUpdateTemplateRecipientsOverflow8 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow8Horizontal RecipientUpdateTemplateRecipientsOverflow8 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow8Vertical   RecipientUpdateTemplateRecipientsOverflow8 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow8Crop       RecipientUpdateTemplateRecipientsOverflow8 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow8) ToPointer() *RecipientUpdateTemplateRecipientsOverflow8 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow8) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow8(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow8: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeRadio string
@@ -830,7 +956,9 @@ type RecipientUpdateTemplateRecipientsFieldMetaRadio struct {
 	Required    *bool                                               `json:"required,omitempty"`
 	ReadOnly    *bool                                               `json:"readOnly,omitempty"`
 	FontSize    *float64                                            `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow8         `json:"overflow,omitempty"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeRadio `json:"type"`
+	HideLabel   *bool                                               `json:"hideLabel,omitempty"`
 	Values      []RecipientUpdateTemplateRecipientsValue1           `json:"values,omitempty"`
 	Direction   *RecipientUpdateTemplateRecipientsDirection1        `default:"vertical" json:"direction"`
 }
@@ -881,11 +1009,25 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetFontSize() *float64
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow8 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeRadio {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeRadio("")
 	}
 	return r.Type
+}
+
+func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetHideLabel() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.HideLabel
 }
 
 func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetValues() []RecipientUpdateTemplateRecipientsValue1 {
@@ -900,6 +1042,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaRadio) GetDirection() *Recipi
 		return nil
 	}
 	return r.Direction
+}
+
+type RecipientUpdateTemplateRecipientsOverflow7 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow7Auto       RecipientUpdateTemplateRecipientsOverflow7 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow7Horizontal RecipientUpdateTemplateRecipientsOverflow7 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow7Vertical   RecipientUpdateTemplateRecipientsOverflow7 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow7Crop       RecipientUpdateTemplateRecipientsOverflow7 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow7) ToPointer() *RecipientUpdateTemplateRecipientsOverflow7 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow7) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow7(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow7: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeNumber string
@@ -989,6 +1163,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaNumber struct {
 	Required      *bool                                                `json:"required,omitempty"`
 	ReadOnly      *bool                                                `json:"readOnly,omitempty"`
 	FontSize      *float64                                             `default:"12" json:"fontSize"`
+	Overflow      *RecipientUpdateTemplateRecipientsOverflow7          `json:"overflow,omitempty"`
 	Type          RecipientUpdateTemplateRecipientsFieldMetaTypeNumber `json:"type"`
 	NumberFormat  *string                                              `json:"numberFormat,omitempty"`
 	Value         *string                                              `json:"value,omitempty"`
@@ -1044,6 +1219,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaNumber) GetFontSize() *float6
 		return nil
 	}
 	return r.FontSize
+}
+
+func (r *RecipientUpdateTemplateRecipientsFieldMetaNumber) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow7 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
 }
 
 func (r *RecipientUpdateTemplateRecipientsFieldMetaNumber) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeNumber {
@@ -1107,6 +1289,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaNumber) GetVerticalAlign() *R
 		return nil
 	}
 	return r.VerticalAlign
+}
+
+type RecipientUpdateTemplateRecipientsOverflow6 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow6Auto       RecipientUpdateTemplateRecipientsOverflow6 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow6Horizontal RecipientUpdateTemplateRecipientsOverflow6 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow6Vertical   RecipientUpdateTemplateRecipientsOverflow6 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow6Crop       RecipientUpdateTemplateRecipientsOverflow6 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow6) ToPointer() *RecipientUpdateTemplateRecipientsOverflow6 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow6) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow6(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow6: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeText string
@@ -1196,6 +1410,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaText struct {
 	Required       *bool                                              `json:"required,omitempty"`
 	ReadOnly       *bool                                              `json:"readOnly,omitempty"`
 	FontSize       *float64                                           `default:"12" json:"fontSize"`
+	Overflow       *RecipientUpdateTemplateRecipientsOverflow6        `json:"overflow,omitempty"`
 	Type           RecipientUpdateTemplateRecipientsFieldMetaTypeText `json:"type"`
 	Text           *string                                            `json:"text,omitempty"`
 	CharacterLimit *float64                                           `json:"characterLimit,omitempty"`
@@ -1251,6 +1466,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaText) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaText) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow6 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaText) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeText {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeText("")
@@ -1298,6 +1520,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaText) GetVerticalAlign() *Rec
 		return nil
 	}
 	return r.VerticalAlign
+}
+
+type RecipientUpdateTemplateRecipientsOverflow5 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow5Auto       RecipientUpdateTemplateRecipientsOverflow5 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow5Horizontal RecipientUpdateTemplateRecipientsOverflow5 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow5Vertical   RecipientUpdateTemplateRecipientsOverflow5 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow5Crop       RecipientUpdateTemplateRecipientsOverflow5 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow5) ToPointer() *RecipientUpdateTemplateRecipientsOverflow5 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow5) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow5(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow5: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeDate string
@@ -1358,6 +1612,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaDate struct {
 	Required    *bool                                              `json:"required,omitempty"`
 	ReadOnly    *bool                                              `json:"readOnly,omitempty"`
 	FontSize    *float64                                           `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow5        `default:"auto" json:"overflow"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeDate `json:"type"`
 	TextAlign   *RecipientUpdateTemplateRecipientsTextAlign4       `json:"textAlign,omitempty"`
 }
@@ -1408,6 +1663,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaDate) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaDate) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow5 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaDate) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeDate {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeDate("")
@@ -1420,6 +1682,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaDate) GetTextAlign() *Recipie
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientUpdateTemplateRecipientsOverflow4 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow4Auto       RecipientUpdateTemplateRecipientsOverflow4 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow4Horizontal RecipientUpdateTemplateRecipientsOverflow4 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow4Vertical   RecipientUpdateTemplateRecipientsOverflow4 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow4Crop       RecipientUpdateTemplateRecipientsOverflow4 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow4) ToPointer() *RecipientUpdateTemplateRecipientsOverflow4 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow4) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow4(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow4: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeEmail string
@@ -1480,6 +1774,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaEmail struct {
 	Required    *bool                                               `json:"required,omitempty"`
 	ReadOnly    *bool                                               `json:"readOnly,omitempty"`
 	FontSize    *float64                                            `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow4         `default:"auto" json:"overflow"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeEmail `json:"type"`
 	TextAlign   *RecipientUpdateTemplateRecipientsTextAlign3        `json:"textAlign,omitempty"`
 }
@@ -1530,6 +1825,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaEmail) GetFontSize() *float64
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaEmail) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow4 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaEmail) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeEmail {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeEmail("")
@@ -1542,6 +1844,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaEmail) GetTextAlign() *Recipi
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientUpdateTemplateRecipientsOverflow3 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow3Auto       RecipientUpdateTemplateRecipientsOverflow3 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow3Horizontal RecipientUpdateTemplateRecipientsOverflow3 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow3Vertical   RecipientUpdateTemplateRecipientsOverflow3 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow3Crop       RecipientUpdateTemplateRecipientsOverflow3 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow3) ToPointer() *RecipientUpdateTemplateRecipientsOverflow3 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow3) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow3(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow3: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeName string
@@ -1602,6 +1936,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaName struct {
 	Required    *bool                                              `json:"required,omitempty"`
 	ReadOnly    *bool                                              `json:"readOnly,omitempty"`
 	FontSize    *float64                                           `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow3        `json:"overflow,omitempty"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeName `json:"type"`
 	TextAlign   *RecipientUpdateTemplateRecipientsTextAlign2       `json:"textAlign,omitempty"`
 }
@@ -1652,6 +1987,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaName) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaName) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow3 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaName) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeName {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeName("")
@@ -1664,6 +2006,38 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaName) GetTextAlign() *Recipie
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientUpdateTemplateRecipientsOverflow2 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow2Auto       RecipientUpdateTemplateRecipientsOverflow2 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow2Horizontal RecipientUpdateTemplateRecipientsOverflow2 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow2Vertical   RecipientUpdateTemplateRecipientsOverflow2 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow2Crop       RecipientUpdateTemplateRecipientsOverflow2 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow2) ToPointer() *RecipientUpdateTemplateRecipientsOverflow2 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow2: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeInitials string
@@ -1718,14 +2092,42 @@ func (e *RecipientUpdateTemplateRecipientsTextAlign1) UnmarshalJSON(data []byte)
 	}
 }
 
+type RecipientUpdateTemplateRecipientsFontFamily string
+
+const (
+	RecipientUpdateTemplateRecipientsFontFamilySansSerif   RecipientUpdateTemplateRecipientsFontFamily = "sans-serif"
+	RecipientUpdateTemplateRecipientsFontFamilyHandwriting RecipientUpdateTemplateRecipientsFontFamily = "handwriting"
+)
+
+func (e RecipientUpdateTemplateRecipientsFontFamily) ToPointer() *RecipientUpdateTemplateRecipientsFontFamily {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsFontFamily) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "sans-serif":
+		fallthrough
+	case "handwriting":
+		*e = RecipientUpdateTemplateRecipientsFontFamily(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsFontFamily: %v", v)
+	}
+}
+
 type RecipientUpdateTemplateRecipientsFieldMetaInitials struct {
 	Label       *string                                                `json:"label,omitempty"`
 	Placeholder *string                                                `json:"placeholder,omitempty"`
 	Required    *bool                                                  `json:"required,omitempty"`
 	ReadOnly    *bool                                                  `json:"readOnly,omitempty"`
 	FontSize    *float64                                               `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow2            `json:"overflow,omitempty"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeInitials `json:"type"`
 	TextAlign   *RecipientUpdateTemplateRecipientsTextAlign1           `json:"textAlign,omitempty"`
+	FontFamily  *RecipientUpdateTemplateRecipientsFontFamily           `json:"fontFamily,omitempty"`
 }
 
 func (r RecipientUpdateTemplateRecipientsFieldMetaInitials) MarshalJSON() ([]byte, error) {
@@ -1774,6 +2176,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaInitials) GetFontSize() *floa
 	return r.FontSize
 }
 
+func (r *RecipientUpdateTemplateRecipientsFieldMetaInitials) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow2 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientUpdateTemplateRecipientsFieldMetaInitials) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeInitials {
 	if r == nil {
 		return RecipientUpdateTemplateRecipientsFieldMetaTypeInitials("")
@@ -1786,6 +2195,45 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaInitials) GetTextAlign() *Rec
 		return nil
 	}
 	return r.TextAlign
+}
+
+func (r *RecipientUpdateTemplateRecipientsFieldMetaInitials) GetFontFamily() *RecipientUpdateTemplateRecipientsFontFamily {
+	if r == nil {
+		return nil
+	}
+	return r.FontFamily
+}
+
+type RecipientUpdateTemplateRecipientsOverflow1 string
+
+const (
+	RecipientUpdateTemplateRecipientsOverflow1Auto       RecipientUpdateTemplateRecipientsOverflow1 = "auto"
+	RecipientUpdateTemplateRecipientsOverflow1Horizontal RecipientUpdateTemplateRecipientsOverflow1 = "horizontal"
+	RecipientUpdateTemplateRecipientsOverflow1Vertical   RecipientUpdateTemplateRecipientsOverflow1 = "vertical"
+	RecipientUpdateTemplateRecipientsOverflow1Crop       RecipientUpdateTemplateRecipientsOverflow1 = "crop"
+)
+
+func (e RecipientUpdateTemplateRecipientsOverflow1) ToPointer() *RecipientUpdateTemplateRecipientsOverflow1 {
+	return &e
+}
+func (e *RecipientUpdateTemplateRecipientsOverflow1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientUpdateTemplateRecipientsOverflow1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientUpdateTemplateRecipientsOverflow1: %v", v)
+	}
 }
 
 type RecipientUpdateTemplateRecipientsFieldMetaTypeSignature string
@@ -1817,6 +2265,7 @@ type RecipientUpdateTemplateRecipientsFieldMetaSignature struct {
 	Required    *bool                                                   `json:"required,omitempty"`
 	ReadOnly    *bool                                                   `json:"readOnly,omitempty"`
 	FontSize    *float64                                                `default:"12" json:"fontSize"`
+	Overflow    *RecipientUpdateTemplateRecipientsOverflow1             `default:"auto" json:"overflow"`
 	Type        RecipientUpdateTemplateRecipientsFieldMetaTypeSignature `json:"type"`
 }
 
@@ -1864,6 +2313,13 @@ func (r *RecipientUpdateTemplateRecipientsFieldMetaSignature) GetFontSize() *flo
 		return nil
 	}
 	return r.FontSize
+}
+
+func (r *RecipientUpdateTemplateRecipientsFieldMetaSignature) GetOverflow() *RecipientUpdateTemplateRecipientsOverflow1 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
 }
 
 func (r *RecipientUpdateTemplateRecipientsFieldMetaSignature) GetType() RecipientUpdateTemplateRecipientsFieldMetaTypeSignature {
@@ -2127,6 +2583,8 @@ type RecipientUpdateTemplateRecipientsField struct {
 	CustomText     string                                           `json:"customText"`
 	Inserted       bool                                             `json:"inserted"`
 	FieldMeta      *RecipientUpdateTemplateRecipientsFieldMetaUnion `json:"fieldMeta"`
+	GroupID        *string                                          `json:"groupId"`
+	ExternalID     *string                                          `json:"externalId"`
 	DocumentID     *float64                                         `json:"documentId,omitempty"`
 	TemplateID     *float64                                         `json:"templateId,omitempty"`
 }
@@ -2229,6 +2687,20 @@ func (r *RecipientUpdateTemplateRecipientsField) GetFieldMeta() *RecipientUpdate
 	return r.FieldMeta
 }
 
+func (r *RecipientUpdateTemplateRecipientsField) GetGroupID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.GroupID
+}
+
+func (r *RecipientUpdateTemplateRecipientsField) GetExternalID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExternalID
+}
+
 func (r *RecipientUpdateTemplateRecipientsField) GetDocumentID() *float64 {
 	if r == nil {
 		return nil
@@ -2244,24 +2716,26 @@ func (r *RecipientUpdateTemplateRecipientsField) GetTemplateID() *float64 {
 }
 
 type RecipientUpdateTemplateRecipientsRecipientResponse struct {
-	EnvelopeID        string                                         `json:"envelopeId"`
-	Role              RecipientUpdateTemplateRecipientsRoleResponse  `json:"role"`
-	ReadStatus        RecipientUpdateTemplateRecipientsReadStatus    `json:"readStatus"`
-	SigningStatus     RecipientUpdateTemplateRecipientsSigningStatus `json:"signingStatus"`
-	SendStatus        RecipientUpdateTemplateRecipientsSendStatus    `json:"sendStatus"`
-	ID                float64                                        `json:"id"`
-	Email             string                                         `json:"email"`
-	Name              string                                         `json:"name"`
-	Token             string                                         `json:"token"`
-	DocumentDeletedAt *string                                        `json:"documentDeletedAt"`
-	Expired           *string                                        `json:"expired"`
-	SignedAt          *string                                        `json:"signedAt"`
-	AuthOptions       *RecipientUpdateTemplateRecipientsAuthOptions  `json:"authOptions"`
-	SigningOrder      *float64                                       `json:"signingOrder"`
-	RejectionReason   *string                                        `json:"rejectionReason"`
-	Fields            []RecipientUpdateTemplateRecipientsField       `json:"fields"`
-	DocumentID        *float64                                       `json:"documentId,omitempty"`
-	TemplateID        *float64                                       `json:"templateId,omitempty"`
+	EnvelopeID           string                                         `json:"envelopeId"`
+	Role                 RecipientUpdateTemplateRecipientsRoleResponse  `json:"role"`
+	ReadStatus           RecipientUpdateTemplateRecipientsReadStatus    `json:"readStatus"`
+	SigningStatus        RecipientUpdateTemplateRecipientsSigningStatus `json:"signingStatus"`
+	SendStatus           RecipientUpdateTemplateRecipientsSendStatus    `json:"sendStatus"`
+	ID                   float64                                        `json:"id"`
+	Email                string                                         `json:"email"`
+	Name                 string                                         `json:"name"`
+	Token                string                                         `json:"token"`
+	DocumentDeletedAt    *string                                        `json:"documentDeletedAt"`
+	Expired              *string                                        `json:"expired"`
+	ExpiresAt            *string                                        `json:"expiresAt"`
+	ExpirationNotifiedAt *string                                        `json:"expirationNotifiedAt"`
+	SignedAt             *string                                        `json:"signedAt"`
+	AuthOptions          *RecipientUpdateTemplateRecipientsAuthOptions  `json:"authOptions"`
+	SigningOrder         *float64                                       `json:"signingOrder"`
+	RejectionReason      *string                                        `json:"rejectionReason"`
+	Fields               []RecipientUpdateTemplateRecipientsField       `json:"fields"`
+	DocumentID           *float64                                       `json:"documentId,omitempty"`
+	TemplateID           *float64                                       `json:"templateId,omitempty"`
 }
 
 func (r *RecipientUpdateTemplateRecipientsRecipientResponse) GetEnvelopeID() string {
@@ -2339,6 +2813,20 @@ func (r *RecipientUpdateTemplateRecipientsRecipientResponse) GetExpired() *strin
 		return nil
 	}
 	return r.Expired
+}
+
+func (r *RecipientUpdateTemplateRecipientsRecipientResponse) GetExpiresAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpiresAt
+}
+
+func (r *RecipientUpdateTemplateRecipientsRecipientResponse) GetExpirationNotifiedAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpirationNotifiedAt
 }
 
 func (r *RecipientUpdateTemplateRecipientsRecipientResponse) GetSignedAt() *string {

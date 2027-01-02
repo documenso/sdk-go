@@ -15,3 +15,15 @@ changeUnion2 := operations.CreateChangeUnion2ChangeDimension(operations.ChangeDi
 changeUnion2 := operations.CreateChangeUnion2ChangePosition(operations.ChangePosition{/* values here */})
 ```
 
+### ChangeGroupID
+
+```go
+changeUnion2 := operations.CreateChangeUnion2ChangeGroupID(operations.ChangeGroupID{/* values here */})
+```
+
+### ChangeExternalID
+
+```go
+changeUnion2 := operations.CreateChangeUnion2ChangeExternalID(operations.ChangeExternalID{/* values here */})
+```
+

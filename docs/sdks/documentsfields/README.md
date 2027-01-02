@@ -1,19 +1,24 @@
-# Documents.Fields
+# ~~Documents.Fields~~
+
+> [!WARNING]
+> This SDK is **DEPRECATED**
 
 ## Overview
 
 ### Available Operations
 
-* [Get](#get) - Get document field
-* [Create](#create) - Create document field
-* [CreateMany](#createmany) - Create document fields
-* [Update](#update) - Update document field
-* [UpdateMany](#updatemany) - Update document fields
-* [Delete](#delete) - Delete document field
+* [~~Get~~](#get) - Get document field :warning: **Deprecated**
+* [~~Create~~](#create) - Create document field :warning: **Deprecated**
+* [~~CreateMany~~](#createmany) - Create document fields :warning: **Deprecated**
+* [~~Update~~](#update) - Update document field :warning: **Deprecated**
+* [~~UpdateMany~~](#updatemany) - Update document fields :warning: **Deprecated**
+* [~~Delete~~](#delete) - Delete document field :warning: **Deprecated**
 
-## Get
+## ~~Get~~
 
-Returns a single field. If you want to retrieve all the fields for a document, use the "Get Document" endpoint.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Returns a single field. If you want to retrieve all the fields for a document, use the "Get Document" endpoint.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -68,9 +73,11 @@ func main() {
 | apierrors.FieldGetDocumentFieldInternalServerError | 500                                                | application/json                                   |
 | apierrors.APIError                                 | 4XX, 5XX                                           | \*/\*                                              |
 
-## Create
+## ~~Create~~
 
-Create a single field for a document.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Create a single field for a document.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -138,9 +145,11 @@ func main() {
 | apierrors.FieldCreateDocumentFieldInternalServerError | 500                                                   | application/json                                      |
 | apierrors.APIError                                    | 4XX, 5XX                                              | \*/\*                                                 |
 
-## CreateMany
+## ~~CreateMany~~
 
-Create multiple fields for a document.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Create multiple fields for a document.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -210,9 +219,11 @@ func main() {
 | apierrors.FieldCreateDocumentFieldsInternalServerError | 500                                                    | application/json                                       |
 | apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
 
-## Update
+## ~~Update~~
 
-Update a single field for a document.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Update a single field for a document.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -275,9 +286,11 @@ func main() {
 | apierrors.FieldUpdateDocumentFieldInternalServerError | 500                                                   | application/json                                      |
 | apierrors.APIError                                    | 4XX, 5XX                                              | \*/\*                                                 |
 
-## UpdateMany
+## ~~UpdateMany~~
 
-Update multiple fields for a document.
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide. Update multiple fields for a document.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -335,9 +348,11 @@ func main() {
 | apierrors.FieldUpdateDocumentFieldsInternalServerError | 500                                                    | application/json                                       |
 | apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
 
-## Delete
+## ~~Delete~~
 
-Delete document field
+Deprecated: this endpoint is being replaced by the Envelope API. See https://docs.documenso.com/docs/developers/api/migrate-to-envelopes for the migration guide.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 

@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### Change
+### Change2
 
 ```go
-changeUnion1 := operations.CreateChangeUnion1Change(operations.Change{/* values here */})
+changeUnion1 := operations.CreateChangeUnion1Change2(operations.Change2{/* values here */})
 ```
 
 ### ChangePassword

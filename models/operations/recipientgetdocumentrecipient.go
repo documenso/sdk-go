@@ -140,8 +140,9 @@ func (e *RecipientGetDocumentRecipientSendStatus) UnmarshalJSON(data []byte) err
 type RecipientGetDocumentRecipientAccessAuth string
 
 const (
-	RecipientGetDocumentRecipientAccessAuthAccount       RecipientGetDocumentRecipientAccessAuth = "ACCOUNT"
-	RecipientGetDocumentRecipientAccessAuthTwoFactorAuth RecipientGetDocumentRecipientAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientGetDocumentRecipientAccessAuthAccount               RecipientGetDocumentRecipientAccessAuth = "ACCOUNT"
+	RecipientGetDocumentRecipientAccessAuthTwoFactorAuth         RecipientGetDocumentRecipientAccessAuth = "TWO_FACTOR_AUTH"
+	RecipientGetDocumentRecipientAccessAuthExternalTwoFactorAuth RecipientGetDocumentRecipientAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e RecipientGetDocumentRecipientAccessAuth) ToPointer() *RecipientGetDocumentRecipientAccessAuth {
@@ -156,6 +157,8 @@ func (e *RecipientGetDocumentRecipientAccessAuth) UnmarshalJSON(data []byte) err
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = RecipientGetDocumentRecipientAccessAuth(v)
 		return nil
 	default:
@@ -270,6 +273,38 @@ func (e *RecipientGetDocumentRecipientType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type RecipientGetDocumentRecipientOverflow10 string
+
+const (
+	RecipientGetDocumentRecipientOverflow10Auto       RecipientGetDocumentRecipientOverflow10 = "auto"
+	RecipientGetDocumentRecipientOverflow10Horizontal RecipientGetDocumentRecipientOverflow10 = "horizontal"
+	RecipientGetDocumentRecipientOverflow10Vertical   RecipientGetDocumentRecipientOverflow10 = "vertical"
+	RecipientGetDocumentRecipientOverflow10Crop       RecipientGetDocumentRecipientOverflow10 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow10) ToPointer() *RecipientGetDocumentRecipientOverflow10 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow10) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow10(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow10: %v", v)
+	}
+}
+
 type RecipientGetDocumentRecipientFieldMetaTypeDropdown string
 
 const (
@@ -321,6 +356,7 @@ type RecipientGetDocumentRecipientFieldMetaDropdown struct {
 	Required     *bool                                              `json:"required,omitempty"`
 	ReadOnly     *bool                                              `json:"readOnly,omitempty"`
 	FontSize     *float64                                           `default:"12" json:"fontSize"`
+	Overflow     *RecipientGetDocumentRecipientOverflow10           `json:"overflow,omitempty"`
 	Type         RecipientGetDocumentRecipientFieldMetaTypeDropdown `json:"type"`
 	Values       []RecipientGetDocumentRecipientValue3              `json:"values,omitempty"`
 	DefaultValue *string                                            `json:"defaultValue,omitempty"`
@@ -372,6 +408,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaDropdown) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaDropdown) GetOverflow() *RecipientGetDocumentRecipientOverflow10 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaDropdown) GetType() RecipientGetDocumentRecipientFieldMetaTypeDropdown {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeDropdown("")
@@ -391,6 +434,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaDropdown) GetDefaultValue() *stri
 		return nil
 	}
 	return r.DefaultValue
+}
+
+type RecipientGetDocumentRecipientOverflow9 string
+
+const (
+	RecipientGetDocumentRecipientOverflow9Auto       RecipientGetDocumentRecipientOverflow9 = "auto"
+	RecipientGetDocumentRecipientOverflow9Horizontal RecipientGetDocumentRecipientOverflow9 = "horizontal"
+	RecipientGetDocumentRecipientOverflow9Vertical   RecipientGetDocumentRecipientOverflow9 = "vertical"
+	RecipientGetDocumentRecipientOverflow9Crop       RecipientGetDocumentRecipientOverflow9 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow9) ToPointer() *RecipientGetDocumentRecipientOverflow9 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow9) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow9(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow9: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeCheckbox string
@@ -486,7 +561,9 @@ type RecipientGetDocumentRecipientFieldMetaCheckbox struct {
 	Required         *bool                                              `json:"required,omitempty"`
 	ReadOnly         *bool                                              `json:"readOnly,omitempty"`
 	FontSize         *float64                                           `default:"12" json:"fontSize"`
+	Overflow         *RecipientGetDocumentRecipientOverflow9            `json:"overflow,omitempty"`
 	Type             RecipientGetDocumentRecipientFieldMetaTypeCheckbox `json:"type"`
+	HideLabel        *bool                                              `json:"hideLabel,omitempty"`
 	Values           []RecipientGetDocumentRecipientValue2              `json:"values,omitempty"`
 	ValidationRule   *string                                            `json:"validationRule,omitempty"`
 	ValidationLength *float64                                           `json:"validationLength,omitempty"`
@@ -539,11 +616,25 @@ func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetOverflow() *RecipientGetDocumentRecipientOverflow9 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetType() RecipientGetDocumentRecipientFieldMetaTypeCheckbox {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeCheckbox("")
 	}
 	return r.Type
+}
+
+func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetHideLabel() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.HideLabel
 }
 
 func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetValues() []RecipientGetDocumentRecipientValue2 {
@@ -572,6 +663,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaCheckbox) GetDirection() *Recipie
 		return nil
 	}
 	return r.Direction
+}
+
+type RecipientGetDocumentRecipientOverflow8 string
+
+const (
+	RecipientGetDocumentRecipientOverflow8Auto       RecipientGetDocumentRecipientOverflow8 = "auto"
+	RecipientGetDocumentRecipientOverflow8Horizontal RecipientGetDocumentRecipientOverflow8 = "horizontal"
+	RecipientGetDocumentRecipientOverflow8Vertical   RecipientGetDocumentRecipientOverflow8 = "vertical"
+	RecipientGetDocumentRecipientOverflow8Crop       RecipientGetDocumentRecipientOverflow8 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow8) ToPointer() *RecipientGetDocumentRecipientOverflow8 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow8) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow8(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow8: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeRadio string
@@ -667,7 +790,9 @@ type RecipientGetDocumentRecipientFieldMetaRadio struct {
 	Required    *bool                                           `json:"required,omitempty"`
 	ReadOnly    *bool                                           `json:"readOnly,omitempty"`
 	FontSize    *float64                                        `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow8         `json:"overflow,omitempty"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeRadio `json:"type"`
+	HideLabel   *bool                                           `json:"hideLabel,omitempty"`
 	Values      []RecipientGetDocumentRecipientValue1           `json:"values,omitempty"`
 	Direction   *RecipientGetDocumentRecipientDirection1        `default:"vertical" json:"direction"`
 }
@@ -718,11 +843,25 @@ func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetFontSize() *float64 {
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetOverflow() *RecipientGetDocumentRecipientOverflow8 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetType() RecipientGetDocumentRecipientFieldMetaTypeRadio {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeRadio("")
 	}
 	return r.Type
+}
+
+func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetHideLabel() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.HideLabel
 }
 
 func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetValues() []RecipientGetDocumentRecipientValue1 {
@@ -737,6 +876,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaRadio) GetDirection() *RecipientG
 		return nil
 	}
 	return r.Direction
+}
+
+type RecipientGetDocumentRecipientOverflow7 string
+
+const (
+	RecipientGetDocumentRecipientOverflow7Auto       RecipientGetDocumentRecipientOverflow7 = "auto"
+	RecipientGetDocumentRecipientOverflow7Horizontal RecipientGetDocumentRecipientOverflow7 = "horizontal"
+	RecipientGetDocumentRecipientOverflow7Vertical   RecipientGetDocumentRecipientOverflow7 = "vertical"
+	RecipientGetDocumentRecipientOverflow7Crop       RecipientGetDocumentRecipientOverflow7 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow7) ToPointer() *RecipientGetDocumentRecipientOverflow7 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow7) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow7(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow7: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeNumber string
@@ -826,6 +997,7 @@ type RecipientGetDocumentRecipientFieldMetaNumber struct {
 	Required      *bool                                            `json:"required,omitempty"`
 	ReadOnly      *bool                                            `json:"readOnly,omitempty"`
 	FontSize      *float64                                         `default:"12" json:"fontSize"`
+	Overflow      *RecipientGetDocumentRecipientOverflow7          `json:"overflow,omitempty"`
 	Type          RecipientGetDocumentRecipientFieldMetaTypeNumber `json:"type"`
 	NumberFormat  *string                                          `json:"numberFormat,omitempty"`
 	Value         *string                                          `json:"value,omitempty"`
@@ -881,6 +1053,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaNumber) GetFontSize() *float64 {
 		return nil
 	}
 	return r.FontSize
+}
+
+func (r *RecipientGetDocumentRecipientFieldMetaNumber) GetOverflow() *RecipientGetDocumentRecipientOverflow7 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
 }
 
 func (r *RecipientGetDocumentRecipientFieldMetaNumber) GetType() RecipientGetDocumentRecipientFieldMetaTypeNumber {
@@ -944,6 +1123,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaNumber) GetVerticalAlign() *Recip
 		return nil
 	}
 	return r.VerticalAlign
+}
+
+type RecipientGetDocumentRecipientOverflow6 string
+
+const (
+	RecipientGetDocumentRecipientOverflow6Auto       RecipientGetDocumentRecipientOverflow6 = "auto"
+	RecipientGetDocumentRecipientOverflow6Horizontal RecipientGetDocumentRecipientOverflow6 = "horizontal"
+	RecipientGetDocumentRecipientOverflow6Vertical   RecipientGetDocumentRecipientOverflow6 = "vertical"
+	RecipientGetDocumentRecipientOverflow6Crop       RecipientGetDocumentRecipientOverflow6 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow6) ToPointer() *RecipientGetDocumentRecipientOverflow6 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow6) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow6(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow6: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeText string
@@ -1033,6 +1244,7 @@ type RecipientGetDocumentRecipientFieldMetaText struct {
 	Required       *bool                                          `json:"required,omitempty"`
 	ReadOnly       *bool                                          `json:"readOnly,omitempty"`
 	FontSize       *float64                                       `default:"12" json:"fontSize"`
+	Overflow       *RecipientGetDocumentRecipientOverflow6        `json:"overflow,omitempty"`
 	Type           RecipientGetDocumentRecipientFieldMetaTypeText `json:"type"`
 	Text           *string                                        `json:"text,omitempty"`
 	CharacterLimit *float64                                       `json:"characterLimit,omitempty"`
@@ -1088,6 +1300,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaText) GetFontSize() *float64 {
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaText) GetOverflow() *RecipientGetDocumentRecipientOverflow6 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaText) GetType() RecipientGetDocumentRecipientFieldMetaTypeText {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeText("")
@@ -1135,6 +1354,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaText) GetVerticalAlign() *Recipie
 		return nil
 	}
 	return r.VerticalAlign
+}
+
+type RecipientGetDocumentRecipientOverflow5 string
+
+const (
+	RecipientGetDocumentRecipientOverflow5Auto       RecipientGetDocumentRecipientOverflow5 = "auto"
+	RecipientGetDocumentRecipientOverflow5Horizontal RecipientGetDocumentRecipientOverflow5 = "horizontal"
+	RecipientGetDocumentRecipientOverflow5Vertical   RecipientGetDocumentRecipientOverflow5 = "vertical"
+	RecipientGetDocumentRecipientOverflow5Crop       RecipientGetDocumentRecipientOverflow5 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow5) ToPointer() *RecipientGetDocumentRecipientOverflow5 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow5) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow5(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow5: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeDate string
@@ -1195,6 +1446,7 @@ type RecipientGetDocumentRecipientFieldMetaDate struct {
 	Required    *bool                                          `json:"required,omitempty"`
 	ReadOnly    *bool                                          `json:"readOnly,omitempty"`
 	FontSize    *float64                                       `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow5        `default:"auto" json:"overflow"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeDate `json:"type"`
 	TextAlign   *RecipientGetDocumentRecipientTextAlign4       `json:"textAlign,omitempty"`
 }
@@ -1245,6 +1497,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaDate) GetFontSize() *float64 {
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaDate) GetOverflow() *RecipientGetDocumentRecipientOverflow5 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaDate) GetType() RecipientGetDocumentRecipientFieldMetaTypeDate {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeDate("")
@@ -1257,6 +1516,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaDate) GetTextAlign() *RecipientGe
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientGetDocumentRecipientOverflow4 string
+
+const (
+	RecipientGetDocumentRecipientOverflow4Auto       RecipientGetDocumentRecipientOverflow4 = "auto"
+	RecipientGetDocumentRecipientOverflow4Horizontal RecipientGetDocumentRecipientOverflow4 = "horizontal"
+	RecipientGetDocumentRecipientOverflow4Vertical   RecipientGetDocumentRecipientOverflow4 = "vertical"
+	RecipientGetDocumentRecipientOverflow4Crop       RecipientGetDocumentRecipientOverflow4 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow4) ToPointer() *RecipientGetDocumentRecipientOverflow4 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow4) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow4(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow4: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeEmail string
@@ -1317,6 +1608,7 @@ type RecipientGetDocumentRecipientFieldMetaEmail struct {
 	Required    *bool                                           `json:"required,omitempty"`
 	ReadOnly    *bool                                           `json:"readOnly,omitempty"`
 	FontSize    *float64                                        `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow4         `default:"auto" json:"overflow"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeEmail `json:"type"`
 	TextAlign   *RecipientGetDocumentRecipientTextAlign3        `json:"textAlign,omitempty"`
 }
@@ -1367,6 +1659,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaEmail) GetFontSize() *float64 {
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaEmail) GetOverflow() *RecipientGetDocumentRecipientOverflow4 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaEmail) GetType() RecipientGetDocumentRecipientFieldMetaTypeEmail {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeEmail("")
@@ -1379,6 +1678,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaEmail) GetTextAlign() *RecipientG
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientGetDocumentRecipientOverflow3 string
+
+const (
+	RecipientGetDocumentRecipientOverflow3Auto       RecipientGetDocumentRecipientOverflow3 = "auto"
+	RecipientGetDocumentRecipientOverflow3Horizontal RecipientGetDocumentRecipientOverflow3 = "horizontal"
+	RecipientGetDocumentRecipientOverflow3Vertical   RecipientGetDocumentRecipientOverflow3 = "vertical"
+	RecipientGetDocumentRecipientOverflow3Crop       RecipientGetDocumentRecipientOverflow3 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow3) ToPointer() *RecipientGetDocumentRecipientOverflow3 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow3) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow3(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow3: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeName string
@@ -1439,6 +1770,7 @@ type RecipientGetDocumentRecipientFieldMetaName struct {
 	Required    *bool                                          `json:"required,omitempty"`
 	ReadOnly    *bool                                          `json:"readOnly,omitempty"`
 	FontSize    *float64                                       `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow3        `json:"overflow,omitempty"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeName `json:"type"`
 	TextAlign   *RecipientGetDocumentRecipientTextAlign2       `json:"textAlign,omitempty"`
 }
@@ -1489,6 +1821,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaName) GetFontSize() *float64 {
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaName) GetOverflow() *RecipientGetDocumentRecipientOverflow3 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaName) GetType() RecipientGetDocumentRecipientFieldMetaTypeName {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeName("")
@@ -1501,6 +1840,38 @@ func (r *RecipientGetDocumentRecipientFieldMetaName) GetTextAlign() *RecipientGe
 		return nil
 	}
 	return r.TextAlign
+}
+
+type RecipientGetDocumentRecipientOverflow2 string
+
+const (
+	RecipientGetDocumentRecipientOverflow2Auto       RecipientGetDocumentRecipientOverflow2 = "auto"
+	RecipientGetDocumentRecipientOverflow2Horizontal RecipientGetDocumentRecipientOverflow2 = "horizontal"
+	RecipientGetDocumentRecipientOverflow2Vertical   RecipientGetDocumentRecipientOverflow2 = "vertical"
+	RecipientGetDocumentRecipientOverflow2Crop       RecipientGetDocumentRecipientOverflow2 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow2) ToPointer() *RecipientGetDocumentRecipientOverflow2 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow2: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeInitials string
@@ -1555,14 +1926,42 @@ func (e *RecipientGetDocumentRecipientTextAlign1) UnmarshalJSON(data []byte) err
 	}
 }
 
+type RecipientGetDocumentRecipientFontFamily string
+
+const (
+	RecipientGetDocumentRecipientFontFamilySansSerif   RecipientGetDocumentRecipientFontFamily = "sans-serif"
+	RecipientGetDocumentRecipientFontFamilyHandwriting RecipientGetDocumentRecipientFontFamily = "handwriting"
+)
+
+func (e RecipientGetDocumentRecipientFontFamily) ToPointer() *RecipientGetDocumentRecipientFontFamily {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientFontFamily) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "sans-serif":
+		fallthrough
+	case "handwriting":
+		*e = RecipientGetDocumentRecipientFontFamily(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientFontFamily: %v", v)
+	}
+}
+
 type RecipientGetDocumentRecipientFieldMetaInitials struct {
 	Label       *string                                            `json:"label,omitempty"`
 	Placeholder *string                                            `json:"placeholder,omitempty"`
 	Required    *bool                                              `json:"required,omitempty"`
 	ReadOnly    *bool                                              `json:"readOnly,omitempty"`
 	FontSize    *float64                                           `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow2            `json:"overflow,omitempty"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeInitials `json:"type"`
 	TextAlign   *RecipientGetDocumentRecipientTextAlign1           `json:"textAlign,omitempty"`
+	FontFamily  *RecipientGetDocumentRecipientFontFamily           `json:"fontFamily,omitempty"`
 }
 
 func (r RecipientGetDocumentRecipientFieldMetaInitials) MarshalJSON() ([]byte, error) {
@@ -1611,6 +2010,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaInitials) GetFontSize() *float64 
 	return r.FontSize
 }
 
+func (r *RecipientGetDocumentRecipientFieldMetaInitials) GetOverflow() *RecipientGetDocumentRecipientOverflow2 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
+}
+
 func (r *RecipientGetDocumentRecipientFieldMetaInitials) GetType() RecipientGetDocumentRecipientFieldMetaTypeInitials {
 	if r == nil {
 		return RecipientGetDocumentRecipientFieldMetaTypeInitials("")
@@ -1623,6 +2029,45 @@ func (r *RecipientGetDocumentRecipientFieldMetaInitials) GetTextAlign() *Recipie
 		return nil
 	}
 	return r.TextAlign
+}
+
+func (r *RecipientGetDocumentRecipientFieldMetaInitials) GetFontFamily() *RecipientGetDocumentRecipientFontFamily {
+	if r == nil {
+		return nil
+	}
+	return r.FontFamily
+}
+
+type RecipientGetDocumentRecipientOverflow1 string
+
+const (
+	RecipientGetDocumentRecipientOverflow1Auto       RecipientGetDocumentRecipientOverflow1 = "auto"
+	RecipientGetDocumentRecipientOverflow1Horizontal RecipientGetDocumentRecipientOverflow1 = "horizontal"
+	RecipientGetDocumentRecipientOverflow1Vertical   RecipientGetDocumentRecipientOverflow1 = "vertical"
+	RecipientGetDocumentRecipientOverflow1Crop       RecipientGetDocumentRecipientOverflow1 = "crop"
+)
+
+func (e RecipientGetDocumentRecipientOverflow1) ToPointer() *RecipientGetDocumentRecipientOverflow1 {
+	return &e
+}
+func (e *RecipientGetDocumentRecipientOverflow1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = RecipientGetDocumentRecipientOverflow1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RecipientGetDocumentRecipientOverflow1: %v", v)
+	}
 }
 
 type RecipientGetDocumentRecipientFieldMetaTypeSignature string
@@ -1654,6 +2099,7 @@ type RecipientGetDocumentRecipientFieldMetaSignature struct {
 	Required    *bool                                               `json:"required,omitempty"`
 	ReadOnly    *bool                                               `json:"readOnly,omitempty"`
 	FontSize    *float64                                            `default:"12" json:"fontSize"`
+	Overflow    *RecipientGetDocumentRecipientOverflow1             `default:"auto" json:"overflow"`
 	Type        RecipientGetDocumentRecipientFieldMetaTypeSignature `json:"type"`
 }
 
@@ -1701,6 +2147,13 @@ func (r *RecipientGetDocumentRecipientFieldMetaSignature) GetFontSize() *float64
 		return nil
 	}
 	return r.FontSize
+}
+
+func (r *RecipientGetDocumentRecipientFieldMetaSignature) GetOverflow() *RecipientGetDocumentRecipientOverflow1 {
+	if r == nil {
+		return nil
+	}
+	return r.Overflow
 }
 
 func (r *RecipientGetDocumentRecipientFieldMetaSignature) GetType() RecipientGetDocumentRecipientFieldMetaTypeSignature {
@@ -1964,6 +2417,8 @@ type RecipientGetDocumentRecipientField struct {
 	CustomText     string                                       `json:"customText"`
 	Inserted       bool                                         `json:"inserted"`
 	FieldMeta      *RecipientGetDocumentRecipientFieldMetaUnion `json:"fieldMeta"`
+	GroupID        *string                                      `json:"groupId"`
+	ExternalID     *string                                      `json:"externalId"`
 	DocumentID     *float64                                     `json:"documentId,omitempty"`
 	TemplateID     *float64                                     `json:"templateId,omitempty"`
 }
@@ -2066,6 +2521,20 @@ func (r *RecipientGetDocumentRecipientField) GetFieldMeta() *RecipientGetDocumen
 	return r.FieldMeta
 }
 
+func (r *RecipientGetDocumentRecipientField) GetGroupID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.GroupID
+}
+
+func (r *RecipientGetDocumentRecipientField) GetExternalID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExternalID
+}
+
 func (r *RecipientGetDocumentRecipientField) GetDocumentID() *float64 {
 	if r == nil {
 		return nil
@@ -2082,24 +2551,26 @@ func (r *RecipientGetDocumentRecipientField) GetTemplateID() *float64 {
 
 // RecipientGetDocumentRecipientResponseBody - Successful response
 type RecipientGetDocumentRecipientResponseBody struct {
-	EnvelopeID        string                                     `json:"envelopeId"`
-	Role              RecipientGetDocumentRecipientRole          `json:"role"`
-	ReadStatus        RecipientGetDocumentRecipientReadStatus    `json:"readStatus"`
-	SigningStatus     RecipientGetDocumentRecipientSigningStatus `json:"signingStatus"`
-	SendStatus        RecipientGetDocumentRecipientSendStatus    `json:"sendStatus"`
-	ID                float64                                    `json:"id"`
-	Email             string                                     `json:"email"`
-	Name              string                                     `json:"name"`
-	Token             string                                     `json:"token"`
-	DocumentDeletedAt *string                                    `json:"documentDeletedAt"`
-	Expired           *string                                    `json:"expired"`
-	SignedAt          *string                                    `json:"signedAt"`
-	AuthOptions       *RecipientGetDocumentRecipientAuthOptions  `json:"authOptions"`
-	SigningOrder      *float64                                   `json:"signingOrder"`
-	RejectionReason   *string                                    `json:"rejectionReason"`
-	Fields            []RecipientGetDocumentRecipientField       `json:"fields"`
-	DocumentID        *float64                                   `json:"documentId,omitempty"`
-	TemplateID        *float64                                   `json:"templateId,omitempty"`
+	EnvelopeID           string                                     `json:"envelopeId"`
+	Role                 RecipientGetDocumentRecipientRole          `json:"role"`
+	ReadStatus           RecipientGetDocumentRecipientReadStatus    `json:"readStatus"`
+	SigningStatus        RecipientGetDocumentRecipientSigningStatus `json:"signingStatus"`
+	SendStatus           RecipientGetDocumentRecipientSendStatus    `json:"sendStatus"`
+	ID                   float64                                    `json:"id"`
+	Email                string                                     `json:"email"`
+	Name                 string                                     `json:"name"`
+	Token                string                                     `json:"token"`
+	DocumentDeletedAt    *string                                    `json:"documentDeletedAt"`
+	Expired              *string                                    `json:"expired"`
+	ExpiresAt            *string                                    `json:"expiresAt"`
+	ExpirationNotifiedAt *string                                    `json:"expirationNotifiedAt"`
+	SignedAt             *string                                    `json:"signedAt"`
+	AuthOptions          *RecipientGetDocumentRecipientAuthOptions  `json:"authOptions"`
+	SigningOrder         *float64                                   `json:"signingOrder"`
+	RejectionReason      *string                                    `json:"rejectionReason"`
+	Fields               []RecipientGetDocumentRecipientField       `json:"fields"`
+	DocumentID           *float64                                   `json:"documentId,omitempty"`
+	TemplateID           *float64                                   `json:"templateId,omitempty"`
 }
 
 func (r *RecipientGetDocumentRecipientResponseBody) GetEnvelopeID() string {
@@ -2177,6 +2648,20 @@ func (r *RecipientGetDocumentRecipientResponseBody) GetExpired() *string {
 		return nil
 	}
 	return r.Expired
+}
+
+func (r *RecipientGetDocumentRecipientResponseBody) GetExpiresAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpiresAt
+}
+
+func (r *RecipientGetDocumentRecipientResponseBody) GetExpirationNotifiedAt() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ExpirationNotifiedAt
 }
 
 func (r *RecipientGetDocumentRecipientResponseBody) GetSignedAt() *string {

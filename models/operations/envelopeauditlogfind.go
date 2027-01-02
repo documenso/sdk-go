@@ -105,6 +105,1136 @@ func (e *EnvelopeAuditLogFindRequest) GetOrderByDirection() *EnvelopeAuditLogFin
 	return e.OrderByDirection
 }
 
+type TypeDocumentRecipientCscSigned string
+
+const (
+	TypeDocumentRecipientCscSignedDocumentRecipientCscSigned TypeDocumentRecipientCscSigned = "DOCUMENT_RECIPIENT_CSC_SIGNED"
+)
+
+func (e TypeDocumentRecipientCscSigned) ToPointer() *TypeDocumentRecipientCscSigned {
+	return &e
+}
+func (e *TypeDocumentRecipientCscSigned) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_CSC_SIGNED":
+		*e = TypeDocumentRecipientCscSigned(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientCscSigned: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData41 struct {
+	RecipientEmail     string  `json:"recipientEmail"`
+	RecipientName      string  `json:"recipientName"`
+	RecipientID        float64 `json:"recipientId"`
+	RecipientRole      string  `json:"recipientRole"`
+	ProviderID         string  `json:"providerId"`
+	CredentialID       string  `json:"credentialId"`
+	SessionID          string  `json:"sessionId"`
+	NumItemsSigned     float64 `json:"numItemsSigned"`
+	SignatureAlgorithm string  `json:"signatureAlgorithm"`
+	DigestAlgorithm    string  `json:"digestAlgorithm"`
+}
+
+func (e EnvelopeAuditLogFindData41) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData41) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "providerId", "credentialId", "sessionId", "numItemsSigned", "signatureAlgorithm", "digestAlgorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData41) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData41) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData41) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+func (e *EnvelopeAuditLogFindData41) GetRecipientRole() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientRole
+}
+
+func (e *EnvelopeAuditLogFindData41) GetProviderID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ProviderID
+}
+
+func (e *EnvelopeAuditLogFindData41) GetCredentialID() string {
+	if e == nil {
+		return ""
+	}
+	return e.CredentialID
+}
+
+func (e *EnvelopeAuditLogFindData41) GetSessionID() string {
+	if e == nil {
+		return ""
+	}
+	return e.SessionID
+}
+
+func (e *EnvelopeAuditLogFindData41) GetNumItemsSigned() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.NumItemsSigned
+}
+
+func (e *EnvelopeAuditLogFindData41) GetSignatureAlgorithm() string {
+	if e == nil {
+		return ""
+	}
+	return e.SignatureAlgorithm
+}
+
+func (e *EnvelopeAuditLogFindData41) GetDigestAlgorithm() string {
+	if e == nil {
+		return ""
+	}
+	return e.DigestAlgorithm
+}
+
+type DataDocumentRecipientCscSigned struct {
+	Type       TypeDocumentRecipientCscSigned `json:"type"`
+	Data       EnvelopeAuditLogFindData41     `json:"data"`
+	ID         string                         `json:"id"`
+	CreatedAt  string                         `json:"createdAt"`
+	EnvelopeID string                         `json:"envelopeId"`
+	Name       *string                        `json:"name,omitempty"`
+	Email      *string                        `json:"email,omitempty"`
+	UserID     *float64                       `json:"userId,omitempty"`
+	UserAgent  *string                        `json:"userAgent,omitempty"`
+	IPAddress  *string                        `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientCscSigned) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientCscSigned) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientCscSigned) GetType() TypeDocumentRecipientCscSigned {
+	if d == nil {
+		return TypeDocumentRecipientCscSigned("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientCscSigned) GetData() EnvelopeAuditLogFindData41 {
+	if d == nil {
+		return EnvelopeAuditLogFindData41{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientCscSigned) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientCscSigned) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientCscSigned) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientCscSigned) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientCscSigned) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientCscSigned) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientCscSigned) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientCscSigned) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeDocumentRecipientCscAuthorized string
+
+const (
+	TypeDocumentRecipientCscAuthorizedDocumentRecipientCscAuthorized TypeDocumentRecipientCscAuthorized = "DOCUMENT_RECIPIENT_CSC_AUTHORIZED"
+)
+
+func (e TypeDocumentRecipientCscAuthorized) ToPointer() *TypeDocumentRecipientCscAuthorized {
+	return &e
+}
+func (e *TypeDocumentRecipientCscAuthorized) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_CSC_AUTHORIZED":
+		*e = TypeDocumentRecipientCscAuthorized(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientCscAuthorized: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData40 struct {
+	RecipientEmail string  `json:"recipientEmail"`
+	RecipientName  string  `json:"recipientName"`
+	RecipientID    float64 `json:"recipientId"`
+	RecipientRole  string  `json:"recipientRole"`
+	ProviderID     string  `json:"providerId"`
+	CredentialID   string  `json:"credentialId"`
+	SessionID      string  `json:"sessionId"`
+	SadExpiresAt   string  `json:"sadExpiresAt"`
+}
+
+func (e EnvelopeAuditLogFindData40) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData40) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "providerId", "credentialId", "sessionId", "sadExpiresAt"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData40) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData40) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData40) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+func (e *EnvelopeAuditLogFindData40) GetRecipientRole() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientRole
+}
+
+func (e *EnvelopeAuditLogFindData40) GetProviderID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ProviderID
+}
+
+func (e *EnvelopeAuditLogFindData40) GetCredentialID() string {
+	if e == nil {
+		return ""
+	}
+	return e.CredentialID
+}
+
+func (e *EnvelopeAuditLogFindData40) GetSessionID() string {
+	if e == nil {
+		return ""
+	}
+	return e.SessionID
+}
+
+func (e *EnvelopeAuditLogFindData40) GetSadExpiresAt() string {
+	if e == nil {
+		return ""
+	}
+	return e.SadExpiresAt
+}
+
+type DataDocumentRecipientCscAuthorized struct {
+	Type       TypeDocumentRecipientCscAuthorized `json:"type"`
+	Data       EnvelopeAuditLogFindData40         `json:"data"`
+	ID         string                             `json:"id"`
+	CreatedAt  string                             `json:"createdAt"`
+	EnvelopeID string                             `json:"envelopeId"`
+	Name       *string                            `json:"name,omitempty"`
+	Email      *string                            `json:"email,omitempty"`
+	UserID     *float64                           `json:"userId,omitempty"`
+	UserAgent  *string                            `json:"userAgent,omitempty"`
+	IPAddress  *string                            `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientCscAuthorized) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientCscAuthorized) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetType() TypeDocumentRecipientCscAuthorized {
+	if d == nil {
+		return TypeDocumentRecipientCscAuthorized("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetData() EnvelopeAuditLogFindData40 {
+	if d == nil {
+		return EnvelopeAuditLogFindData40{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientCscAuthorized) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeDocumentRecipientCscSignRequested string
+
+const (
+	TypeDocumentRecipientCscSignRequestedDocumentRecipientCscSignRequested TypeDocumentRecipientCscSignRequested = "DOCUMENT_RECIPIENT_CSC_SIGN_REQUESTED"
+)
+
+func (e TypeDocumentRecipientCscSignRequested) ToPointer() *TypeDocumentRecipientCscSignRequested {
+	return &e
+}
+func (e *TypeDocumentRecipientCscSignRequested) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_CSC_SIGN_REQUESTED":
+		*e = TypeDocumentRecipientCscSignRequested(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientCscSignRequested: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData39 struct {
+	RecipientEmail string  `json:"recipientEmail"`
+	RecipientName  string  `json:"recipientName"`
+	RecipientID    float64 `json:"recipientId"`
+	RecipientRole  string  `json:"recipientRole"`
+	ProviderID     string  `json:"providerId"`
+	CredentialID   string  `json:"credentialId"`
+	SessionID      string  `json:"sessionId"`
+	NumSignatures  float64 `json:"numSignatures"`
+}
+
+func (e EnvelopeAuditLogFindData39) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData39) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "providerId", "credentialId", "sessionId", "numSignatures"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData39) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData39) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData39) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+func (e *EnvelopeAuditLogFindData39) GetRecipientRole() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientRole
+}
+
+func (e *EnvelopeAuditLogFindData39) GetProviderID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ProviderID
+}
+
+func (e *EnvelopeAuditLogFindData39) GetCredentialID() string {
+	if e == nil {
+		return ""
+	}
+	return e.CredentialID
+}
+
+func (e *EnvelopeAuditLogFindData39) GetSessionID() string {
+	if e == nil {
+		return ""
+	}
+	return e.SessionID
+}
+
+func (e *EnvelopeAuditLogFindData39) GetNumSignatures() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.NumSignatures
+}
+
+type DataDocumentRecipientCscSignRequested struct {
+	Type       TypeDocumentRecipientCscSignRequested `json:"type"`
+	Data       EnvelopeAuditLogFindData39            `json:"data"`
+	ID         string                                `json:"id"`
+	CreatedAt  string                                `json:"createdAt"`
+	EnvelopeID string                                `json:"envelopeId"`
+	Name       *string                               `json:"name,omitempty"`
+	Email      *string                               `json:"email,omitempty"`
+	UserID     *float64                              `json:"userId,omitempty"`
+	UserAgent  *string                               `json:"userAgent,omitempty"`
+	IPAddress  *string                               `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientCscSignRequested) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientCscSignRequested) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetType() TypeDocumentRecipientCscSignRequested {
+	if d == nil {
+		return TypeDocumentRecipientCscSignRequested("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetData() EnvelopeAuditLogFindData39 {
+	if d == nil {
+		return EnvelopeAuditLogFindData39{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientCscSignRequested) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeDocumentRecipientCscAuthenticationFailed string
+
+const (
+	TypeDocumentRecipientCscAuthenticationFailedDocumentRecipientCscAuthenticationFailed TypeDocumentRecipientCscAuthenticationFailed = "DOCUMENT_RECIPIENT_CSC_AUTHENTICATION_FAILED"
+)
+
+func (e TypeDocumentRecipientCscAuthenticationFailed) ToPointer() *TypeDocumentRecipientCscAuthenticationFailed {
+	return &e
+}
+func (e *TypeDocumentRecipientCscAuthenticationFailed) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_CSC_AUTHENTICATION_FAILED":
+		*e = TypeDocumentRecipientCscAuthenticationFailed(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientCscAuthenticationFailed: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData38 struct {
+	RecipientEmail string  `json:"recipientEmail"`
+	RecipientName  string  `json:"recipientName"`
+	RecipientID    float64 `json:"recipientId"`
+	RecipientRole  string  `json:"recipientRole"`
+	ProviderID     string  `json:"providerId"`
+	Reason         string  `json:"reason"`
+}
+
+func (e EnvelopeAuditLogFindData38) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData38) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "providerId", "reason"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData38) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData38) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData38) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+func (e *EnvelopeAuditLogFindData38) GetRecipientRole() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientRole
+}
+
+func (e *EnvelopeAuditLogFindData38) GetProviderID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ProviderID
+}
+
+func (e *EnvelopeAuditLogFindData38) GetReason() string {
+	if e == nil {
+		return ""
+	}
+	return e.Reason
+}
+
+type DataDocumentRecipientCscAuthenticationFailed struct {
+	Type       TypeDocumentRecipientCscAuthenticationFailed `json:"type"`
+	Data       EnvelopeAuditLogFindData38                   `json:"data"`
+	ID         string                                       `json:"id"`
+	CreatedAt  string                                       `json:"createdAt"`
+	EnvelopeID string                                       `json:"envelopeId"`
+	Name       *string                                      `json:"name,omitempty"`
+	Email      *string                                      `json:"email,omitempty"`
+	UserID     *float64                                     `json:"userId,omitempty"`
+	UserAgent  *string                                      `json:"userAgent,omitempty"`
+	IPAddress  *string                                      `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientCscAuthenticationFailed) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetType() TypeDocumentRecipientCscAuthenticationFailed {
+	if d == nil {
+		return TypeDocumentRecipientCscAuthenticationFailed("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetData() EnvelopeAuditLogFindData38 {
+	if d == nil {
+		return EnvelopeAuditLogFindData38{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientCscAuthenticationFailed) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeDocumentRecipientCscAuthenticated string
+
+const (
+	TypeDocumentRecipientCscAuthenticatedDocumentRecipientCscAuthenticated TypeDocumentRecipientCscAuthenticated = "DOCUMENT_RECIPIENT_CSC_AUTHENTICATED"
+)
+
+func (e TypeDocumentRecipientCscAuthenticated) ToPointer() *TypeDocumentRecipientCscAuthenticated {
+	return &e
+}
+func (e *TypeDocumentRecipientCscAuthenticated) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_CSC_AUTHENTICATED":
+		*e = TypeDocumentRecipientCscAuthenticated(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientCscAuthenticated: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData37 struct {
+	RecipientEmail     string  `json:"recipientEmail"`
+	RecipientName      string  `json:"recipientName"`
+	RecipientID        float64 `json:"recipientId"`
+	RecipientRole      string  `json:"recipientRole"`
+	ProviderID         string  `json:"providerId"`
+	CredentialID       string  `json:"credentialId"`
+	SignatureAlgorithm string  `json:"signatureAlgorithm"`
+	DigestAlgorithm    string  `json:"digestAlgorithm"`
+}
+
+func (e EnvelopeAuditLogFindData37) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData37) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "providerId", "credentialId", "signatureAlgorithm", "digestAlgorithm"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData37) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData37) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData37) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+func (e *EnvelopeAuditLogFindData37) GetRecipientRole() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientRole
+}
+
+func (e *EnvelopeAuditLogFindData37) GetProviderID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ProviderID
+}
+
+func (e *EnvelopeAuditLogFindData37) GetCredentialID() string {
+	if e == nil {
+		return ""
+	}
+	return e.CredentialID
+}
+
+func (e *EnvelopeAuditLogFindData37) GetSignatureAlgorithm() string {
+	if e == nil {
+		return ""
+	}
+	return e.SignatureAlgorithm
+}
+
+func (e *EnvelopeAuditLogFindData37) GetDigestAlgorithm() string {
+	if e == nil {
+		return ""
+	}
+	return e.DigestAlgorithm
+}
+
+type DataDocumentRecipientCscAuthenticated struct {
+	Type       TypeDocumentRecipientCscAuthenticated `json:"type"`
+	Data       EnvelopeAuditLogFindData37            `json:"data"`
+	ID         string                                `json:"id"`
+	CreatedAt  string                                `json:"createdAt"`
+	EnvelopeID string                                `json:"envelopeId"`
+	Name       *string                               `json:"name,omitempty"`
+	Email      *string                               `json:"email,omitempty"`
+	UserID     *float64                              `json:"userId,omitempty"`
+	UserAgent  *string                               `json:"userAgent,omitempty"`
+	IPAddress  *string                               `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientCscAuthenticated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetType() TypeDocumentRecipientCscAuthenticated {
+	if d == nil {
+		return TypeDocumentRecipientCscAuthenticated("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetData() EnvelopeAuditLogFindData37 {
+	if d == nil {
+		return EnvelopeAuditLogFindData37{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientCscAuthenticated) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeDocumentRecipientExpired string
+
+const (
+	TypeDocumentRecipientExpiredDocumentRecipientExpired TypeDocumentRecipientExpired = "DOCUMENT_RECIPIENT_EXPIRED"
+)
+
+func (e TypeDocumentRecipientExpired) ToPointer() *TypeDocumentRecipientExpired {
+	return &e
+}
+func (e *TypeDocumentRecipientExpired) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_RECIPIENT_EXPIRED":
+		*e = TypeDocumentRecipientExpired(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentRecipientExpired: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData36 struct {
+	RecipientEmail string  `json:"recipientEmail"`
+	RecipientName  string  `json:"recipientName"`
+	RecipientID    float64 `json:"recipientId"`
+}
+
+func (e EnvelopeAuditLogFindData36) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData36) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData36) GetRecipientEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientEmail
+}
+
+func (e *EnvelopeAuditLogFindData36) GetRecipientName() string {
+	if e == nil {
+		return ""
+	}
+	return e.RecipientName
+}
+
+func (e *EnvelopeAuditLogFindData36) GetRecipientID() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.RecipientID
+}
+
+type DataDocumentRecipientExpired struct {
+	Type       TypeDocumentRecipientExpired `json:"type"`
+	Data       EnvelopeAuditLogFindData36   `json:"data"`
+	ID         string                       `json:"id"`
+	CreatedAt  string                       `json:"createdAt"`
+	EnvelopeID string                       `json:"envelopeId"`
+	Name       *string                      `json:"name,omitempty"`
+	Email      *string                      `json:"email,omitempty"`
+	UserID     *float64                     `json:"userId,omitempty"`
+	UserAgent  *string                      `json:"userAgent,omitempty"`
+	IPAddress  *string                      `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentRecipientExpired) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentRecipientExpired) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentRecipientExpired) GetType() TypeDocumentRecipientExpired {
+	if d == nil {
+		return TypeDocumentRecipientExpired("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentRecipientExpired) GetData() EnvelopeAuditLogFindData36 {
+	if d == nil {
+		return EnvelopeAuditLogFindData36{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentRecipientExpired) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentRecipientExpired) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentRecipientExpired) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentRecipientExpired) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentRecipientExpired) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentRecipientExpired) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentRecipientExpired) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentRecipientExpired) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
 type TypeRecipientDeleted string
 
 const (
@@ -128,55 +1258,71 @@ func (e *TypeRecipientDeleted) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData32 struct {
+type EnvelopeAuditLogFindData35 struct {
 	RecipientEmail string  `json:"recipientEmail"`
 	RecipientName  string  `json:"recipientName"`
 	RecipientID    float64 `json:"recipientId"`
 	RecipientRole  string  `json:"recipientRole"`
+	RemovedByAdmin *bool   `json:"removedByAdmin,omitempty"`
+	Reason         *string `json:"reason,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData32) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData35) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData32) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData35) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData32) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData35) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData32) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData35) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData32) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData35) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData32) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData35) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
+func (e *EnvelopeAuditLogFindData35) GetRemovedByAdmin() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.RemovedByAdmin
+}
+
+func (e *EnvelopeAuditLogFindData35) GetReason() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Reason
+}
+
 type DataRecipientDeleted struct {
 	Type       TypeRecipientDeleted       `json:"type"`
-	Data       EnvelopeAuditLogFindData32 `json:"data"`
+	Data       EnvelopeAuditLogFindData35 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -205,9 +1351,9 @@ func (d *DataRecipientDeleted) GetType() TypeRecipientDeleted {
 	return d.Type
 }
 
-func (d *DataRecipientDeleted) GetData() EnvelopeAuditLogFindData32 {
+func (d *DataRecipientDeleted) GetData() EnvelopeAuditLogFindData35 {
 	if d == nil {
-		return EnvelopeAuditLogFindData32{}
+		return EnvelopeAuditLogFindData35{}
 	}
 	return d.Data
 }
@@ -1355,7 +2501,7 @@ func (u ChangeUnion3) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ChangeUnion3: all fields are null")
 }
 
-type EnvelopeAuditLogFindData31 struct {
+type EnvelopeAuditLogFindData34 struct {
 	RecipientEmail string         `json:"recipientEmail"`
 	RecipientName  string         `json:"recipientName"`
 	RecipientID    float64        `json:"recipientId"`
@@ -1363,46 +2509,46 @@ type EnvelopeAuditLogFindData31 struct {
 	Changes        []ChangeUnion3 `json:"changes"`
 }
 
-func (e EnvelopeAuditLogFindData31) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData34) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData31) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData34) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "changes"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData31) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData34) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData31) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData34) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData31) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData34) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData31) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData34) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData31) GetChanges() []ChangeUnion3 {
+func (e *EnvelopeAuditLogFindData34) GetChanges() []ChangeUnion3 {
 	if e == nil {
 		return []ChangeUnion3{}
 	}
@@ -1411,7 +2557,7 @@ func (e *EnvelopeAuditLogFindData31) GetChanges() []ChangeUnion3 {
 
 type DataRecipientUpdated struct {
 	Type       TypeRecipientUpdated       `json:"type"`
-	Data       EnvelopeAuditLogFindData31 `json:"data"`
+	Data       EnvelopeAuditLogFindData34 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -1440,9 +2586,9 @@ func (d *DataRecipientUpdated) GetType() TypeRecipientUpdated {
 	return d.Type
 }
 
-func (d *DataRecipientUpdated) GetData() EnvelopeAuditLogFindData31 {
+func (d *DataRecipientUpdated) GetData() EnvelopeAuditLogFindData34 {
 	if d == nil {
-		return EnvelopeAuditLogFindData31{}
+		return EnvelopeAuditLogFindData34{}
 	}
 	return d.Data
 }
@@ -1529,8 +2675,9 @@ func (e *TypeRecipientCreated) UnmarshalJSON(data []byte) error {
 type EnvelopeAuditLogFindAccessAuth3 string
 
 const (
-	EnvelopeAuditLogFindAccessAuth3Account       EnvelopeAuditLogFindAccessAuth3 = "ACCOUNT"
-	EnvelopeAuditLogFindAccessAuth3TwoFactorAuth EnvelopeAuditLogFindAccessAuth3 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth3Account               EnvelopeAuditLogFindAccessAuth3 = "ACCOUNT"
+	EnvelopeAuditLogFindAccessAuth3TwoFactorAuth         EnvelopeAuditLogFindAccessAuth3 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth3ExternalTwoFactorAuth EnvelopeAuditLogFindAccessAuth3 = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeAuditLogFindAccessAuth3) ToPointer() *EnvelopeAuditLogFindAccessAuth3 {
@@ -1545,6 +2692,8 @@ func (e *EnvelopeAuditLogFindAccessAuth3) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeAuditLogFindAccessAuth3(v)
 		return nil
 	default:
@@ -1587,7 +2736,7 @@ func (e *EnvelopeAuditLogFindActionAuth2) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData30 struct {
+type EnvelopeAuditLogFindData33 struct {
 	RecipientEmail string                            `json:"recipientEmail"`
 	RecipientName  string                            `json:"recipientName"`
 	RecipientID    float64                           `json:"recipientId"`
@@ -1596,53 +2745,53 @@ type EnvelopeAuditLogFindData30 struct {
 	ActionAuth     []EnvelopeAuditLogFindActionAuth2 `json:"actionAuth"`
 }
 
-func (e EnvelopeAuditLogFindData30) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData33) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData30) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData33) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "accessAuth", "actionAuth"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData30) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData33) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData30) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData33) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData30) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData33) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData30) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData33) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData30) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth3 {
+func (e *EnvelopeAuditLogFindData33) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth3 {
 	if e == nil {
 		return []EnvelopeAuditLogFindAccessAuth3{}
 	}
 	return e.AccessAuth
 }
 
-func (e *EnvelopeAuditLogFindData30) GetActionAuth() []EnvelopeAuditLogFindActionAuth2 {
+func (e *EnvelopeAuditLogFindData33) GetActionAuth() []EnvelopeAuditLogFindActionAuth2 {
 	if e == nil {
 		return []EnvelopeAuditLogFindActionAuth2{}
 	}
@@ -1651,7 +2800,7 @@ func (e *EnvelopeAuditLogFindData30) GetActionAuth() []EnvelopeAuditLogFindActio
 
 type DataRecipientCreated struct {
 	Type       TypeRecipientCreated       `json:"type"`
-	Data       EnvelopeAuditLogFindData30 `json:"data"`
+	Data       EnvelopeAuditLogFindData33 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -1680,9 +2829,9 @@ func (d *DataRecipientCreated) GetType() TypeRecipientCreated {
 	return d.Type
 }
 
-func (d *DataRecipientCreated) GetData() EnvelopeAuditLogFindData30 {
+func (d *DataRecipientCreated) GetData() EnvelopeAuditLogFindData33 {
 	if d == nil {
-		return EnvelopeAuditLogFindData30{}
+		return EnvelopeAuditLogFindData33{}
 	}
 	return d.Data
 }
@@ -1764,6 +2913,128 @@ func (e *TypeFieldUpdated) UnmarshalJSON(data []byte) error {
 	default:
 		return fmt.Errorf("invalid value for TypeFieldUpdated: %v", v)
 	}
+}
+
+type TypeExternalID string
+
+const (
+	TypeExternalIDExternalID TypeExternalID = "EXTERNAL_ID"
+)
+
+func (e TypeExternalID) ToPointer() *TypeExternalID {
+	return &e
+}
+func (e *TypeExternalID) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "EXTERNAL_ID":
+		*e = TypeExternalID(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeExternalID: %v", v)
+	}
+}
+
+type ChangeExternalID struct {
+	Type TypeExternalID `json:"type"`
+	From *string        `json:"from"`
+	To   *string        `json:"to"`
+}
+
+func (c ChangeExternalID) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ChangeExternalID) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *ChangeExternalID) GetType() TypeExternalID {
+	if c == nil {
+		return TypeExternalID("")
+	}
+	return c.Type
+}
+
+func (c *ChangeExternalID) GetFrom() *string {
+	if c == nil {
+		return nil
+	}
+	return c.From
+}
+
+func (c *ChangeExternalID) GetTo() *string {
+	if c == nil {
+		return nil
+	}
+	return c.To
+}
+
+type TypeGroupID string
+
+const (
+	TypeGroupIDGroupID TypeGroupID = "GROUP_ID"
+)
+
+func (e TypeGroupID) ToPointer() *TypeGroupID {
+	return &e
+}
+func (e *TypeGroupID) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "GROUP_ID":
+		*e = TypeGroupID(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeGroupID: %v", v)
+	}
+}
+
+type ChangeGroupID struct {
+	Type TypeGroupID `json:"type"`
+	From *string     `json:"from"`
+	To   *string     `json:"to"`
+}
+
+func (c ChangeGroupID) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ChangeGroupID) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *ChangeGroupID) GetType() TypeGroupID {
+	if c == nil {
+		return TypeGroupID("")
+	}
+	return c.Type
+}
+
+func (c *ChangeGroupID) GetFrom() *string {
+	if c == nil {
+		return nil
+	}
+	return c.From
+}
+
+func (c *ChangeGroupID) GetTo() *string {
+	if c == nil {
+		return nil
+	}
+	return c.To
 }
 
 type TypePosition string
@@ -2027,13 +3298,17 @@ func (c *ChangeDimension) GetTo() ChangeTo1 {
 type ChangeUnion2Type string
 
 const (
-	ChangeUnion2TypeChangeDimension ChangeUnion2Type = "change_Dimension"
-	ChangeUnion2TypeChangePosition  ChangeUnion2Type = "change_Position"
+	ChangeUnion2TypeChangeDimension  ChangeUnion2Type = "change_Dimension"
+	ChangeUnion2TypeChangePosition   ChangeUnion2Type = "change_Position"
+	ChangeUnion2TypeChangeGroupID    ChangeUnion2Type = "change_GroupID"
+	ChangeUnion2TypeChangeExternalID ChangeUnion2Type = "change_ExternalID"
 )
 
 type ChangeUnion2 struct {
-	ChangeDimension *ChangeDimension `queryParam:"inline" union:"member"`
-	ChangePosition  *ChangePosition  `queryParam:"inline" union:"member"`
+	ChangeDimension  *ChangeDimension  `queryParam:"inline" union:"member"`
+	ChangePosition   *ChangePosition   `queryParam:"inline" union:"member"`
+	ChangeGroupID    *ChangeGroupID    `queryParam:"inline" union:"member"`
+	ChangeExternalID *ChangeExternalID `queryParam:"inline" union:"member"`
 
 	Type ChangeUnion2Type
 }
@@ -2056,6 +3331,24 @@ func CreateChangeUnion2ChangePosition(changePosition ChangePosition) ChangeUnion
 	}
 }
 
+func CreateChangeUnion2ChangeGroupID(changeGroupID ChangeGroupID) ChangeUnion2 {
+	typ := ChangeUnion2TypeChangeGroupID
+
+	return ChangeUnion2{
+		ChangeGroupID: &changeGroupID,
+		Type:          typ,
+	}
+}
+
+func CreateChangeUnion2ChangeExternalID(changeExternalID ChangeExternalID) ChangeUnion2 {
+	typ := ChangeUnion2TypeChangeExternalID
+
+	return ChangeUnion2{
+		ChangeExternalID: &changeExternalID,
+		Type:             typ,
+	}
+}
+
 func (u *ChangeUnion2) UnmarshalJSON(data []byte) error {
 
 	var changeDimension ChangeDimension = ChangeDimension{}
@@ -2072,6 +3365,20 @@ func (u *ChangeUnion2) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
+	var changeGroupID ChangeGroupID = ChangeGroupID{}
+	if err := utils.UnmarshalJSON(data, &changeGroupID, "", true, nil); err == nil {
+		u.ChangeGroupID = &changeGroupID
+		u.Type = ChangeUnion2TypeChangeGroupID
+		return nil
+	}
+
+	var changeExternalID ChangeExternalID = ChangeExternalID{}
+	if err := utils.UnmarshalJSON(data, &changeExternalID, "", true, nil); err == nil {
+		u.ChangeExternalID = &changeExternalID
+		u.Type = ChangeUnion2TypeChangeExternalID
+		return nil
+	}
+
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ChangeUnion2", string(data))
 }
 
@@ -2084,10 +3391,18 @@ func (u ChangeUnion2) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.ChangePosition, "", true)
 	}
 
+	if u.ChangeGroupID != nil {
+		return utils.MarshalJSON(u.ChangeGroupID, "", true)
+	}
+
+	if u.ChangeExternalID != nil {
+		return utils.MarshalJSON(u.ChangeExternalID, "", true)
+	}
+
 	return nil, errors.New("could not marshal union type ChangeUnion2: all fields are null")
 }
 
-type EnvelopeAuditLogFindData29 struct {
+type EnvelopeAuditLogFindData32 struct {
 	FieldID             string         `json:"fieldId"`
 	FieldRecipientEmail string         `json:"fieldRecipientEmail"`
 	FieldRecipientID    float64        `json:"fieldRecipientId"`
@@ -2095,46 +3410,46 @@ type EnvelopeAuditLogFindData29 struct {
 	Changes             []ChangeUnion2 `json:"changes"`
 }
 
-func (e EnvelopeAuditLogFindData29) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData32) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData29) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData32) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"fieldId", "fieldRecipientEmail", "fieldRecipientId", "fieldType", "changes"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData29) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData32) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldID
 }
 
-func (e *EnvelopeAuditLogFindData29) GetFieldRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData32) GetFieldRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldRecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData29) GetFieldRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData32) GetFieldRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.FieldRecipientID
 }
 
-func (e *EnvelopeAuditLogFindData29) GetFieldType() string {
+func (e *EnvelopeAuditLogFindData32) GetFieldType() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldType
 }
 
-func (e *EnvelopeAuditLogFindData29) GetChanges() []ChangeUnion2 {
+func (e *EnvelopeAuditLogFindData32) GetChanges() []ChangeUnion2 {
 	if e == nil {
 		return []ChangeUnion2{}
 	}
@@ -2143,7 +3458,7 @@ func (e *EnvelopeAuditLogFindData29) GetChanges() []ChangeUnion2 {
 
 type DataFieldUpdated struct {
 	Type       TypeFieldUpdated           `json:"type"`
-	Data       EnvelopeAuditLogFindData29 `json:"data"`
+	Data       EnvelopeAuditLogFindData32 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -2172,9 +3487,9 @@ func (d *DataFieldUpdated) GetType() TypeFieldUpdated {
 	return d.Type
 }
 
-func (d *DataFieldUpdated) GetData() EnvelopeAuditLogFindData29 {
+func (d *DataFieldUpdated) GetData() EnvelopeAuditLogFindData32 {
 	if d == nil {
-		return EnvelopeAuditLogFindData29{}
+		return EnvelopeAuditLogFindData32{}
 	}
 	return d.Data
 }
@@ -2258,46 +3573,46 @@ func (e *TypeFieldDeleted) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData28 struct {
+type EnvelopeAuditLogFindData31 struct {
 	FieldID             string  `json:"fieldId"`
 	FieldRecipientEmail string  `json:"fieldRecipientEmail"`
 	FieldRecipientID    float64 `json:"fieldRecipientId"`
 	FieldType           string  `json:"fieldType"`
 }
 
-func (e EnvelopeAuditLogFindData28) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData31) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData28) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData31) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"fieldId", "fieldRecipientEmail", "fieldRecipientId", "fieldType"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData28) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData31) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldID
 }
 
-func (e *EnvelopeAuditLogFindData28) GetFieldRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData31) GetFieldRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldRecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData28) GetFieldRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData31) GetFieldRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.FieldRecipientID
 }
 
-func (e *EnvelopeAuditLogFindData28) GetFieldType() string {
+func (e *EnvelopeAuditLogFindData31) GetFieldType() string {
 	if e == nil {
 		return ""
 	}
@@ -2306,7 +3621,7 @@ func (e *EnvelopeAuditLogFindData28) GetFieldType() string {
 
 type DataFieldDeleted struct {
 	Type       TypeFieldDeleted           `json:"type"`
-	Data       EnvelopeAuditLogFindData28 `json:"data"`
+	Data       EnvelopeAuditLogFindData31 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -2335,9 +3650,9 @@ func (d *DataFieldDeleted) GetType() TypeFieldDeleted {
 	return d.Type
 }
 
-func (d *DataFieldDeleted) GetData() EnvelopeAuditLogFindData28 {
+func (d *DataFieldDeleted) GetData() EnvelopeAuditLogFindData31 {
 	if d == nil {
-		return EnvelopeAuditLogFindData28{}
+		return EnvelopeAuditLogFindData31{}
 	}
 	return d.Data
 }
@@ -2421,46 +3736,46 @@ func (e *TypeFieldCreated) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData27 struct {
+type EnvelopeAuditLogFindData30 struct {
 	FieldID             string  `json:"fieldId"`
 	FieldRecipientEmail string  `json:"fieldRecipientEmail"`
 	FieldRecipientID    float64 `json:"fieldRecipientId"`
 	FieldType           string  `json:"fieldType"`
 }
 
-func (e EnvelopeAuditLogFindData27) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData30) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData27) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData30) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"fieldId", "fieldRecipientEmail", "fieldRecipientId", "fieldType"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData27) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData30) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldID
 }
 
-func (e *EnvelopeAuditLogFindData27) GetFieldRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData30) GetFieldRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldRecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData27) GetFieldRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData30) GetFieldRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.FieldRecipientID
 }
 
-func (e *EnvelopeAuditLogFindData27) GetFieldType() string {
+func (e *EnvelopeAuditLogFindData30) GetFieldType() string {
 	if e == nil {
 		return ""
 	}
@@ -2469,7 +3784,7 @@ func (e *EnvelopeAuditLogFindData27) GetFieldType() string {
 
 type DataFieldCreated struct {
 	Type       TypeFieldCreated           `json:"type"`
-	Data       EnvelopeAuditLogFindData27 `json:"data"`
+	Data       EnvelopeAuditLogFindData30 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -2498,9 +3813,9 @@ func (d *DataFieldCreated) GetType() TypeFieldCreated {
 	return d.Type
 }
 
-func (d *DataFieldCreated) GetData() EnvelopeAuditLogFindData27 {
+func (d *DataFieldCreated) GetData() EnvelopeAuditLogFindData30 {
 	if d == nil {
-		return EnvelopeAuditLogFindData27{}
+		return EnvelopeAuditLogFindData30{}
 	}
 	return d.Data
 }
@@ -2561,6 +3876,734 @@ func (d *DataFieldCreated) GetIPAddress() *string {
 	return d.IPAddress
 }
 
+type TypeContentUpdated string
+
+const (
+	TypeContentUpdatedContentUpdated TypeContentUpdated = "CONTENT_UPDATED"
+)
+
+func (e TypeContentUpdated) ToPointer() *TypeContentUpdated {
+	return &e
+}
+func (e *TypeContentUpdated) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "CONTENT_UPDATED":
+		*e = TypeContentUpdated(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeContentUpdated: %v", v)
+	}
+}
+
+type TypeProperty string
+
+const (
+	TypePropertyProperty TypeProperty = "PROPERTY"
+)
+
+func (e TypeProperty) ToPointer() *TypeProperty {
+	return &e
+}
+func (e *TypeProperty) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PROPERTY":
+		*e = TypeProperty(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeProperty: %v", v)
+	}
+}
+
+type FromPropertyType string
+
+const (
+	FromPropertyTypeStr     FromPropertyType = "str"
+	FromPropertyTypeNumber  FromPropertyType = "number"
+	FromPropertyTypeBoolean FromPropertyType = "boolean"
+)
+
+type FromProperty struct {
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type FromPropertyType
+}
+
+func CreateFromPropertyStr(str string) FromProperty {
+	typ := FromPropertyTypeStr
+
+	return FromProperty{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateFromPropertyNumber(number float64) FromProperty {
+	typ := FromPropertyTypeNumber
+
+	return FromProperty{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateFromPropertyBoolean(boolean bool) FromProperty {
+	typ := FromPropertyTypeBoolean
+
+	return FromProperty{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *FromProperty) UnmarshalJSON(data []byte) error {
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FromPropertyTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = FromPropertyTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = FromPropertyTypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for FromProperty", string(data))
+}
+
+func (u FromProperty) MarshalJSON() ([]byte, error) {
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type FromProperty: all fields are null")
+}
+
+type ToPropertyType string
+
+const (
+	ToPropertyTypeStr     ToPropertyType = "str"
+	ToPropertyTypeNumber  ToPropertyType = "number"
+	ToPropertyTypeBoolean ToPropertyType = "boolean"
+)
+
+type ToProperty struct {
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type ToPropertyType
+}
+
+func CreateToPropertyStr(str string) ToProperty {
+	typ := ToPropertyTypeStr
+
+	return ToProperty{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateToPropertyNumber(number float64) ToProperty {
+	typ := ToPropertyTypeNumber
+
+	return ToProperty{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateToPropertyBoolean(boolean bool) ToProperty {
+	typ := ToPropertyTypeBoolean
+
+	return ToProperty{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ToProperty) UnmarshalJSON(data []byte) error {
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ToPropertyTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ToPropertyTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ToPropertyTypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ToProperty", string(data))
+}
+
+func (u ToProperty) MarshalJSON() ([]byte, error) {
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ToProperty: all fields are null")
+}
+
+type ChangeProperty struct {
+	Type TypeProperty  `json:"type"`
+	Key  string        `json:"key"`
+	From *FromProperty `json:"from"`
+	To   *ToProperty   `json:"to"`
+}
+
+func (c ChangeProperty) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ChangeProperty) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"type", "key"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *ChangeProperty) GetType() TypeProperty {
+	if c == nil {
+		return TypeProperty("")
+	}
+	return c.Type
+}
+
+func (c *ChangeProperty) GetKey() string {
+	if c == nil {
+		return ""
+	}
+	return c.Key
+}
+
+func (c *ChangeProperty) GetFrom() *FromProperty {
+	if c == nil {
+		return nil
+	}
+	return c.From
+}
+
+func (c *ChangeProperty) GetTo() *ToProperty {
+	if c == nil {
+		return nil
+	}
+	return c.To
+}
+
+type EnvelopeAuditLogFindDataContentUpdated struct {
+	ContentID      string           `json:"contentId"`
+	ContentType    string           `json:"contentType"`
+	EnvelopeItemID string           `json:"envelopeItemId"`
+	Changes        []ChangeProperty `json:"changes"`
+}
+
+func (e EnvelopeAuditLogFindDataContentUpdated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindDataContentUpdated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"contentId", "contentType", "envelopeItemId", "changes"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindDataContentUpdated) GetContentID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentID
+}
+
+func (e *EnvelopeAuditLogFindDataContentUpdated) GetContentType() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentType
+}
+
+func (e *EnvelopeAuditLogFindDataContentUpdated) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+func (e *EnvelopeAuditLogFindDataContentUpdated) GetChanges() []ChangeProperty {
+	if e == nil {
+		return []ChangeProperty{}
+	}
+	return e.Changes
+}
+
+type DataContentUpdated struct {
+	Type       TypeContentUpdated                     `json:"type"`
+	Data       EnvelopeAuditLogFindDataContentUpdated `json:"data"`
+	ID         string                                 `json:"id"`
+	CreatedAt  string                                 `json:"createdAt"`
+	EnvelopeID string                                 `json:"envelopeId"`
+	Name       *string                                `json:"name,omitempty"`
+	Email      *string                                `json:"email,omitempty"`
+	UserID     *float64                               `json:"userId,omitempty"`
+	UserAgent  *string                                `json:"userAgent,omitempty"`
+	IPAddress  *string                                `json:"ipAddress,omitempty"`
+}
+
+func (d DataContentUpdated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataContentUpdated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataContentUpdated) GetType() TypeContentUpdated {
+	if d == nil {
+		return TypeContentUpdated("")
+	}
+	return d.Type
+}
+
+func (d *DataContentUpdated) GetData() EnvelopeAuditLogFindDataContentUpdated {
+	if d == nil {
+		return EnvelopeAuditLogFindDataContentUpdated{}
+	}
+	return d.Data
+}
+
+func (d *DataContentUpdated) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataContentUpdated) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataContentUpdated) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataContentUpdated) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataContentUpdated) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataContentUpdated) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataContentUpdated) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataContentUpdated) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeContentDeleted string
+
+const (
+	TypeContentDeletedContentDeleted TypeContentDeleted = "CONTENT_DELETED"
+)
+
+func (e TypeContentDeleted) ToPointer() *TypeContentDeleted {
+	return &e
+}
+func (e *TypeContentDeleted) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "CONTENT_DELETED":
+		*e = TypeContentDeleted(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeContentDeleted: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindDataContentDeleted struct {
+	ContentID      string `json:"contentId"`
+	ContentType    string `json:"contentType"`
+	EnvelopeItemID string `json:"envelopeItemId"`
+}
+
+func (e EnvelopeAuditLogFindDataContentDeleted) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindDataContentDeleted) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"contentId", "contentType", "envelopeItemId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindDataContentDeleted) GetContentID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentID
+}
+
+func (e *EnvelopeAuditLogFindDataContentDeleted) GetContentType() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentType
+}
+
+func (e *EnvelopeAuditLogFindDataContentDeleted) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+type DataContentDeleted struct {
+	Type       TypeContentDeleted                     `json:"type"`
+	Data       EnvelopeAuditLogFindDataContentDeleted `json:"data"`
+	ID         string                                 `json:"id"`
+	CreatedAt  string                                 `json:"createdAt"`
+	EnvelopeID string                                 `json:"envelopeId"`
+	Name       *string                                `json:"name,omitempty"`
+	Email      *string                                `json:"email,omitempty"`
+	UserID     *float64                               `json:"userId,omitempty"`
+	UserAgent  *string                                `json:"userAgent,omitempty"`
+	IPAddress  *string                                `json:"ipAddress,omitempty"`
+}
+
+func (d DataContentDeleted) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataContentDeleted) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataContentDeleted) GetType() TypeContentDeleted {
+	if d == nil {
+		return TypeContentDeleted("")
+	}
+	return d.Type
+}
+
+func (d *DataContentDeleted) GetData() EnvelopeAuditLogFindDataContentDeleted {
+	if d == nil {
+		return EnvelopeAuditLogFindDataContentDeleted{}
+	}
+	return d.Data
+}
+
+func (d *DataContentDeleted) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataContentDeleted) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataContentDeleted) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataContentDeleted) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataContentDeleted) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataContentDeleted) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataContentDeleted) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataContentDeleted) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeContentCreated string
+
+const (
+	TypeContentCreatedContentCreated TypeContentCreated = "CONTENT_CREATED"
+)
+
+func (e TypeContentCreated) ToPointer() *TypeContentCreated {
+	return &e
+}
+func (e *TypeContentCreated) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "CONTENT_CREATED":
+		*e = TypeContentCreated(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeContentCreated: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindDataContentCreated struct {
+	ContentID      string         `json:"contentId"`
+	ContentType    string         `json:"contentType"`
+	EnvelopeItemID string         `json:"envelopeItemId"`
+	ContentMeta    map[string]any `json:"contentMeta"`
+	DataContentID  *string        `json:"dataContentId"`
+}
+
+func (e EnvelopeAuditLogFindDataContentCreated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"contentId", "contentType", "envelopeItemId", "contentMeta"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) GetContentID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentID
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) GetContentType() string {
+	if e == nil {
+		return ""
+	}
+	return e.ContentType
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) GetContentMeta() map[string]any {
+	if e == nil {
+		return map[string]any{}
+	}
+	return e.ContentMeta
+}
+
+func (e *EnvelopeAuditLogFindDataContentCreated) GetDataContentID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.DataContentID
+}
+
+type DataContentCreated struct {
+	Type       TypeContentCreated                     `json:"type"`
+	Data       EnvelopeAuditLogFindDataContentCreated `json:"data"`
+	ID         string                                 `json:"id"`
+	CreatedAt  string                                 `json:"createdAt"`
+	EnvelopeID string                                 `json:"envelopeId"`
+	Name       *string                                `json:"name,omitempty"`
+	Email      *string                                `json:"email,omitempty"`
+	UserID     *float64                               `json:"userId,omitempty"`
+	UserAgent  *string                                `json:"userAgent,omitempty"`
+	IPAddress  *string                                `json:"ipAddress,omitempty"`
+}
+
+func (d DataContentCreated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataContentCreated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataContentCreated) GetType() TypeContentCreated {
+	if d == nil {
+		return TypeContentCreated("")
+	}
+	return d.Type
+}
+
+func (d *DataContentCreated) GetData() EnvelopeAuditLogFindDataContentCreated {
+	if d == nil {
+		return EnvelopeAuditLogFindDataContentCreated{}
+	}
+	return d.Data
+}
+
+func (d *DataContentCreated) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataContentCreated) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataContentCreated) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataContentCreated) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataContentCreated) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataContentCreated) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataContentCreated) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataContentCreated) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
 type TypeDocumentExternalIDUpdated string
 
 const (
@@ -2584,30 +4627,30 @@ func (e *TypeDocumentExternalIDUpdated) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData26 struct {
+type EnvelopeAuditLogFindData29 struct {
 	From *string `json:"from,omitempty"`
 	To   *string `json:"to,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData26) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData29) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData26) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData29) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData26) GetFrom() *string {
+func (e *EnvelopeAuditLogFindData29) GetFrom() *string {
 	if e == nil {
 		return nil
 	}
 	return e.From
 }
 
-func (e *EnvelopeAuditLogFindData26) GetTo() *string {
+func (e *EnvelopeAuditLogFindData29) GetTo() *string {
 	if e == nil {
 		return nil
 	}
@@ -2616,7 +4659,7 @@ func (e *EnvelopeAuditLogFindData26) GetTo() *string {
 
 type DataDocumentExternalIDUpdated struct {
 	Type       TypeDocumentExternalIDUpdated `json:"type"`
-	Data       EnvelopeAuditLogFindData26    `json:"data"`
+	Data       EnvelopeAuditLogFindData29    `json:"data"`
 	ID         string                        `json:"id"`
 	CreatedAt  string                        `json:"createdAt"`
 	EnvelopeID string                        `json:"envelopeId"`
@@ -2645,9 +4688,9 @@ func (d *DataDocumentExternalIDUpdated) GetType() TypeDocumentExternalIDUpdated 
 	return d.Type
 }
 
-func (d *DataDocumentExternalIDUpdated) GetData() EnvelopeAuditLogFindData26 {
+func (d *DataDocumentExternalIDUpdated) GetData() EnvelopeAuditLogFindData29 {
 	if d == nil {
-		return EnvelopeAuditLogFindData26{}
+		return EnvelopeAuditLogFindData29{}
 	}
 	return d.Data
 }
@@ -2731,30 +4774,30 @@ func (e *TypeDocumentTitleUpdated) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData25 struct {
+type EnvelopeAuditLogFindData28 struct {
 	From string `json:"from"`
 	To   string `json:"to"`
 }
 
-func (e EnvelopeAuditLogFindData25) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData28) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData25) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData28) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"from", "to"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData25) GetFrom() string {
+func (e *EnvelopeAuditLogFindData28) GetFrom() string {
 	if e == nil {
 		return ""
 	}
 	return e.From
 }
 
-func (e *EnvelopeAuditLogFindData25) GetTo() string {
+func (e *EnvelopeAuditLogFindData28) GetTo() string {
 	if e == nil {
 		return ""
 	}
@@ -2763,7 +4806,7 @@ func (e *EnvelopeAuditLogFindData25) GetTo() string {
 
 type DataDocumentTitleUpdated struct {
 	Type       TypeDocumentTitleUpdated   `json:"type"`
-	Data       EnvelopeAuditLogFindData25 `json:"data"`
+	Data       EnvelopeAuditLogFindData28 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -2792,9 +4835,9 @@ func (d *DataDocumentTitleUpdated) GetType() TypeDocumentTitleUpdated {
 	return d.Type
 }
 
-func (d *DataDocumentTitleUpdated) GetData() EnvelopeAuditLogFindData25 {
+func (d *DataDocumentTitleUpdated) GetData() EnvelopeAuditLogFindData28 {
 	if d == nil {
-		return EnvelopeAuditLogFindData25{}
+		return EnvelopeAuditLogFindData28{}
 	}
 	return d.Data
 }
@@ -2878,14 +4921,14 @@ func (e *TypeDocumentSent) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData24 struct {
+type EnvelopeAuditLogFindData27 struct {
 }
 
-func (e EnvelopeAuditLogFindData24) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData27) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData24) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData27) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
 		return err
 	}
@@ -2894,7 +4937,7 @@ func (e *EnvelopeAuditLogFindData24) UnmarshalJSON(data []byte) error {
 
 type DataDocumentSent struct {
 	Type       TypeDocumentSent           `json:"type"`
-	Data       EnvelopeAuditLogFindData24 `json:"data"`
+	Data       EnvelopeAuditLogFindData27 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -2923,9 +4966,9 @@ func (d *DataDocumentSent) GetType() TypeDocumentSent {
 	return d.Type
 }
 
-func (d *DataDocumentSent) GetData() EnvelopeAuditLogFindData24 {
+func (d *DataDocumentSent) GetData() EnvelopeAuditLogFindData27 {
 	if d == nil {
-		return EnvelopeAuditLogFindData24{}
+		return EnvelopeAuditLogFindData27{}
 	}
 	return d.Data
 }
@@ -3009,47 +5052,84 @@ func (e *TypeDocumentAccessAuth2FaFailed) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData23 struct {
-	RecipientEmail string  `json:"recipientEmail"`
-	RecipientName  string  `json:"recipientName"`
-	RecipientID    float64 `json:"recipientId"`
+type Method3 string
+
+const (
+	Method3Email         Method3 = "email"
+	Method3Authenticator Method3 = "authenticator"
+	Method3External      Method3 = "external"
+)
+
+func (e Method3) ToPointer() *Method3 {
+	return &e
+}
+func (e *Method3) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "email":
+		fallthrough
+	case "authenticator":
+		fallthrough
+	case "external":
+		*e = Method3(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Method3: %v", v)
+	}
 }
 
-func (e EnvelopeAuditLogFindData23) MarshalJSON() ([]byte, error) {
+type EnvelopeAuditLogFindData26 struct {
+	RecipientEmail string   `json:"recipientEmail"`
+	RecipientName  string   `json:"recipientName"`
+	RecipientID    float64  `json:"recipientId"`
+	Method         *Method3 `json:"method,omitempty"`
+}
+
+func (e EnvelopeAuditLogFindData26) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData23) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData26) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData23) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData26) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData23) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData26) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData23) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData26) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
+func (e *EnvelopeAuditLogFindData26) GetMethod() *Method3 {
+	if e == nil {
+		return nil
+	}
+	return e.Method
+}
+
 type DataDocumentAccessAuth2FaFailed struct {
 	Type       TypeDocumentAccessAuth2FaFailed `json:"type"`
-	Data       EnvelopeAuditLogFindData23      `json:"data"`
+	Data       EnvelopeAuditLogFindData26      `json:"data"`
 	ID         string                          `json:"id"`
 	CreatedAt  string                          `json:"createdAt"`
 	EnvelopeID string                          `json:"envelopeId"`
@@ -3078,9 +5158,9 @@ func (d *DataDocumentAccessAuth2FaFailed) GetType() TypeDocumentAccessAuth2FaFai
 	return d.Type
 }
 
-func (d *DataDocumentAccessAuth2FaFailed) GetData() EnvelopeAuditLogFindData23 {
+func (d *DataDocumentAccessAuth2FaFailed) GetData() EnvelopeAuditLogFindData26 {
 	if d == nil {
-		return EnvelopeAuditLogFindData23{}
+		return EnvelopeAuditLogFindData26{}
 	}
 	return d.Data
 }
@@ -3164,47 +5244,84 @@ func (e *TypeDocumentAccessAuth2FaValidated) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData22 struct {
-	RecipientEmail string  `json:"recipientEmail"`
-	RecipientName  string  `json:"recipientName"`
-	RecipientID    float64 `json:"recipientId"`
+type Method2 string
+
+const (
+	Method2Email         Method2 = "email"
+	Method2Authenticator Method2 = "authenticator"
+	Method2External      Method2 = "external"
+)
+
+func (e Method2) ToPointer() *Method2 {
+	return &e
+}
+func (e *Method2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "email":
+		fallthrough
+	case "authenticator":
+		fallthrough
+	case "external":
+		*e = Method2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Method2: %v", v)
+	}
 }
 
-func (e EnvelopeAuditLogFindData22) MarshalJSON() ([]byte, error) {
+type EnvelopeAuditLogFindData25 struct {
+	RecipientEmail string   `json:"recipientEmail"`
+	RecipientName  string   `json:"recipientName"`
+	RecipientID    float64  `json:"recipientId"`
+	Method         *Method2 `json:"method,omitempty"`
+}
+
+func (e EnvelopeAuditLogFindData25) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData22) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData25) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData22) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData25) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData22) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData25) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData22) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData25) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
+func (e *EnvelopeAuditLogFindData25) GetMethod() *Method2 {
+	if e == nil {
+		return nil
+	}
+	return e.Method
+}
+
 type DataDocumentAccessAuth2FaValidated struct {
 	Type       TypeDocumentAccessAuth2FaValidated `json:"type"`
-	Data       EnvelopeAuditLogFindData22         `json:"data"`
+	Data       EnvelopeAuditLogFindData25         `json:"data"`
 	ID         string                             `json:"id"`
 	CreatedAt  string                             `json:"createdAt"`
 	EnvelopeID string                             `json:"envelopeId"`
@@ -3233,9 +5350,9 @@ func (d *DataDocumentAccessAuth2FaValidated) GetType() TypeDocumentAccessAuth2Fa
 	return d.Type
 }
 
-func (d *DataDocumentAccessAuth2FaValidated) GetData() EnvelopeAuditLogFindData22 {
+func (d *DataDocumentAccessAuth2FaValidated) GetData() EnvelopeAuditLogFindData25 {
 	if d == nil {
-		return EnvelopeAuditLogFindData22{}
+		return EnvelopeAuditLogFindData25{}
 	}
 	return d.Data
 }
@@ -3319,47 +5436,84 @@ func (e *TypeDocumentAccessAuth2FaRequested) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData21 struct {
-	RecipientEmail string  `json:"recipientEmail"`
-	RecipientName  string  `json:"recipientName"`
-	RecipientID    float64 `json:"recipientId"`
+type Method1 string
+
+const (
+	Method1Email         Method1 = "email"
+	Method1Authenticator Method1 = "authenticator"
+	Method1External      Method1 = "external"
+)
+
+func (e Method1) ToPointer() *Method1 {
+	return &e
+}
+func (e *Method1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "email":
+		fallthrough
+	case "authenticator":
+		fallthrough
+	case "external":
+		*e = Method1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Method1: %v", v)
+	}
 }
 
-func (e EnvelopeAuditLogFindData21) MarshalJSON() ([]byte, error) {
+type EnvelopeAuditLogFindData24 struct {
+	RecipientEmail string   `json:"recipientEmail"`
+	RecipientName  string   `json:"recipientName"`
+	RecipientID    float64  `json:"recipientId"`
+	Method         *Method1 `json:"method,omitempty"`
+}
+
+func (e EnvelopeAuditLogFindData24) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData21) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData24) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData21) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData24) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData21) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData24) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData21) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData24) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
+func (e *EnvelopeAuditLogFindData24) GetMethod() *Method1 {
+	if e == nil {
+		return nil
+	}
+	return e.Method
+}
+
 type DataDocumentAccessAuth2FaRequested struct {
 	Type       TypeDocumentAccessAuth2FaRequested `json:"type"`
-	Data       EnvelopeAuditLogFindData21         `json:"data"`
+	Data       EnvelopeAuditLogFindData24         `json:"data"`
 	ID         string                             `json:"id"`
 	CreatedAt  string                             `json:"createdAt"`
 	EnvelopeID string                             `json:"envelopeId"`
@@ -3388,9 +5542,9 @@ func (d *DataDocumentAccessAuth2FaRequested) GetType() TypeDocumentAccessAuth2Fa
 	return d.Type
 }
 
-func (d *DataDocumentAccessAuth2FaRequested) GetData() EnvelopeAuditLogFindData21 {
+func (d *DataDocumentAccessAuth2FaRequested) GetData() EnvelopeAuditLogFindData24 {
 	if d == nil {
-		return EnvelopeAuditLogFindData21{}
+		return EnvelopeAuditLogFindData24{}
 	}
 	return d.Data
 }
@@ -3474,63 +5628,87 @@ func (e *TypeDocumentRecipientRejected) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData20 struct {
-	RecipientEmail string  `json:"recipientEmail"`
-	RecipientName  string  `json:"recipientName"`
-	RecipientID    float64 `json:"recipientId"`
-	RecipientRole  string  `json:"recipientRole"`
-	Reason         string  `json:"reason"`
+type EnvelopeAuditLogFindData23 struct {
+	RecipientEmail      string  `json:"recipientEmail"`
+	RecipientName       string  `json:"recipientName"`
+	RecipientID         float64 `json:"recipientId"`
+	RecipientRole       string  `json:"recipientRole"`
+	Reason              string  `json:"reason"`
+	IsExternal          *bool   `json:"isExternal,omitempty"`
+	OnBehalfOfUserEmail *string `json:"onBehalfOfUserEmail,omitempty"`
+	OnBehalfOfUserName  *string `json:"onBehalfOfUserName,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData20) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData23) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData20) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData23) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "reason"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData20) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData23) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData20) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData23) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData20) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData23) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData20) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData23) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData20) GetReason() string {
+func (e *EnvelopeAuditLogFindData23) GetReason() string {
 	if e == nil {
 		return ""
 	}
 	return e.Reason
 }
 
+func (e *EnvelopeAuditLogFindData23) GetIsExternal() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsExternal
+}
+
+func (e *EnvelopeAuditLogFindData23) GetOnBehalfOfUserEmail() *string {
+	if e == nil {
+		return nil
+	}
+	return e.OnBehalfOfUserEmail
+}
+
+func (e *EnvelopeAuditLogFindData23) GetOnBehalfOfUserName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.OnBehalfOfUserName
+}
+
 type DataDocumentRecipientRejected struct {
 	Type       TypeDocumentRecipientRejected `json:"type"`
-	Data       EnvelopeAuditLogFindData20    `json:"data"`
+	Data       EnvelopeAuditLogFindData23    `json:"data"`
 	ID         string                        `json:"id"`
 	CreatedAt  string                        `json:"createdAt"`
 	EnvelopeID string                        `json:"envelopeId"`
@@ -3559,9 +5737,9 @@ func (d *DataDocumentRecipientRejected) GetType() TypeDocumentRecipientRejected 
 	return d.Type
 }
 
-func (d *DataDocumentRecipientRejected) GetData() EnvelopeAuditLogFindData20 {
+func (d *DataDocumentRecipientRejected) GetData() EnvelopeAuditLogFindData23 {
 	if d == nil {
-		return EnvelopeAuditLogFindData20{}
+		return EnvelopeAuditLogFindData23{}
 	}
 	return d.Data
 }
@@ -3680,7 +5858,7 @@ func (e *EnvelopeAuditLogFindActionAuth1) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData19 struct {
+type EnvelopeAuditLogFindData22 struct {
 	RecipientEmail string                            `json:"recipientEmail"`
 	RecipientName  string                            `json:"recipientName"`
 	RecipientID    float64                           `json:"recipientId"`
@@ -3688,46 +5866,46 @@ type EnvelopeAuditLogFindData19 struct {
 	ActionAuth     []EnvelopeAuditLogFindActionAuth1 `json:"actionAuth"`
 }
 
-func (e EnvelopeAuditLogFindData19) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData22) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData19) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData22) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "actionAuth"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData19) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData22) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData19) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData22) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData19) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData22) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData19) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData22) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData19) GetActionAuth() []EnvelopeAuditLogFindActionAuth1 {
+func (e *EnvelopeAuditLogFindData22) GetActionAuth() []EnvelopeAuditLogFindActionAuth1 {
 	if e == nil {
 		return []EnvelopeAuditLogFindActionAuth1{}
 	}
@@ -3736,7 +5914,7 @@ func (e *EnvelopeAuditLogFindData19) GetActionAuth() []EnvelopeAuditLogFindActio
 
 type DataDocumentRecipientCompleted struct {
 	Type       TypeDocumentRecipientCompleted `json:"type"`
-	Data       EnvelopeAuditLogFindData19     `json:"data"`
+	Data       EnvelopeAuditLogFindData22     `json:"data"`
 	ID         string                         `json:"id"`
 	CreatedAt  string                         `json:"createdAt"`
 	EnvelopeID string                         `json:"envelopeId"`
@@ -3765,9 +5943,9 @@ func (d *DataDocumentRecipientCompleted) GetType() TypeDocumentRecipientComplete
 	return d.Type
 }
 
-func (d *DataDocumentRecipientCompleted) GetData() EnvelopeAuditLogFindData19 {
+func (d *DataDocumentRecipientCompleted) GetData() EnvelopeAuditLogFindData22 {
 	if d == nil {
-		return EnvelopeAuditLogFindData19{}
+		return EnvelopeAuditLogFindData22{}
 	}
 	return d.Data
 }
@@ -3854,8 +6032,9 @@ func (e *TypeDocumentViewed) UnmarshalJSON(data []byte) error {
 type EnvelopeAuditLogFindAccessAuth2 string
 
 const (
-	EnvelopeAuditLogFindAccessAuth2Account       EnvelopeAuditLogFindAccessAuth2 = "ACCOUNT"
-	EnvelopeAuditLogFindAccessAuth2TwoFactorAuth EnvelopeAuditLogFindAccessAuth2 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth2Account               EnvelopeAuditLogFindAccessAuth2 = "ACCOUNT"
+	EnvelopeAuditLogFindAccessAuth2TwoFactorAuth         EnvelopeAuditLogFindAccessAuth2 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth2ExternalTwoFactorAuth EnvelopeAuditLogFindAccessAuth2 = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeAuditLogFindAccessAuth2) ToPointer() *EnvelopeAuditLogFindAccessAuth2 {
@@ -3870,6 +6049,8 @@ func (e *EnvelopeAuditLogFindAccessAuth2) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeAuditLogFindAccessAuth2(v)
 		return nil
 	default:
@@ -3877,7 +6058,7 @@ func (e *EnvelopeAuditLogFindAccessAuth2) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData18 struct {
+type EnvelopeAuditLogFindData21 struct {
 	RecipientEmail string                            `json:"recipientEmail"`
 	RecipientName  string                            `json:"recipientName"`
 	RecipientID    float64                           `json:"recipientId"`
@@ -3885,46 +6066,46 @@ type EnvelopeAuditLogFindData18 struct {
 	AccessAuth     []EnvelopeAuditLogFindAccessAuth2 `json:"accessAuth"`
 }
 
-func (e EnvelopeAuditLogFindData18) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData21) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData18) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData21) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "accessAuth"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData18) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData21) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData18) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData21) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData18) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData21) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData18) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData21) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData18) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth2 {
+func (e *EnvelopeAuditLogFindData21) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth2 {
 	if e == nil {
 		return []EnvelopeAuditLogFindAccessAuth2{}
 	}
@@ -3933,7 +6114,7 @@ func (e *EnvelopeAuditLogFindData18) GetAccessAuth() []EnvelopeAuditLogFindAcces
 
 type DataDocumentViewed struct {
 	Type       TypeDocumentViewed         `json:"type"`
-	Data       EnvelopeAuditLogFindData18 `json:"data"`
+	Data       EnvelopeAuditLogFindData21 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -3962,9 +6143,9 @@ func (d *DataDocumentViewed) GetType() TypeDocumentViewed {
 	return d.Type
 }
 
-func (d *DataDocumentViewed) GetData() EnvelopeAuditLogFindData18 {
+func (d *DataDocumentViewed) GetData() EnvelopeAuditLogFindData21 {
 	if d == nil {
-		return EnvelopeAuditLogFindData18{}
+		return EnvelopeAuditLogFindData21{}
 	}
 	return d.Data
 }
@@ -4051,8 +6232,9 @@ func (e *TypeDocumentOpened) UnmarshalJSON(data []byte) error {
 type EnvelopeAuditLogFindAccessAuth1 string
 
 const (
-	EnvelopeAuditLogFindAccessAuth1Account       EnvelopeAuditLogFindAccessAuth1 = "ACCOUNT"
-	EnvelopeAuditLogFindAccessAuth1TwoFactorAuth EnvelopeAuditLogFindAccessAuth1 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth1Account               EnvelopeAuditLogFindAccessAuth1 = "ACCOUNT"
+	EnvelopeAuditLogFindAccessAuth1TwoFactorAuth         EnvelopeAuditLogFindAccessAuth1 = "TWO_FACTOR_AUTH"
+	EnvelopeAuditLogFindAccessAuth1ExternalTwoFactorAuth EnvelopeAuditLogFindAccessAuth1 = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeAuditLogFindAccessAuth1) ToPointer() *EnvelopeAuditLogFindAccessAuth1 {
@@ -4067,6 +6249,8 @@ func (e *EnvelopeAuditLogFindAccessAuth1) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeAuditLogFindAccessAuth1(v)
 		return nil
 	default:
@@ -4074,7 +6258,7 @@ func (e *EnvelopeAuditLogFindAccessAuth1) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData17 struct {
+type EnvelopeAuditLogFindData20 struct {
 	RecipientEmail string                            `json:"recipientEmail"`
 	RecipientName  string                            `json:"recipientName"`
 	RecipientID    float64                           `json:"recipientId"`
@@ -4082,46 +6266,46 @@ type EnvelopeAuditLogFindData17 struct {
 	AccessAuth     []EnvelopeAuditLogFindAccessAuth1 `json:"accessAuth"`
 }
 
-func (e EnvelopeAuditLogFindData17) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData20) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData17) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData20) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "accessAuth"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData17) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData20) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData17) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData20) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData17) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData20) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData17) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData20) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData17) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth1 {
+func (e *EnvelopeAuditLogFindData20) GetAccessAuth() []EnvelopeAuditLogFindAccessAuth1 {
 	if e == nil {
 		return []EnvelopeAuditLogFindAccessAuth1{}
 	}
@@ -4130,7 +6314,7 @@ func (e *EnvelopeAuditLogFindData17) GetAccessAuth() []EnvelopeAuditLogFindAcces
 
 type DataDocumentOpened struct {
 	Type       TypeDocumentOpened         `json:"type"`
-	Data       EnvelopeAuditLogFindData17 `json:"data"`
+	Data       EnvelopeAuditLogFindData20 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -4159,9 +6343,9 @@ func (d *DataDocumentOpened) GetType() TypeDocumentOpened {
 	return d.Type
 }
 
-func (d *DataDocumentOpened) GetData() EnvelopeAuditLogFindData17 {
+func (d *DataDocumentOpened) GetData() EnvelopeAuditLogFindData20 {
 	if d == nil {
-		return EnvelopeAuditLogFindData17{}
+		return EnvelopeAuditLogFindData20{}
 	}
 	return d.Data
 }
@@ -4669,38 +6853,38 @@ func (u ChangeTypeUnion) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ChangeTypeUnion: all fields are null")
 }
 
-type Change struct {
+type Change2 struct {
 	Type ChangeTypeUnion `json:"type"`
 	From *string         `json:"from"`
 	To   *string         `json:"to"`
 }
 
-func (c Change) MarshalJSON() ([]byte, error) {
+func (c Change2) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(c, "", false)
 }
 
-func (c *Change) UnmarshalJSON(data []byte) error {
+func (c *Change2) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *Change) GetType() ChangeTypeUnion {
+func (c *Change2) GetType() ChangeTypeUnion {
 	if c == nil {
 		return ChangeTypeUnion{}
 	}
 	return c.Type
 }
 
-func (c *Change) GetFrom() *string {
+func (c *Change2) GetFrom() *string {
 	if c == nil {
 		return nil
 	}
 	return c.From
 }
 
-func (c *Change) GetTo() *string {
+func (c *Change2) GetTo() *string {
 	if c == nil {
 		return nil
 	}
@@ -4710,23 +6894,23 @@ func (c *Change) GetTo() *string {
 type ChangeUnion1Type string
 
 const (
-	ChangeUnion1TypeChange         ChangeUnion1Type = "change"
+	ChangeUnion1TypeChange2        ChangeUnion1Type = "change_2"
 	ChangeUnion1TypeChangePassword ChangeUnion1Type = "change_Password"
 )
 
 type ChangeUnion1 struct {
-	Change         *Change         `queryParam:"inline" union:"member"`
+	Change2        *Change2        `queryParam:"inline" union:"member"`
 	ChangePassword *ChangePassword `queryParam:"inline" union:"member"`
 
 	Type ChangeUnion1Type
 }
 
-func CreateChangeUnion1Change(change Change) ChangeUnion1 {
-	typ := ChangeUnion1TypeChange
+func CreateChangeUnion1Change2(change2 Change2) ChangeUnion1 {
+	typ := ChangeUnion1TypeChange2
 
 	return ChangeUnion1{
-		Change: &change,
-		Type:   typ,
+		Change2: &change2,
+		Type:    typ,
 	}
 }
 
@@ -4741,10 +6925,10 @@ func CreateChangeUnion1ChangePassword(changePassword ChangePassword) ChangeUnion
 
 func (u *ChangeUnion1) UnmarshalJSON(data []byte) error {
 
-	var change Change = Change{}
-	if err := utils.UnmarshalJSON(data, &change, "", true, nil); err == nil {
-		u.Change = &change
-		u.Type = ChangeUnion1TypeChange
+	var change2 Change2 = Change2{}
+	if err := utils.UnmarshalJSON(data, &change2, "", true, nil); err == nil {
+		u.Change2 = &change2
+		u.Type = ChangeUnion1TypeChange2
 		return nil
 	}
 
@@ -4759,8 +6943,8 @@ func (u *ChangeUnion1) UnmarshalJSON(data []byte) error {
 }
 
 func (u ChangeUnion1) MarshalJSON() ([]byte, error) {
-	if u.Change != nil {
-		return utils.MarshalJSON(u.Change, "", true)
+	if u.Change2 != nil {
+		return utils.MarshalJSON(u.Change2, "", true)
 	}
 
 	if u.ChangePassword != nil {
@@ -4770,22 +6954,22 @@ func (u ChangeUnion1) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ChangeUnion1: all fields are null")
 }
 
-type EnvelopeAuditLogFindData16 struct {
+type EnvelopeAuditLogFindData19 struct {
 	Changes []ChangeUnion1 `json:"changes"`
 }
 
-func (e EnvelopeAuditLogFindData16) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData19) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData16) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData19) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"changes"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData16) GetChanges() []ChangeUnion1 {
+func (e *EnvelopeAuditLogFindData19) GetChanges() []ChangeUnion1 {
 	if e == nil {
 		return []ChangeUnion1{}
 	}
@@ -4794,7 +6978,7 @@ func (e *EnvelopeAuditLogFindData16) GetChanges() []ChangeUnion1 {
 
 type DataDocumentMetaUpdated struct {
 	Type       TypeDocumentMetaUpdated    `json:"type"`
-	Data       EnvelopeAuditLogFindData16 `json:"data"`
+	Data       EnvelopeAuditLogFindData19 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -4823,9 +7007,9 @@ func (d *DataDocumentMetaUpdated) GetType() TypeDocumentMetaUpdated {
 	return d.Type
 }
 
-func (d *DataDocumentMetaUpdated) GetData() EnvelopeAuditLogFindData16 {
+func (d *DataDocumentMetaUpdated) GetData() EnvelopeAuditLogFindData19 {
 	if d == nil {
-		return EnvelopeAuditLogFindData16{}
+		return EnvelopeAuditLogFindData19{}
 	}
 	return d.Data
 }
@@ -5035,30 +7219,30 @@ func (u ToUnion3) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ToUnion3: all fields are null")
 }
 
-type EnvelopeAuditLogFindData15 struct {
+type EnvelopeAuditLogFindData18 struct {
 	From *FromUnion3 `json:"from"`
 	To   *ToUnion3   `json:"to"`
 }
 
-func (e EnvelopeAuditLogFindData15) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData18) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData15) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData18) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData15) GetFrom() *FromUnion3 {
+func (e *EnvelopeAuditLogFindData18) GetFrom() *FromUnion3 {
 	if e == nil {
 		return nil
 	}
 	return e.From
 }
 
-func (e *EnvelopeAuditLogFindData15) GetTo() *ToUnion3 {
+func (e *EnvelopeAuditLogFindData18) GetTo() *ToUnion3 {
 	if e == nil {
 		return nil
 	}
@@ -5067,7 +7251,7 @@ func (e *EnvelopeAuditLogFindData15) GetTo() *ToUnion3 {
 
 type DataDocumentGlobalAuthActionUpdated struct {
 	Type       TypeDocumentGlobalAuthActionUpdated `json:"type"`
-	Data       EnvelopeAuditLogFindData15          `json:"data"`
+	Data       EnvelopeAuditLogFindData18          `json:"data"`
 	ID         string                              `json:"id"`
 	CreatedAt  string                              `json:"createdAt"`
 	EnvelopeID string                              `json:"envelopeId"`
@@ -5096,9 +7280,9 @@ func (d *DataDocumentGlobalAuthActionUpdated) GetType() TypeDocumentGlobalAuthAc
 	return d.Type
 }
 
-func (d *DataDocumentGlobalAuthActionUpdated) GetData() EnvelopeAuditLogFindData15 {
+func (d *DataDocumentGlobalAuthActionUpdated) GetData() EnvelopeAuditLogFindData18 {
 	if d == nil {
-		return EnvelopeAuditLogFindData15{}
+		return EnvelopeAuditLogFindData18{}
 	}
 	return d.Data
 }
@@ -5308,30 +7492,30 @@ func (u ToUnion2) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ToUnion2: all fields are null")
 }
 
-type EnvelopeAuditLogFindData14 struct {
+type EnvelopeAuditLogFindData17 struct {
 	From *FromUnion2 `json:"from"`
 	To   *ToUnion2   `json:"to"`
 }
 
-func (e EnvelopeAuditLogFindData14) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData17) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData14) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData17) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData14) GetFrom() *FromUnion2 {
+func (e *EnvelopeAuditLogFindData17) GetFrom() *FromUnion2 {
 	if e == nil {
 		return nil
 	}
 	return e.From
 }
 
-func (e *EnvelopeAuditLogFindData14) GetTo() *ToUnion2 {
+func (e *EnvelopeAuditLogFindData17) GetTo() *ToUnion2 {
 	if e == nil {
 		return nil
 	}
@@ -5340,7 +7524,7 @@ func (e *EnvelopeAuditLogFindData14) GetTo() *ToUnion2 {
 
 type DataDocumentGlobalAuthAccessUpdated struct {
 	Type       TypeDocumentGlobalAuthAccessUpdated `json:"type"`
-	Data       EnvelopeAuditLogFindData14          `json:"data"`
+	Data       EnvelopeAuditLogFindData17          `json:"data"`
 	ID         string                              `json:"id"`
 	CreatedAt  string                              `json:"createdAt"`
 	EnvelopeID string                              `json:"envelopeId"`
@@ -5369,9 +7553,9 @@ func (d *DataDocumentGlobalAuthAccessUpdated) GetType() TypeDocumentGlobalAuthAc
 	return d.Type
 }
 
-func (d *DataDocumentGlobalAuthAccessUpdated) GetData() EnvelopeAuditLogFindData14 {
+func (d *DataDocumentGlobalAuthAccessUpdated) GetData() EnvelopeAuditLogFindData17 {
 	if d == nil {
-		return EnvelopeAuditLogFindData14{}
+		return EnvelopeAuditLogFindData17{}
 	}
 	return d.Data
 }
@@ -5581,30 +7765,30 @@ func (u ToUnion1) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ToUnion1: all fields are null")
 }
 
-type EnvelopeAuditLogFindData13 struct {
+type EnvelopeAuditLogFindData16 struct {
 	From *FromUnion1 `json:"from"`
 	To   *ToUnion1   `json:"to"`
 }
 
-func (e EnvelopeAuditLogFindData13) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData16) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData13) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData16) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData13) GetFrom() *FromUnion1 {
+func (e *EnvelopeAuditLogFindData16) GetFrom() *FromUnion1 {
 	if e == nil {
 		return nil
 	}
 	return e.From
 }
 
-func (e *EnvelopeAuditLogFindData13) GetTo() *ToUnion1 {
+func (e *EnvelopeAuditLogFindData16) GetTo() *ToUnion1 {
 	if e == nil {
 		return nil
 	}
@@ -5613,7 +7797,7 @@ func (e *EnvelopeAuditLogFindData13) GetTo() *ToUnion1 {
 
 type DataDocumentVisibilityUpdated struct {
 	Type       TypeDocumentVisibilityUpdated `json:"type"`
-	Data       EnvelopeAuditLogFindData13    `json:"data"`
+	Data       EnvelopeAuditLogFindData16    `json:"data"`
 	ID         string                        `json:"id"`
 	CreatedAt  string                        `json:"createdAt"`
 	EnvelopeID string                        `json:"envelopeId"`
@@ -5642,9 +7826,9 @@ func (d *DataDocumentVisibilityUpdated) GetType() TypeDocumentVisibilityUpdated 
 	return d.Type
 }
 
-func (d *DataDocumentVisibilityUpdated) GetData() EnvelopeAuditLogFindData13 {
+func (d *DataDocumentVisibilityUpdated) GetData() EnvelopeAuditLogFindData16 {
 	if d == nil {
-		return EnvelopeAuditLogFindData13{}
+		return EnvelopeAuditLogFindData16{}
 	}
 	return d.Data
 }
@@ -6640,7 +8824,7 @@ func (f *FieldSecurity2) GetType() *FieldSecurityType2 {
 	return f.Type
 }
 
-type EnvelopeAuditLogFindData12 struct {
+type EnvelopeAuditLogFindData15 struct {
 	RecipientEmail string                          `json:"recipientEmail"`
 	RecipientName  string                          `json:"recipientName"`
 	RecipientID    float64                         `json:"recipientId"`
@@ -6650,60 +8834,60 @@ type EnvelopeAuditLogFindData12 struct {
 	FieldSecurity  *FieldSecurity2                 `json:"fieldSecurity,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData12) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData15) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData12) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData15) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "fieldId", "field"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData12) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData15) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData12) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData15) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData12) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData15) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData12) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData15) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData12) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData15) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldID
 }
 
-func (e *EnvelopeAuditLogFindData12) GetField() EnvelopeAuditLogFindFieldUnion2 {
+func (e *EnvelopeAuditLogFindData15) GetField() EnvelopeAuditLogFindFieldUnion2 {
 	if e == nil {
 		return EnvelopeAuditLogFindFieldUnion2{}
 	}
 	return e.Field
 }
 
-func (e *EnvelopeAuditLogFindData12) GetFieldSecurity() *FieldSecurity2 {
+func (e *EnvelopeAuditLogFindData15) GetFieldSecurity() *FieldSecurity2 {
 	if e == nil {
 		return nil
 	}
@@ -6712,7 +8896,7 @@ func (e *EnvelopeAuditLogFindData12) GetFieldSecurity() *FieldSecurity2 {
 
 type DataDocumentFieldPrefilled struct {
 	Type       TypeDocumentFieldPrefilled `json:"type"`
-	Data       EnvelopeAuditLogFindData12 `json:"data"`
+	Data       EnvelopeAuditLogFindData15 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -6741,9 +8925,9 @@ func (d *DataDocumentFieldPrefilled) GetType() TypeDocumentFieldPrefilled {
 	return d.Type
 }
 
-func (d *DataDocumentFieldPrefilled) GetData() EnvelopeAuditLogFindData12 {
+func (d *DataDocumentFieldPrefilled) GetData() EnvelopeAuditLogFindData15 {
 	if d == nil {
-		return EnvelopeAuditLogFindData12{}
+		return EnvelopeAuditLogFindData15{}
 	}
 	return d.Data
 }
@@ -6880,30 +9064,30 @@ func (e *FieldEnum) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData11 struct {
+type EnvelopeAuditLogFindData14 struct {
 	Field   FieldEnum `json:"field"`
 	FieldID string    `json:"fieldId"`
 }
 
-func (e EnvelopeAuditLogFindData11) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData14) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData11) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData14) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"field", "fieldId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData11) GetField() FieldEnum {
+func (e *EnvelopeAuditLogFindData14) GetField() FieldEnum {
 	if e == nil {
 		return FieldEnum("")
 	}
 	return e.Field
 }
 
-func (e *EnvelopeAuditLogFindData11) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData14) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
@@ -6912,7 +9096,7 @@ func (e *EnvelopeAuditLogFindData11) GetFieldID() string {
 
 type DataDocumentFieldUninserted struct {
 	Type       TypeDocumentFieldUninserted `json:"type"`
-	Data       EnvelopeAuditLogFindData11  `json:"data"`
+	Data       EnvelopeAuditLogFindData14  `json:"data"`
 	ID         string                      `json:"id"`
 	CreatedAt  string                      `json:"createdAt"`
 	EnvelopeID string                      `json:"envelopeId"`
@@ -6941,9 +9125,9 @@ func (d *DataDocumentFieldUninserted) GetType() TypeDocumentFieldUninserted {
 	return d.Type
 }
 
-func (d *DataDocumentFieldUninserted) GetData() EnvelopeAuditLogFindData11 {
+func (d *DataDocumentFieldUninserted) GetData() EnvelopeAuditLogFindData14 {
 	if d == nil {
-		return EnvelopeAuditLogFindData11{}
+		return EnvelopeAuditLogFindData14{}
 	}
 	return d.Data
 }
@@ -7939,7 +10123,7 @@ func (f *FieldSecurity1) GetType() *FieldSecurityType1 {
 	return f.Type
 }
 
-type EnvelopeAuditLogFindData10 struct {
+type EnvelopeAuditLogFindData13 struct {
 	RecipientEmail string                          `json:"recipientEmail"`
 	RecipientName  string                          `json:"recipientName"`
 	RecipientID    float64                         `json:"recipientId"`
@@ -7949,60 +10133,60 @@ type EnvelopeAuditLogFindData10 struct {
 	FieldSecurity  *FieldSecurity1                 `json:"fieldSecurity,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData10) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData13) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData10) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData13) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "fieldId", "field"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData10) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData13) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData10) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData13) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData10) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData13) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData10) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData13) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData10) GetFieldID() string {
+func (e *EnvelopeAuditLogFindData13) GetFieldID() string {
 	if e == nil {
 		return ""
 	}
 	return e.FieldID
 }
 
-func (e *EnvelopeAuditLogFindData10) GetField() EnvelopeAuditLogFindFieldUnion1 {
+func (e *EnvelopeAuditLogFindData13) GetField() EnvelopeAuditLogFindFieldUnion1 {
 	if e == nil {
 		return EnvelopeAuditLogFindFieldUnion1{}
 	}
 	return e.Field
 }
 
-func (e *EnvelopeAuditLogFindData10) GetFieldSecurity() *FieldSecurity1 {
+func (e *EnvelopeAuditLogFindData13) GetFieldSecurity() *FieldSecurity1 {
 	if e == nil {
 		return nil
 	}
@@ -8011,7 +10195,7 @@ func (e *EnvelopeAuditLogFindData10) GetFieldSecurity() *FieldSecurity1 {
 
 type DataDocumentFieldInserted struct {
 	Type       TypeDocumentFieldInserted  `json:"type"`
-	Data       EnvelopeAuditLogFindData10 `json:"data"`
+	Data       EnvelopeAuditLogFindData13 `json:"data"`
 	ID         string                     `json:"id"`
 	CreatedAt  string                     `json:"createdAt"`
 	EnvelopeID string                     `json:"envelopeId"`
@@ -8040,9 +10224,9 @@ func (d *DataDocumentFieldInserted) GetType() TypeDocumentFieldInserted {
 	return d.Type
 }
 
-func (d *DataDocumentFieldInserted) GetData() EnvelopeAuditLogFindData10 {
+func (d *DataDocumentFieldInserted) GetData() EnvelopeAuditLogFindData13 {
 	if d == nil {
-		return EnvelopeAuditLogFindData10{}
+		return EnvelopeAuditLogFindData13{}
 	}
 	return d.Data
 }
@@ -8217,22 +10401,22 @@ func (e *EnvelopeAuditLogFindField1) GetRecipientID() float64 {
 	return e.RecipientID
 }
 
-type EnvelopeAuditLogFindData9 struct {
+type EnvelopeAuditLogFindData12 struct {
 	Fields []EnvelopeAuditLogFindField1 `json:"fields"`
 }
 
-func (e EnvelopeAuditLogFindData9) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData12) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData9) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData12) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"fields"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData9) GetFields() []EnvelopeAuditLogFindField1 {
+func (e *EnvelopeAuditLogFindData12) GetFields() []EnvelopeAuditLogFindField1 {
 	if e == nil {
 		return []EnvelopeAuditLogFindField1{}
 	}
@@ -8241,7 +10425,7 @@ func (e *EnvelopeAuditLogFindData9) GetFields() []EnvelopeAuditLogFindField1 {
 
 type DataDocumentFieldsAutoInserted struct {
 	Type       TypeDocumentFieldsAutoInserted `json:"type"`
-	Data       EnvelopeAuditLogFindData9      `json:"data"`
+	Data       EnvelopeAuditLogFindData12     `json:"data"`
 	ID         string                         `json:"id"`
 	CreatedAt  string                         `json:"createdAt"`
 	EnvelopeID string                         `json:"envelopeId"`
@@ -8270,9 +10454,9 @@ func (d *DataDocumentFieldsAutoInserted) GetType() TypeDocumentFieldsAutoInserte
 	return d.Type
 }
 
-func (d *DataDocumentFieldsAutoInserted) GetData() EnvelopeAuditLogFindData9 {
+func (d *DataDocumentFieldsAutoInserted) GetData() EnvelopeAuditLogFindData12 {
 	if d == nil {
-		return EnvelopeAuditLogFindData9{}
+		return EnvelopeAuditLogFindData12{}
 	}
 	return d.Data
 }
@@ -8356,38 +10540,38 @@ func (e *TypeDocumentDelegatedOwnerCreated) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData8 struct {
+type EnvelopeAuditLogFindData11 struct {
 	DelegatedOwnerName  *string `json:"delegatedOwnerName"`
 	DelegatedOwnerEmail string  `json:"delegatedOwnerEmail"`
 	TeamName            string  `json:"teamName"`
 }
 
-func (e EnvelopeAuditLogFindData8) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData11) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData8) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData11) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"delegatedOwnerEmail", "teamName"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData8) GetDelegatedOwnerName() *string {
+func (e *EnvelopeAuditLogFindData11) GetDelegatedOwnerName() *string {
 	if e == nil {
 		return nil
 	}
 	return e.DelegatedOwnerName
 }
 
-func (e *EnvelopeAuditLogFindData8) GetDelegatedOwnerEmail() string {
+func (e *EnvelopeAuditLogFindData11) GetDelegatedOwnerEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.DelegatedOwnerEmail
 }
 
-func (e *EnvelopeAuditLogFindData8) GetTeamName() string {
+func (e *EnvelopeAuditLogFindData11) GetTeamName() string {
 	if e == nil {
 		return ""
 	}
@@ -8396,7 +10580,7 @@ func (e *EnvelopeAuditLogFindData8) GetTeamName() string {
 
 type DataDocumentDelegatedOwnerCreated struct {
 	Type       TypeDocumentDelegatedOwnerCreated `json:"type"`
-	Data       EnvelopeAuditLogFindData8         `json:"data"`
+	Data       EnvelopeAuditLogFindData11        `json:"data"`
 	ID         string                            `json:"id"`
 	CreatedAt  string                            `json:"createdAt"`
 	EnvelopeID string                            `json:"envelopeId"`
@@ -8425,9 +10609,9 @@ func (d *DataDocumentDelegatedOwnerCreated) GetType() TypeDocumentDelegatedOwner
 	return d.Type
 }
 
-func (d *DataDocumentDelegatedOwnerCreated) GetData() EnvelopeAuditLogFindData8 {
+func (d *DataDocumentDelegatedOwnerCreated) GetData() EnvelopeAuditLogFindData11 {
 	if d == nil {
-		return EnvelopeAuditLogFindData8{}
+		return EnvelopeAuditLogFindData11{}
 	}
 	return d.Data
 }
@@ -8511,38 +10695,38 @@ func (e *TypeDocumentMovedToTeam) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData7 struct {
+type EnvelopeAuditLogFindData10 struct {
 	MovedByUserID       float64 `json:"movedByUserId"`
 	FromPersonalAccount bool    `json:"fromPersonalAccount"`
 	ToTeamID            float64 `json:"toTeamId"`
 }
 
-func (e EnvelopeAuditLogFindData7) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData10) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData7) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData10) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"movedByUserId", "fromPersonalAccount", "toTeamId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData7) GetMovedByUserID() float64 {
+func (e *EnvelopeAuditLogFindData10) GetMovedByUserID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.MovedByUserID
 }
 
-func (e *EnvelopeAuditLogFindData7) GetFromPersonalAccount() bool {
+func (e *EnvelopeAuditLogFindData10) GetFromPersonalAccount() bool {
 	if e == nil {
 		return false
 	}
 	return e.FromPersonalAccount
 }
 
-func (e *EnvelopeAuditLogFindData7) GetToTeamID() float64 {
+func (e *EnvelopeAuditLogFindData10) GetToTeamID() float64 {
 	if e == nil {
 		return 0.0
 	}
@@ -8550,16 +10734,16 @@ func (e *EnvelopeAuditLogFindData7) GetToTeamID() float64 {
 }
 
 type DataDocumentMovedToTeam struct {
-	Type       TypeDocumentMovedToTeam   `json:"type"`
-	Data       EnvelopeAuditLogFindData7 `json:"data"`
-	ID         string                    `json:"id"`
-	CreatedAt  string                    `json:"createdAt"`
-	EnvelopeID string                    `json:"envelopeId"`
-	Name       *string                   `json:"name,omitempty"`
-	Email      *string                   `json:"email,omitempty"`
-	UserID     *float64                  `json:"userId,omitempty"`
-	UserAgent  *string                   `json:"userAgent,omitempty"`
-	IPAddress  *string                   `json:"ipAddress,omitempty"`
+	Type       TypeDocumentMovedToTeam    `json:"type"`
+	Data       EnvelopeAuditLogFindData10 `json:"data"`
+	ID         string                     `json:"id"`
+	CreatedAt  string                     `json:"createdAt"`
+	EnvelopeID string                     `json:"envelopeId"`
+	Name       *string                    `json:"name,omitempty"`
+	Email      *string                    `json:"email,omitempty"`
+	UserID     *float64                   `json:"userId,omitempty"`
+	UserAgent  *string                    `json:"userAgent,omitempty"`
+	IPAddress  *string                    `json:"ipAddress,omitempty"`
 }
 
 func (d DataDocumentMovedToTeam) MarshalJSON() ([]byte, error) {
@@ -8580,9 +10764,9 @@ func (d *DataDocumentMovedToTeam) GetType() TypeDocumentMovedToTeam {
 	return d.Type
 }
 
-func (d *DataDocumentMovedToTeam) GetData() EnvelopeAuditLogFindData7 {
+func (d *DataDocumentMovedToTeam) GetData() EnvelopeAuditLogFindData10 {
 	if d == nil {
-		return EnvelopeAuditLogFindData7{}
+		return EnvelopeAuditLogFindData10{}
 	}
 	return d.Data
 }
@@ -8643,6 +10827,145 @@ func (d *DataDocumentMovedToTeam) GetIPAddress() *string {
 	return d.IPAddress
 }
 
+type TypeDocumentCancelled string
+
+const (
+	TypeDocumentCancelledDocumentCancelled TypeDocumentCancelled = "DOCUMENT_CANCELLED"
+)
+
+func (e TypeDocumentCancelled) ToPointer() *TypeDocumentCancelled {
+	return &e
+}
+func (e *TypeDocumentCancelled) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "DOCUMENT_CANCELLED":
+		*e = TypeDocumentCancelled(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeDocumentCancelled: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData9 struct {
+	Reason *string `json:"reason,omitempty"`
+}
+
+func (e EnvelopeAuditLogFindData9) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData9) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData9) GetReason() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Reason
+}
+
+type DataDocumentCancelled struct {
+	Type       TypeDocumentCancelled     `json:"type"`
+	Data       EnvelopeAuditLogFindData9 `json:"data"`
+	ID         string                    `json:"id"`
+	CreatedAt  string                    `json:"createdAt"`
+	EnvelopeID string                    `json:"envelopeId"`
+	Name       *string                   `json:"name,omitempty"`
+	Email      *string                   `json:"email,omitempty"`
+	UserID     *float64                  `json:"userId,omitempty"`
+	UserAgent  *string                   `json:"userAgent,omitempty"`
+	IPAddress  *string                   `json:"ipAddress,omitempty"`
+}
+
+func (d DataDocumentCancelled) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataDocumentCancelled) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataDocumentCancelled) GetType() TypeDocumentCancelled {
+	if d == nil {
+		return TypeDocumentCancelled("")
+	}
+	return d.Type
+}
+
+func (d *DataDocumentCancelled) GetData() EnvelopeAuditLogFindData9 {
+	if d == nil {
+		return EnvelopeAuditLogFindData9{}
+	}
+	return d.Data
+}
+
+func (d *DataDocumentCancelled) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataDocumentCancelled) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataDocumentCancelled) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataDocumentCancelled) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataDocumentCancelled) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataDocumentCancelled) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataDocumentCancelled) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataDocumentCancelled) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
 type TypeDocumentDeleted string
 
 const (
@@ -8692,22 +11015,22 @@ func (e *EnvelopeAuditLogFindTypeEnum) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData6 struct {
+type EnvelopeAuditLogFindData8 struct {
 	Type EnvelopeAuditLogFindTypeEnum `json:"type"`
 }
 
-func (e EnvelopeAuditLogFindData6) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData8) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData6) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData8) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"type"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData6) GetType() EnvelopeAuditLogFindTypeEnum {
+func (e *EnvelopeAuditLogFindData8) GetType() EnvelopeAuditLogFindTypeEnum {
 	if e == nil {
 		return EnvelopeAuditLogFindTypeEnum("")
 	}
@@ -8716,7 +11039,7 @@ func (e *EnvelopeAuditLogFindData6) GetType() EnvelopeAuditLogFindTypeEnum {
 
 type DataDocumentDeleted struct {
 	Type       TypeDocumentDeleted       `json:"type"`
-	Data       EnvelopeAuditLogFindData6 `json:"data"`
+	Data       EnvelopeAuditLogFindData8 `json:"data"`
 	ID         string                    `json:"id"`
 	CreatedAt  string                    `json:"createdAt"`
 	EnvelopeID string                    `json:"envelopeId"`
@@ -8745,9 +11068,9 @@ func (d *DataDocumentDeleted) GetType() TypeDocumentDeleted {
 	return d.Type
 }
 
-func (d *DataDocumentDeleted) GetData() EnvelopeAuditLogFindData6 {
+func (d *DataDocumentDeleted) GetData() EnvelopeAuditLogFindData8 {
 	if d == nil {
-		return EnvelopeAuditLogFindData6{}
+		return EnvelopeAuditLogFindData8{}
 	}
 	return d.Data
 }
@@ -9075,30 +11398,30 @@ func (u Source) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type Source: all fields are null")
 }
 
-type EnvelopeAuditLogFindData5 struct {
+type EnvelopeAuditLogFindData7 struct {
 	Title  string  `json:"title"`
 	Source *Source `json:"source,omitempty"`
 }
 
-func (e EnvelopeAuditLogFindData5) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData7) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData5) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData7) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"title"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData5) GetTitle() string {
+func (e *EnvelopeAuditLogFindData7) GetTitle() string {
 	if e == nil {
 		return ""
 	}
 	return e.Title
 }
 
-func (e *EnvelopeAuditLogFindData5) GetSource() *Source {
+func (e *EnvelopeAuditLogFindData7) GetSource() *Source {
 	if e == nil {
 		return nil
 	}
@@ -9107,7 +11430,7 @@ func (e *EnvelopeAuditLogFindData5) GetSource() *Source {
 
 type DataDocumentCreated struct {
 	Type       TypeDocumentCreated       `json:"type"`
-	Data       EnvelopeAuditLogFindData5 `json:"data"`
+	Data       EnvelopeAuditLogFindData7 `json:"data"`
 	ID         string                    `json:"id"`
 	CreatedAt  string                    `json:"createdAt"`
 	EnvelopeID string                    `json:"envelopeId"`
@@ -9136,9 +11459,9 @@ func (d *DataDocumentCreated) GetType() TypeDocumentCreated {
 	return d.Type
 }
 
-func (d *DataDocumentCreated) GetData() EnvelopeAuditLogFindData5 {
+func (d *DataDocumentCreated) GetData() EnvelopeAuditLogFindData7 {
 	if d == nil {
-		return EnvelopeAuditLogFindData5{}
+		return EnvelopeAuditLogFindData7{}
 	}
 	return d.Data
 }
@@ -9222,22 +11545,22 @@ func (e *TypeDocumentCompleted) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData4 struct {
+type EnvelopeAuditLogFindData6 struct {
 	TransactionID string `json:"transactionId"`
 }
 
-func (e EnvelopeAuditLogFindData4) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData6) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData4) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData6) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"transactionId"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData4) GetTransactionID() string {
+func (e *EnvelopeAuditLogFindData6) GetTransactionID() string {
 	if e == nil {
 		return ""
 	}
@@ -9246,7 +11569,7 @@ func (e *EnvelopeAuditLogFindData4) GetTransactionID() string {
 
 type DataDocumentCompleted struct {
 	Type       TypeDocumentCompleted     `json:"type"`
-	Data       EnvelopeAuditLogFindData4 `json:"data"`
+	Data       EnvelopeAuditLogFindData6 `json:"data"`
 	ID         string                    `json:"id"`
 	CreatedAt  string                    `json:"createdAt"`
 	EnvelopeID string                    `json:"envelopeId"`
@@ -9275,9 +11598,9 @@ func (d *DataDocumentCompleted) GetType() TypeDocumentCompleted {
 	return d.Type
 }
 
-func (d *DataDocumentCompleted) GetData() EnvelopeAuditLogFindData4 {
+func (d *DataDocumentCompleted) GetData() EnvelopeAuditLogFindData6 {
 	if d == nil {
-		return EnvelopeAuditLogFindData4{}
+		return EnvelopeAuditLogFindData6{}
 	}
 	return d.Data
 }
@@ -9370,6 +11693,7 @@ const (
 	EmailTypeAssistingRequest  EmailType = "ASSISTING_REQUEST"
 	EmailTypeCc                EmailType = "CC"
 	EmailTypeDocumentCompleted EmailType = "DOCUMENT_COMPLETED"
+	EmailTypeReminder          EmailType = "REMINDER"
 )
 
 func (e EmailType) ToPointer() *EmailType {
@@ -9392,6 +11716,8 @@ func (e *EmailType) UnmarshalJSON(data []byte) error {
 	case "CC":
 		fallthrough
 	case "DOCUMENT_COMPLETED":
+		fallthrough
+	case "REMINDER":
 		*e = EmailType(v)
 		return nil
 	default:
@@ -9399,7 +11725,7 @@ func (e *EmailType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type EnvelopeAuditLogFindData3 struct {
+type EnvelopeAuditLogFindData5 struct {
 	RecipientEmail string    `json:"recipientEmail"`
 	RecipientName  string    `json:"recipientName"`
 	RecipientID    float64   `json:"recipientId"`
@@ -9408,53 +11734,53 @@ type EnvelopeAuditLogFindData3 struct {
 	IsResending    bool      `json:"isResending"`
 }
 
-func (e EnvelopeAuditLogFindData3) MarshalJSON() ([]byte, error) {
+func (e EnvelopeAuditLogFindData5) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(e, "", false)
 }
 
-func (e *EnvelopeAuditLogFindData3) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeAuditLogFindData5) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"recipientEmail", "recipientName", "recipientId", "recipientRole", "emailType", "isResending"}); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (e *EnvelopeAuditLogFindData3) GetRecipientEmail() string {
+func (e *EnvelopeAuditLogFindData5) GetRecipientEmail() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientEmail
 }
 
-func (e *EnvelopeAuditLogFindData3) GetRecipientName() string {
+func (e *EnvelopeAuditLogFindData5) GetRecipientName() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientName
 }
 
-func (e *EnvelopeAuditLogFindData3) GetRecipientID() float64 {
+func (e *EnvelopeAuditLogFindData5) GetRecipientID() float64 {
 	if e == nil {
 		return 0.0
 	}
 	return e.RecipientID
 }
 
-func (e *EnvelopeAuditLogFindData3) GetRecipientRole() string {
+func (e *EnvelopeAuditLogFindData5) GetRecipientRole() string {
 	if e == nil {
 		return ""
 	}
 	return e.RecipientRole
 }
 
-func (e *EnvelopeAuditLogFindData3) GetEmailType() EmailType {
+func (e *EnvelopeAuditLogFindData5) GetEmailType() EmailType {
 	if e == nil {
 		return EmailType("")
 	}
 	return e.EmailType
 }
 
-func (e *EnvelopeAuditLogFindData3) GetIsResending() bool {
+func (e *EnvelopeAuditLogFindData5) GetIsResending() bool {
 	if e == nil {
 		return false
 	}
@@ -9463,7 +11789,7 @@ func (e *EnvelopeAuditLogFindData3) GetIsResending() bool {
 
 type DataEmailSent struct {
 	Type       TypeEmailSent             `json:"type"`
-	Data       EnvelopeAuditLogFindData3 `json:"data"`
+	Data       EnvelopeAuditLogFindData5 `json:"data"`
 	ID         string                    `json:"id"`
 	CreatedAt  string                    `json:"createdAt"`
 	EnvelopeID string                    `json:"envelopeId"`
@@ -9492,9 +11818,9 @@ func (d *DataEmailSent) GetType() TypeEmailSent {
 	return d.Type
 }
 
-func (d *DataEmailSent) GetData() EnvelopeAuditLogFindData3 {
+func (d *DataEmailSent) GetData() EnvelopeAuditLogFindData5 {
 	if d == nil {
-		return EnvelopeAuditLogFindData3{}
+		return EnvelopeAuditLogFindData5{}
 	}
 	return d.Data
 }
@@ -9549,6 +11875,338 @@ func (d *DataEmailSent) GetUserAgent() *string {
 }
 
 func (d *DataEmailSent) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeEnvelopeItemPdfReplaced string
+
+const (
+	TypeEnvelopeItemPdfReplacedEnvelopeItemPdfReplaced TypeEnvelopeItemPdfReplaced = "ENVELOPE_ITEM_PDF_REPLACED"
+)
+
+func (e TypeEnvelopeItemPdfReplaced) ToPointer() *TypeEnvelopeItemPdfReplaced {
+	return &e
+}
+func (e *TypeEnvelopeItemPdfReplaced) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "ENVELOPE_ITEM_PDF_REPLACED":
+		*e = TypeEnvelopeItemPdfReplaced(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeEnvelopeItemPdfReplaced: %v", v)
+	}
+}
+
+type EnvelopeAuditLogFindData4 struct {
+	EnvelopeItemID    string `json:"envelopeItemId"`
+	EnvelopeItemTitle string `json:"envelopeItemTitle"`
+}
+
+func (e EnvelopeAuditLogFindData4) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData4) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"envelopeItemId", "envelopeItemTitle"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData4) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+func (e *EnvelopeAuditLogFindData4) GetEnvelopeItemTitle() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemTitle
+}
+
+type DataEnvelopeItemPdfReplaced struct {
+	Type       TypeEnvelopeItemPdfReplaced `json:"type"`
+	Data       EnvelopeAuditLogFindData4   `json:"data"`
+	ID         string                      `json:"id"`
+	CreatedAt  string                      `json:"createdAt"`
+	EnvelopeID string                      `json:"envelopeId"`
+	Name       *string                     `json:"name,omitempty"`
+	Email      *string                     `json:"email,omitempty"`
+	UserID     *float64                    `json:"userId,omitempty"`
+	UserAgent  *string                     `json:"userAgent,omitempty"`
+	IPAddress  *string                     `json:"ipAddress,omitempty"`
+}
+
+func (d DataEnvelopeItemPdfReplaced) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataEnvelopeItemPdfReplaced) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetType() TypeEnvelopeItemPdfReplaced {
+	if d == nil {
+		return TypeEnvelopeItemPdfReplaced("")
+	}
+	return d.Type
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetData() EnvelopeAuditLogFindData4 {
+	if d == nil {
+		return EnvelopeAuditLogFindData4{}
+	}
+	return d.Data
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataEnvelopeItemPdfReplaced) GetIPAddress() *string {
+	if d == nil {
+		return nil
+	}
+	return d.IPAddress
+}
+
+type TypeEnvelopeItemUpdated string
+
+const (
+	TypeEnvelopeItemUpdatedEnvelopeItemUpdated TypeEnvelopeItemUpdated = "ENVELOPE_ITEM_UPDATED"
+)
+
+func (e TypeEnvelopeItemUpdated) ToPointer() *TypeEnvelopeItemUpdated {
+	return &e
+}
+func (e *TypeEnvelopeItemUpdated) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "ENVELOPE_ITEM_UPDATED":
+		*e = TypeEnvelopeItemUpdated(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeEnvelopeItemUpdated: %v", v)
+	}
+}
+
+type Change1 struct {
+	Field string `json:"field"`
+	From  string `json:"from"`
+	To    string `json:"to"`
+}
+
+func (c Change1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *Change1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, []string{"field", "from", "to"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *Change1) GetField() string {
+	if c == nil {
+		return ""
+	}
+	return c.Field
+}
+
+func (c *Change1) GetFrom() string {
+	if c == nil {
+		return ""
+	}
+	return c.From
+}
+
+func (c *Change1) GetTo() string {
+	if c == nil {
+		return ""
+	}
+	return c.To
+}
+
+type EnvelopeAuditLogFindData3 struct {
+	EnvelopeItemID string    `json:"envelopeItemId"`
+	Changes        []Change1 `json:"changes"`
+}
+
+func (e EnvelopeAuditLogFindData3) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeAuditLogFindData3) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"envelopeItemId", "changes"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeAuditLogFindData3) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+func (e *EnvelopeAuditLogFindData3) GetChanges() []Change1 {
+	if e == nil {
+		return []Change1{}
+	}
+	return e.Changes
+}
+
+type DataEnvelopeItemUpdated struct {
+	Type       TypeEnvelopeItemUpdated   `json:"type"`
+	Data       EnvelopeAuditLogFindData3 `json:"data"`
+	ID         string                    `json:"id"`
+	CreatedAt  string                    `json:"createdAt"`
+	EnvelopeID string                    `json:"envelopeId"`
+	Name       *string                   `json:"name,omitempty"`
+	Email      *string                   `json:"email,omitempty"`
+	UserID     *float64                  `json:"userId,omitempty"`
+	UserAgent  *string                   `json:"userAgent,omitempty"`
+	IPAddress  *string                   `json:"ipAddress,omitempty"`
+}
+
+func (d DataEnvelopeItemUpdated) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DataEnvelopeItemUpdated) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, []string{"type", "data", "id", "createdAt", "envelopeId"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (d *DataEnvelopeItemUpdated) GetType() TypeEnvelopeItemUpdated {
+	if d == nil {
+		return TypeEnvelopeItemUpdated("")
+	}
+	return d.Type
+}
+
+func (d *DataEnvelopeItemUpdated) GetData() EnvelopeAuditLogFindData3 {
+	if d == nil {
+		return EnvelopeAuditLogFindData3{}
+	}
+	return d.Data
+}
+
+func (d *DataEnvelopeItemUpdated) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DataEnvelopeItemUpdated) GetCreatedAt() string {
+	if d == nil {
+		return ""
+	}
+	return d.CreatedAt
+}
+
+func (d *DataEnvelopeItemUpdated) GetEnvelopeID() string {
+	if d == nil {
+		return ""
+	}
+	return d.EnvelopeID
+}
+
+func (d *DataEnvelopeItemUpdated) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DataEnvelopeItemUpdated) GetEmail() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Email
+}
+
+func (d *DataEnvelopeItemUpdated) GetUserID() *float64 {
+	if d == nil {
+		return nil
+	}
+	return d.UserID
+}
+
+func (d *DataEnvelopeItemUpdated) GetUserAgent() *string {
+	if d == nil {
+		return nil
+	}
+	return d.UserAgent
+}
+
+func (d *DataEnvelopeItemUpdated) GetIPAddress() *string {
 	if d == nil {
 		return nil
 	}
@@ -9852,73 +12510,97 @@ func (d *DataEnvelopeItemCreated) GetIPAddress() *string {
 type EnvelopeAuditLogFindDataUnionType string
 
 const (
-	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemCreated             EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemCreated"
-	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemDeleted             EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemDeleted"
-	EnvelopeAuditLogFindDataUnionTypeDataEmailSent                       EnvelopeAuditLogFindDataUnionType = "data_EmailSent"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentCompleted               EnvelopeAuditLogFindDataUnionType = "data_DocumentCompleted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentCreated                 EnvelopeAuditLogFindDataUnionType = "data_DocumentCreated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentDeleted                 EnvelopeAuditLogFindDataUnionType = "data_DocumentDeleted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentMovedToTeam             EnvelopeAuditLogFindDataUnionType = "data_DocumentMovedToTeam"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentDelegatedOwnerCreated   EnvelopeAuditLogFindDataUnionType = "data_DocumentDelegatedOwnerCreated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldsAutoInserted      EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldsAutoInserted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldInserted           EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldInserted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldUninserted         EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldUninserted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldPrefilled          EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldPrefilled"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentVisibilityUpdated       EnvelopeAuditLogFindDataUnionType = "data_DocumentVisibilityUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentGlobalAuthAccessUpdated EnvelopeAuditLogFindDataUnionType = "data_DocumentGlobalAuthAccessUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentGlobalAuthActionUpdated EnvelopeAuditLogFindDataUnionType = "data_DocumentGlobalAuthActionUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentMetaUpdated             EnvelopeAuditLogFindDataUnionType = "data_DocumentMetaUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentOpened                  EnvelopeAuditLogFindDataUnionType = "data_DocumentOpened"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentViewed                  EnvelopeAuditLogFindDataUnionType = "data_DocumentViewed"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCompleted      EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCompleted"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientRejected       EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientRejected"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaRequested  EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaRequested"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaValidated  EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaValidated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaFailed     EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaFailed"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentSent                    EnvelopeAuditLogFindDataUnionType = "data_DocumentSent"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentTitleUpdated            EnvelopeAuditLogFindDataUnionType = "data_DocumentTitleUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataDocumentExternalIDUpdated       EnvelopeAuditLogFindDataUnionType = "data_DocumentExternalIDUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataFieldCreated                    EnvelopeAuditLogFindDataUnionType = "data_FieldCreated"
-	EnvelopeAuditLogFindDataUnionTypeDataFieldDeleted                    EnvelopeAuditLogFindDataUnionType = "data_FieldDeleted"
-	EnvelopeAuditLogFindDataUnionTypeDataFieldUpdated                    EnvelopeAuditLogFindDataUnionType = "data_FieldUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataRecipientCreated                EnvelopeAuditLogFindDataUnionType = "data_RecipientCreated"
-	EnvelopeAuditLogFindDataUnionTypeDataRecipientUpdated                EnvelopeAuditLogFindDataUnionType = "data_RecipientUpdated"
-	EnvelopeAuditLogFindDataUnionTypeDataRecipientDeleted                EnvelopeAuditLogFindDataUnionType = "data_RecipientDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemCreated                      EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemDeleted                      EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemUpdated                      EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemPdfReplaced                  EnvelopeAuditLogFindDataUnionType = "data_EnvelopeItemPdfReplaced"
+	EnvelopeAuditLogFindDataUnionTypeDataEmailSent                                EnvelopeAuditLogFindDataUnionType = "data_EmailSent"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentCompleted                        EnvelopeAuditLogFindDataUnionType = "data_DocumentCompleted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentCreated                          EnvelopeAuditLogFindDataUnionType = "data_DocumentCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentDeleted                          EnvelopeAuditLogFindDataUnionType = "data_DocumentDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentCancelled                        EnvelopeAuditLogFindDataUnionType = "data_DocumentCancelled"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentMovedToTeam                      EnvelopeAuditLogFindDataUnionType = "data_DocumentMovedToTeam"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentDelegatedOwnerCreated            EnvelopeAuditLogFindDataUnionType = "data_DocumentDelegatedOwnerCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldsAutoInserted               EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldsAutoInserted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldInserted                    EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldInserted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldUninserted                  EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldUninserted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentFieldPrefilled                   EnvelopeAuditLogFindDataUnionType = "data_DocumentFieldPrefilled"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentVisibilityUpdated                EnvelopeAuditLogFindDataUnionType = "data_DocumentVisibilityUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentGlobalAuthAccessUpdated          EnvelopeAuditLogFindDataUnionType = "data_DocumentGlobalAuthAccessUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentGlobalAuthActionUpdated          EnvelopeAuditLogFindDataUnionType = "data_DocumentGlobalAuthActionUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentMetaUpdated                      EnvelopeAuditLogFindDataUnionType = "data_DocumentMetaUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentOpened                           EnvelopeAuditLogFindDataUnionType = "data_DocumentOpened"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentViewed                           EnvelopeAuditLogFindDataUnionType = "data_DocumentViewed"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCompleted               EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCompleted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientRejected                EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientRejected"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaRequested           EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaRequested"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaValidated           EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaValidated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentAccessAuth2FaFailed              EnvelopeAuditLogFindDataUnionType = "data_DocumentAccessAuth2FaFailed"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentSent                             EnvelopeAuditLogFindDataUnionType = "data_DocumentSent"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentTitleUpdated                     EnvelopeAuditLogFindDataUnionType = "data_DocumentTitleUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentExternalIDUpdated                EnvelopeAuditLogFindDataUnionType = "data_DocumentExternalIDUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataContentCreated                           EnvelopeAuditLogFindDataUnionType = "data_ContentCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataContentDeleted                           EnvelopeAuditLogFindDataUnionType = "data_ContentDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataContentUpdated                           EnvelopeAuditLogFindDataUnionType = "data_ContentUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataFieldCreated                             EnvelopeAuditLogFindDataUnionType = "data_FieldCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataFieldDeleted                             EnvelopeAuditLogFindDataUnionType = "data_FieldDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataFieldUpdated                             EnvelopeAuditLogFindDataUnionType = "data_FieldUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataRecipientCreated                         EnvelopeAuditLogFindDataUnionType = "data_RecipientCreated"
+	EnvelopeAuditLogFindDataUnionTypeDataRecipientUpdated                         EnvelopeAuditLogFindDataUnionType = "data_RecipientUpdated"
+	EnvelopeAuditLogFindDataUnionTypeDataRecipientDeleted                         EnvelopeAuditLogFindDataUnionType = "data_RecipientDeleted"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientExpired                 EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientExpired"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticated        EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCscAuthenticated"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticationFailed EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCscAuthenticationFailed"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSignRequested        EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCscSignRequested"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthorized           EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCscAuthorized"
+	EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSigned               EnvelopeAuditLogFindDataUnionType = "data_DocumentRecipientCscSigned"
 )
 
 type EnvelopeAuditLogFindDataUnion struct {
-	DataEnvelopeItemCreated             *DataEnvelopeItemCreated             `queryParam:"inline" union:"member"`
-	DataEnvelopeItemDeleted             *DataEnvelopeItemDeleted             `queryParam:"inline" union:"member"`
-	DataEmailSent                       *DataEmailSent                       `queryParam:"inline" union:"member"`
-	DataDocumentCompleted               *DataDocumentCompleted               `queryParam:"inline" union:"member"`
-	DataDocumentCreated                 *DataDocumentCreated                 `queryParam:"inline" union:"member"`
-	DataDocumentDeleted                 *DataDocumentDeleted                 `queryParam:"inline" union:"member"`
-	DataDocumentMovedToTeam             *DataDocumentMovedToTeam             `queryParam:"inline" union:"member"`
-	DataDocumentDelegatedOwnerCreated   *DataDocumentDelegatedOwnerCreated   `queryParam:"inline" union:"member"`
-	DataDocumentFieldsAutoInserted      *DataDocumentFieldsAutoInserted      `queryParam:"inline" union:"member"`
-	DataDocumentFieldInserted           *DataDocumentFieldInserted           `queryParam:"inline" union:"member"`
-	DataDocumentFieldUninserted         *DataDocumentFieldUninserted         `queryParam:"inline" union:"member"`
-	DataDocumentFieldPrefilled          *DataDocumentFieldPrefilled          `queryParam:"inline" union:"member"`
-	DataDocumentVisibilityUpdated       *DataDocumentVisibilityUpdated       `queryParam:"inline" union:"member"`
-	DataDocumentGlobalAuthAccessUpdated *DataDocumentGlobalAuthAccessUpdated `queryParam:"inline" union:"member"`
-	DataDocumentGlobalAuthActionUpdated *DataDocumentGlobalAuthActionUpdated `queryParam:"inline" union:"member"`
-	DataDocumentMetaUpdated             *DataDocumentMetaUpdated             `queryParam:"inline" union:"member"`
-	DataDocumentOpened                  *DataDocumentOpened                  `queryParam:"inline" union:"member"`
-	DataDocumentViewed                  *DataDocumentViewed                  `queryParam:"inline" union:"member"`
-	DataDocumentRecipientCompleted      *DataDocumentRecipientCompleted      `queryParam:"inline" union:"member"`
-	DataDocumentRecipientRejected       *DataDocumentRecipientRejected       `queryParam:"inline" union:"member"`
-	DataDocumentAccessAuth2FaRequested  *DataDocumentAccessAuth2FaRequested  `queryParam:"inline" union:"member"`
-	DataDocumentAccessAuth2FaValidated  *DataDocumentAccessAuth2FaValidated  `queryParam:"inline" union:"member"`
-	DataDocumentAccessAuth2FaFailed     *DataDocumentAccessAuth2FaFailed     `queryParam:"inline" union:"member"`
-	DataDocumentSent                    *DataDocumentSent                    `queryParam:"inline" union:"member"`
-	DataDocumentTitleUpdated            *DataDocumentTitleUpdated            `queryParam:"inline" union:"member"`
-	DataDocumentExternalIDUpdated       *DataDocumentExternalIDUpdated       `queryParam:"inline" union:"member"`
-	DataFieldCreated                    *DataFieldCreated                    `queryParam:"inline" union:"member"`
-	DataFieldDeleted                    *DataFieldDeleted                    `queryParam:"inline" union:"member"`
-	DataFieldUpdated                    *DataFieldUpdated                    `queryParam:"inline" union:"member"`
-	DataRecipientCreated                *DataRecipientCreated                `queryParam:"inline" union:"member"`
-	DataRecipientUpdated                *DataRecipientUpdated                `queryParam:"inline" union:"member"`
-	DataRecipientDeleted                *DataRecipientDeleted                `queryParam:"inline" union:"member"`
+	DataEnvelopeItemCreated                      *DataEnvelopeItemCreated                      `queryParam:"inline" union:"member"`
+	DataEnvelopeItemDeleted                      *DataEnvelopeItemDeleted                      `queryParam:"inline" union:"member"`
+	DataEnvelopeItemUpdated                      *DataEnvelopeItemUpdated                      `queryParam:"inline" union:"member"`
+	DataEnvelopeItemPdfReplaced                  *DataEnvelopeItemPdfReplaced                  `queryParam:"inline" union:"member"`
+	DataEmailSent                                *DataEmailSent                                `queryParam:"inline" union:"member"`
+	DataDocumentCompleted                        *DataDocumentCompleted                        `queryParam:"inline" union:"member"`
+	DataDocumentCreated                          *DataDocumentCreated                          `queryParam:"inline" union:"member"`
+	DataDocumentDeleted                          *DataDocumentDeleted                          `queryParam:"inline" union:"member"`
+	DataDocumentCancelled                        *DataDocumentCancelled                        `queryParam:"inline" union:"member"`
+	DataDocumentMovedToTeam                      *DataDocumentMovedToTeam                      `queryParam:"inline" union:"member"`
+	DataDocumentDelegatedOwnerCreated            *DataDocumentDelegatedOwnerCreated            `queryParam:"inline" union:"member"`
+	DataDocumentFieldsAutoInserted               *DataDocumentFieldsAutoInserted               `queryParam:"inline" union:"member"`
+	DataDocumentFieldInserted                    *DataDocumentFieldInserted                    `queryParam:"inline" union:"member"`
+	DataDocumentFieldUninserted                  *DataDocumentFieldUninserted                  `queryParam:"inline" union:"member"`
+	DataDocumentFieldPrefilled                   *DataDocumentFieldPrefilled                   `queryParam:"inline" union:"member"`
+	DataDocumentVisibilityUpdated                *DataDocumentVisibilityUpdated                `queryParam:"inline" union:"member"`
+	DataDocumentGlobalAuthAccessUpdated          *DataDocumentGlobalAuthAccessUpdated          `queryParam:"inline" union:"member"`
+	DataDocumentGlobalAuthActionUpdated          *DataDocumentGlobalAuthActionUpdated          `queryParam:"inline" union:"member"`
+	DataDocumentMetaUpdated                      *DataDocumentMetaUpdated                      `queryParam:"inline" union:"member"`
+	DataDocumentOpened                           *DataDocumentOpened                           `queryParam:"inline" union:"member"`
+	DataDocumentViewed                           *DataDocumentViewed                           `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCompleted               *DataDocumentRecipientCompleted               `queryParam:"inline" union:"member"`
+	DataDocumentRecipientRejected                *DataDocumentRecipientRejected                `queryParam:"inline" union:"member"`
+	DataDocumentAccessAuth2FaRequested           *DataDocumentAccessAuth2FaRequested           `queryParam:"inline" union:"member"`
+	DataDocumentAccessAuth2FaValidated           *DataDocumentAccessAuth2FaValidated           `queryParam:"inline" union:"member"`
+	DataDocumentAccessAuth2FaFailed              *DataDocumentAccessAuth2FaFailed              `queryParam:"inline" union:"member"`
+	DataDocumentSent                             *DataDocumentSent                             `queryParam:"inline" union:"member"`
+	DataDocumentTitleUpdated                     *DataDocumentTitleUpdated                     `queryParam:"inline" union:"member"`
+	DataDocumentExternalIDUpdated                *DataDocumentExternalIDUpdated                `queryParam:"inline" union:"member"`
+	DataContentCreated                           *DataContentCreated                           `queryParam:"inline" union:"member"`
+	DataContentDeleted                           *DataContentDeleted                           `queryParam:"inline" union:"member"`
+	DataContentUpdated                           *DataContentUpdated                           `queryParam:"inline" union:"member"`
+	DataFieldCreated                             *DataFieldCreated                             `queryParam:"inline" union:"member"`
+	DataFieldDeleted                             *DataFieldDeleted                             `queryParam:"inline" union:"member"`
+	DataFieldUpdated                             *DataFieldUpdated                             `queryParam:"inline" union:"member"`
+	DataRecipientCreated                         *DataRecipientCreated                         `queryParam:"inline" union:"member"`
+	DataRecipientUpdated                         *DataRecipientUpdated                         `queryParam:"inline" union:"member"`
+	DataRecipientDeleted                         *DataRecipientDeleted                         `queryParam:"inline" union:"member"`
+	DataDocumentRecipientExpired                 *DataDocumentRecipientExpired                 `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCscAuthenticated        *DataDocumentRecipientCscAuthenticated        `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCscAuthenticationFailed *DataDocumentRecipientCscAuthenticationFailed `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCscSignRequested        *DataDocumentRecipientCscSignRequested        `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCscAuthorized           *DataDocumentRecipientCscAuthorized           `queryParam:"inline" union:"member"`
+	DataDocumentRecipientCscSigned               *DataDocumentRecipientCscSigned               `queryParam:"inline" union:"member"`
 
 	Type EnvelopeAuditLogFindDataUnionType
 }
@@ -9938,6 +12620,24 @@ func CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemDeleted(dataEnvelopeItem
 	return EnvelopeAuditLogFindDataUnion{
 		DataEnvelopeItemDeleted: &dataEnvelopeItemDeleted,
 		Type:                    typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemUpdated(dataEnvelopeItemUpdated DataEnvelopeItemUpdated) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemUpdated
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataEnvelopeItemUpdated: &dataEnvelopeItemUpdated,
+		Type:                    typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataEnvelopeItemPdfReplaced(dataEnvelopeItemPdfReplaced DataEnvelopeItemPdfReplaced) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemPdfReplaced
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataEnvelopeItemPdfReplaced: &dataEnvelopeItemPdfReplaced,
+		Type:                        typ,
 	}
 }
 
@@ -9974,6 +12674,15 @@ func CreateEnvelopeAuditLogFindDataUnionDataDocumentDeleted(dataDocumentDeleted 
 	return EnvelopeAuditLogFindDataUnion{
 		DataDocumentDeleted: &dataDocumentDeleted,
 		Type:                typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentCancelled(dataDocumentCancelled DataDocumentCancelled) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentCancelled
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentCancelled: &dataDocumentCancelled,
+		Type:                  typ,
 	}
 }
 
@@ -10157,6 +12866,33 @@ func CreateEnvelopeAuditLogFindDataUnionDataDocumentExternalIDUpdated(dataDocume
 	}
 }
 
+func CreateEnvelopeAuditLogFindDataUnionDataContentCreated(dataContentCreated DataContentCreated) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataContentCreated
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataContentCreated: &dataContentCreated,
+		Type:               typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataContentDeleted(dataContentDeleted DataContentDeleted) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataContentDeleted
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataContentDeleted: &dataContentDeleted,
+		Type:               typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataContentUpdated(dataContentUpdated DataContentUpdated) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataContentUpdated
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataContentUpdated: &dataContentUpdated,
+		Type:               typ,
+	}
+}
+
 func CreateEnvelopeAuditLogFindDataUnionDataFieldCreated(dataFieldCreated DataFieldCreated) EnvelopeAuditLogFindDataUnion {
 	typ := EnvelopeAuditLogFindDataUnionTypeDataFieldCreated
 
@@ -10211,6 +12947,60 @@ func CreateEnvelopeAuditLogFindDataUnionDataRecipientDeleted(dataRecipientDelete
 	}
 }
 
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientExpired(dataDocumentRecipientExpired DataDocumentRecipientExpired) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientExpired
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientExpired: &dataDocumentRecipientExpired,
+		Type:                         typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthenticated(dataDocumentRecipientCscAuthenticated DataDocumentRecipientCscAuthenticated) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticated
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientCscAuthenticated: &dataDocumentRecipientCscAuthenticated,
+		Type:                                  typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthenticationFailed(dataDocumentRecipientCscAuthenticationFailed DataDocumentRecipientCscAuthenticationFailed) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticationFailed
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientCscAuthenticationFailed: &dataDocumentRecipientCscAuthenticationFailed,
+		Type: typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscSignRequested(dataDocumentRecipientCscSignRequested DataDocumentRecipientCscSignRequested) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSignRequested
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientCscSignRequested: &dataDocumentRecipientCscSignRequested,
+		Type:                                  typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscAuthorized(dataDocumentRecipientCscAuthorized DataDocumentRecipientCscAuthorized) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthorized
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientCscAuthorized: &dataDocumentRecipientCscAuthorized,
+		Type:                               typ,
+	}
+}
+
+func CreateEnvelopeAuditLogFindDataUnionDataDocumentRecipientCscSigned(dataDocumentRecipientCscSigned DataDocumentRecipientCscSigned) EnvelopeAuditLogFindDataUnion {
+	typ := EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSigned
+
+	return EnvelopeAuditLogFindDataUnion{
+		DataDocumentRecipientCscSigned: &dataDocumentRecipientCscSigned,
+		Type:                           typ,
+	}
+}
+
 func (u *EnvelopeAuditLogFindDataUnion) UnmarshalJSON(data []byte) error {
 
 	var dataEnvelopeItemCreated DataEnvelopeItemCreated = DataEnvelopeItemCreated{}
@@ -10224,6 +13014,20 @@ func (u *EnvelopeAuditLogFindDataUnion) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &dataEnvelopeItemDeleted, "", true, nil); err == nil {
 		u.DataEnvelopeItemDeleted = &dataEnvelopeItemDeleted
 		u.Type = EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemDeleted
+		return nil
+	}
+
+	var dataEnvelopeItemUpdated DataEnvelopeItemUpdated = DataEnvelopeItemUpdated{}
+	if err := utils.UnmarshalJSON(data, &dataEnvelopeItemUpdated, "", true, nil); err == nil {
+		u.DataEnvelopeItemUpdated = &dataEnvelopeItemUpdated
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemUpdated
+		return nil
+	}
+
+	var dataEnvelopeItemPdfReplaced DataEnvelopeItemPdfReplaced = DataEnvelopeItemPdfReplaced{}
+	if err := utils.UnmarshalJSON(data, &dataEnvelopeItemPdfReplaced, "", true, nil); err == nil {
+		u.DataEnvelopeItemPdfReplaced = &dataEnvelopeItemPdfReplaced
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataEnvelopeItemPdfReplaced
 		return nil
 	}
 
@@ -10252,6 +13056,13 @@ func (u *EnvelopeAuditLogFindDataUnion) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &dataDocumentDeleted, "", true, nil); err == nil {
 		u.DataDocumentDeleted = &dataDocumentDeleted
 		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentDeleted
+		return nil
+	}
+
+	var dataDocumentCancelled DataDocumentCancelled = DataDocumentCancelled{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentCancelled, "", true, nil); err == nil {
+		u.DataDocumentCancelled = &dataDocumentCancelled
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentCancelled
 		return nil
 	}
 
@@ -10395,6 +13206,27 @@ func (u *EnvelopeAuditLogFindDataUnion) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
+	var dataContentCreated DataContentCreated = DataContentCreated{}
+	if err := utils.UnmarshalJSON(data, &dataContentCreated, "", true, nil); err == nil {
+		u.DataContentCreated = &dataContentCreated
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataContentCreated
+		return nil
+	}
+
+	var dataContentDeleted DataContentDeleted = DataContentDeleted{}
+	if err := utils.UnmarshalJSON(data, &dataContentDeleted, "", true, nil); err == nil {
+		u.DataContentDeleted = &dataContentDeleted
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataContentDeleted
+		return nil
+	}
+
+	var dataContentUpdated DataContentUpdated = DataContentUpdated{}
+	if err := utils.UnmarshalJSON(data, &dataContentUpdated, "", true, nil); err == nil {
+		u.DataContentUpdated = &dataContentUpdated
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataContentUpdated
+		return nil
+	}
+
 	var dataFieldCreated DataFieldCreated = DataFieldCreated{}
 	if err := utils.UnmarshalJSON(data, &dataFieldCreated, "", true, nil); err == nil {
 		u.DataFieldCreated = &dataFieldCreated
@@ -10437,6 +13269,48 @@ func (u *EnvelopeAuditLogFindDataUnion) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
+	var dataDocumentRecipientExpired DataDocumentRecipientExpired = DataDocumentRecipientExpired{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientExpired, "", true, nil); err == nil {
+		u.DataDocumentRecipientExpired = &dataDocumentRecipientExpired
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientExpired
+		return nil
+	}
+
+	var dataDocumentRecipientCscAuthenticated DataDocumentRecipientCscAuthenticated = DataDocumentRecipientCscAuthenticated{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientCscAuthenticated, "", true, nil); err == nil {
+		u.DataDocumentRecipientCscAuthenticated = &dataDocumentRecipientCscAuthenticated
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticated
+		return nil
+	}
+
+	var dataDocumentRecipientCscAuthenticationFailed DataDocumentRecipientCscAuthenticationFailed = DataDocumentRecipientCscAuthenticationFailed{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientCscAuthenticationFailed, "", true, nil); err == nil {
+		u.DataDocumentRecipientCscAuthenticationFailed = &dataDocumentRecipientCscAuthenticationFailed
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthenticationFailed
+		return nil
+	}
+
+	var dataDocumentRecipientCscSignRequested DataDocumentRecipientCscSignRequested = DataDocumentRecipientCscSignRequested{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientCscSignRequested, "", true, nil); err == nil {
+		u.DataDocumentRecipientCscSignRequested = &dataDocumentRecipientCscSignRequested
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSignRequested
+		return nil
+	}
+
+	var dataDocumentRecipientCscAuthorized DataDocumentRecipientCscAuthorized = DataDocumentRecipientCscAuthorized{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientCscAuthorized, "", true, nil); err == nil {
+		u.DataDocumentRecipientCscAuthorized = &dataDocumentRecipientCscAuthorized
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscAuthorized
+		return nil
+	}
+
+	var dataDocumentRecipientCscSigned DataDocumentRecipientCscSigned = DataDocumentRecipientCscSigned{}
+	if err := utils.UnmarshalJSON(data, &dataDocumentRecipientCscSigned, "", true, nil); err == nil {
+		u.DataDocumentRecipientCscSigned = &dataDocumentRecipientCscSigned
+		u.Type = EnvelopeAuditLogFindDataUnionTypeDataDocumentRecipientCscSigned
+		return nil
+	}
+
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeAuditLogFindDataUnion", string(data))
 }
 
@@ -10447,6 +13321,14 @@ func (u EnvelopeAuditLogFindDataUnion) MarshalJSON() ([]byte, error) {
 
 	if u.DataEnvelopeItemDeleted != nil {
 		return utils.MarshalJSON(u.DataEnvelopeItemDeleted, "", true)
+	}
+
+	if u.DataEnvelopeItemUpdated != nil {
+		return utils.MarshalJSON(u.DataEnvelopeItemUpdated, "", true)
+	}
+
+	if u.DataEnvelopeItemPdfReplaced != nil {
+		return utils.MarshalJSON(u.DataEnvelopeItemPdfReplaced, "", true)
 	}
 
 	if u.DataEmailSent != nil {
@@ -10463,6 +13345,10 @@ func (u EnvelopeAuditLogFindDataUnion) MarshalJSON() ([]byte, error) {
 
 	if u.DataDocumentDeleted != nil {
 		return utils.MarshalJSON(u.DataDocumentDeleted, "", true)
+	}
+
+	if u.DataDocumentCancelled != nil {
+		return utils.MarshalJSON(u.DataDocumentCancelled, "", true)
 	}
 
 	if u.DataDocumentMovedToTeam != nil {
@@ -10545,6 +13431,18 @@ func (u EnvelopeAuditLogFindDataUnion) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.DataDocumentExternalIDUpdated, "", true)
 	}
 
+	if u.DataContentCreated != nil {
+		return utils.MarshalJSON(u.DataContentCreated, "", true)
+	}
+
+	if u.DataContentDeleted != nil {
+		return utils.MarshalJSON(u.DataContentDeleted, "", true)
+	}
+
+	if u.DataContentUpdated != nil {
+		return utils.MarshalJSON(u.DataContentUpdated, "", true)
+	}
+
 	if u.DataFieldCreated != nil {
 		return utils.MarshalJSON(u.DataFieldCreated, "", true)
 	}
@@ -10567,6 +13465,30 @@ func (u EnvelopeAuditLogFindDataUnion) MarshalJSON() ([]byte, error) {
 
 	if u.DataRecipientDeleted != nil {
 		return utils.MarshalJSON(u.DataRecipientDeleted, "", true)
+	}
+
+	if u.DataDocumentRecipientExpired != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientExpired, "", true)
+	}
+
+	if u.DataDocumentRecipientCscAuthenticated != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientCscAuthenticated, "", true)
+	}
+
+	if u.DataDocumentRecipientCscAuthenticationFailed != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientCscAuthenticationFailed, "", true)
+	}
+
+	if u.DataDocumentRecipientCscSignRequested != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientCscSignRequested, "", true)
+	}
+
+	if u.DataDocumentRecipientCscAuthorized != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientCscAuthorized, "", true)
+	}
+
+	if u.DataDocumentRecipientCscSigned != nil {
+		return utils.MarshalJSON(u.DataDocumentRecipientCscSigned, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EnvelopeAuditLogFindDataUnion: all fields are null")
