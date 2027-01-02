@@ -1,0 +1,17 @@
+# TemplateCreateDocumentFromTemplateOverrideEnvelopeExpirationPeriodUnion
+
+
+## Supported Types
+
+### TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride1
+
+```go
+templateCreateDocumentFromTemplateOverrideEnvelopeExpirationPeriodUnion := operations.CreateTemplateCreateDocumentFromTemplateOverrideEnvelopeExpirationPeriodUnionTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride1(operations.TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride1{/* values here */})
+```
+
+### TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride2
+
+```go
+templateCreateDocumentFromTemplateOverrideEnvelopeExpirationPeriodUnion := operations.CreateTemplateCreateDocumentFromTemplateOverrideEnvelopeExpirationPeriodUnionTemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride2(operations.TemplateCreateDocumentFromTemplateEnvelopeExpirationPeriodOverride2{/* values here */})
+```
+

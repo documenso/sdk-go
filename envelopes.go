@@ -999,6 +999,7 @@ func (s *Envelopes) Use(ctx context.Context, request operations.EnvelopeUseReque
 }
 
 // Update envelope
+// Update envelope properties and settings
 func (s *Envelopes) Update(ctx context.Context, request operations.EnvelopeUpdateRequest, opts ...operations.Option) (*operations.EnvelopeUpdateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1310,6 +1311,7 @@ func (s *Envelopes) Update(ctx context.Context, request operations.EnvelopeUpdat
 }
 
 // Delete envelope
+// Delete an envelope
 func (s *Envelopes) Delete(ctx context.Context, request operations.EnvelopeDeleteRequest, opts ...operations.Option) (*operations.EnvelopeDeleteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2245,7 +2247,7 @@ func (s *Envelopes) Distribute(ctx context.Context, request operations.EnvelopeD
 }
 
 // Redistribute envelope
-// Redistribute the envelope to the provided recipients who have not actioned the envelope. Will use the distribution method set in the envelope
+// Redistribute the envelope to the provided recipients who have not actioned the envelope. Will use the distribution method set in the envelope. This also refreshes the signing-link expiration for the targeted unsigned recipients, renewing any expired links.
 func (s *Envelopes) Redistribute(ctx context.Context, request operations.EnvelopeRedistributeRequest, opts ...operations.Option) (*operations.EnvelopeRedistributeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

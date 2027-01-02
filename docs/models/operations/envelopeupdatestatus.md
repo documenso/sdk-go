@@ -9,3 +9,4 @@
 | `EnvelopeUpdateStatusPending`   | PENDING                         |
 | `EnvelopeUpdateStatusCompleted` | COMPLETED                       |
 | `EnvelopeUpdateStatusRejected`  | REJECTED                        |
+| `EnvelopeUpdateStatusCancelled` | CANCELLED                       |

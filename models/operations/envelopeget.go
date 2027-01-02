@@ -54,6 +54,7 @@ const (
 	EnvelopeGetStatusPending   EnvelopeGetStatus = "PENDING"
 	EnvelopeGetStatusCompleted EnvelopeGetStatus = "COMPLETED"
 	EnvelopeGetStatusRejected  EnvelopeGetStatus = "REJECTED"
+	EnvelopeGetStatusCancelled EnvelopeGetStatus = "CANCELLED"
 )
 
 func (e EnvelopeGetStatus) ToPointer() *EnvelopeGetStatus {
@@ -72,6 +73,8 @@ func (e *EnvelopeGetStatus) UnmarshalJSON(data []byte) error {
 	case "COMPLETED":
 		fallthrough
 	case "REJECTED":
+		fallthrough
+	case "CANCELLED":
 		*e = EnvelopeGetStatus(v)
 		return nil
 	default:
@@ -140,8 +143,9 @@ func (e *EnvelopeGetVisibility) UnmarshalJSON(data []byte) error {
 type EnvelopeGetTemplateType string
 
 const (
-	EnvelopeGetTemplateTypePublic  EnvelopeGetTemplateType = "PUBLIC"
-	EnvelopeGetTemplateTypePrivate EnvelopeGetTemplateType = "PRIVATE"
+	EnvelopeGetTemplateTypePublic       EnvelopeGetTemplateType = "PUBLIC"
+	EnvelopeGetTemplateTypePrivate      EnvelopeGetTemplateType = "PRIVATE"
+	EnvelopeGetTemplateTypeOrganisation EnvelopeGetTemplateType = "ORGANISATION"
 )
 
 func (e EnvelopeGetTemplateType) ToPointer() *EnvelopeGetTemplateType {
@@ -156,6 +160,8 @@ func (e *EnvelopeGetTemplateType) UnmarshalJSON(data []byte) error {
 	case "PUBLIC":
 		fallthrough
 	case "PRIVATE":
+		fallthrough
+	case "ORGANISATION":
 		*e = EnvelopeGetTemplateType(v)
 		return nil
 	default:
@@ -166,8 +172,9 @@ func (e *EnvelopeGetTemplateType) UnmarshalJSON(data []byte) error {
 type EnvelopeGetGlobalAccessAuth string
 
 const (
-	EnvelopeGetGlobalAccessAuthAccount       EnvelopeGetGlobalAccessAuth = "ACCOUNT"
-	EnvelopeGetGlobalAccessAuthTwoFactorAuth EnvelopeGetGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeGetGlobalAccessAuthAccount               EnvelopeGetGlobalAccessAuth = "ACCOUNT"
+	EnvelopeGetGlobalAccessAuthTwoFactorAuth         EnvelopeGetGlobalAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeGetGlobalAccessAuthExternalTwoFactorAuth EnvelopeGetGlobalAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeGetGlobalAccessAuth) ToPointer() *EnvelopeGetGlobalAccessAuth {
@@ -182,6 +189,8 @@ func (e *EnvelopeGetGlobalAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeGetGlobalAccessAuth(v)
 		return nil
 	default:
@@ -385,6 +394,8 @@ type EnvelopeGetEmailSettings struct {
 	DocumentCompleted       *bool `default:"true" json:"documentCompleted"`
 	DocumentDeleted         *bool `default:"true" json:"documentDeleted"`
 	OwnerDocumentCompleted  *bool `default:"true" json:"ownerDocumentCompleted"`
+	OwnerRecipientExpired   *bool `default:"true" json:"ownerRecipientExpired"`
+	OwnerDocumentCreated    *bool `default:"true" json:"ownerDocumentCreated"`
 }
 
 func (e EnvelopeGetEmailSettings) MarshalJSON() ([]byte, error) {
@@ -447,23 +458,185 @@ func (e *EnvelopeGetEmailSettings) GetOwnerDocumentCompleted() *bool {
 	return e.OwnerDocumentCompleted
 }
 
+func (e *EnvelopeGetEmailSettings) GetOwnerRecipientExpired() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerRecipientExpired
+}
+
+func (e *EnvelopeGetEmailSettings) GetOwnerDocumentCreated() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.OwnerDocumentCreated
+}
+
+type EnvelopeGetEnvelopeExpirationPeriod2 struct {
+	Disabled bool `json:"disabled"`
+}
+
+func (e EnvelopeGetEnvelopeExpirationPeriod2) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetEnvelopeExpirationPeriod2) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"disabled"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetEnvelopeExpirationPeriod2) GetDisabled() bool {
+	if e == nil {
+		return false
+	}
+	return e.Disabled
+}
+
+type EnvelopeGetUnit string
+
+const (
+	EnvelopeGetUnitDay   EnvelopeGetUnit = "day"
+	EnvelopeGetUnitWeek  EnvelopeGetUnit = "week"
+	EnvelopeGetUnitMonth EnvelopeGetUnit = "month"
+	EnvelopeGetUnitYear  EnvelopeGetUnit = "year"
+)
+
+func (e EnvelopeGetUnit) ToPointer() *EnvelopeGetUnit {
+	return &e
+}
+func (e *EnvelopeGetUnit) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "day":
+		fallthrough
+	case "week":
+		fallthrough
+	case "month":
+		fallthrough
+	case "year":
+		*e = EnvelopeGetUnit(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetUnit: %v", v)
+	}
+}
+
+type EnvelopeGetEnvelopeExpirationPeriod1 struct {
+	Unit   EnvelopeGetUnit `json:"unit"`
+	Amount int64           `json:"amount"`
+}
+
+func (e EnvelopeGetEnvelopeExpirationPeriod1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetEnvelopeExpirationPeriod1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"unit", "amount"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetEnvelopeExpirationPeriod1) GetUnit() EnvelopeGetUnit {
+	if e == nil {
+		return EnvelopeGetUnit("")
+	}
+	return e.Unit
+}
+
+func (e *EnvelopeGetEnvelopeExpirationPeriod1) GetAmount() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Amount
+}
+
+type EnvelopeGetEnvelopeExpirationPeriodUnionType string
+
+const (
+	EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod1 EnvelopeGetEnvelopeExpirationPeriodUnionType = "envelope_get_envelopeExpirationPeriod_1"
+	EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod2 EnvelopeGetEnvelopeExpirationPeriodUnionType = "envelope_get_envelopeExpirationPeriod_2"
+)
+
+type EnvelopeGetEnvelopeExpirationPeriodUnion struct {
+	EnvelopeGetEnvelopeExpirationPeriod1 *EnvelopeGetEnvelopeExpirationPeriod1 `queryParam:"inline" union:"member"`
+	EnvelopeGetEnvelopeExpirationPeriod2 *EnvelopeGetEnvelopeExpirationPeriod2 `queryParam:"inline" union:"member"`
+
+	Type EnvelopeGetEnvelopeExpirationPeriodUnionType
+}
+
+func CreateEnvelopeGetEnvelopeExpirationPeriodUnionEnvelopeGetEnvelopeExpirationPeriod1(envelopeGetEnvelopeExpirationPeriod1 EnvelopeGetEnvelopeExpirationPeriod1) EnvelopeGetEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod1
+
+	return EnvelopeGetEnvelopeExpirationPeriodUnion{
+		EnvelopeGetEnvelopeExpirationPeriod1: &envelopeGetEnvelopeExpirationPeriod1,
+		Type:                                 typ,
+	}
+}
+
+func CreateEnvelopeGetEnvelopeExpirationPeriodUnionEnvelopeGetEnvelopeExpirationPeriod2(envelopeGetEnvelopeExpirationPeriod2 EnvelopeGetEnvelopeExpirationPeriod2) EnvelopeGetEnvelopeExpirationPeriodUnion {
+	typ := EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod2
+
+	return EnvelopeGetEnvelopeExpirationPeriodUnion{
+		EnvelopeGetEnvelopeExpirationPeriod2: &envelopeGetEnvelopeExpirationPeriod2,
+		Type:                                 typ,
+	}
+}
+
+func (u *EnvelopeGetEnvelopeExpirationPeriodUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeGetEnvelopeExpirationPeriod1 EnvelopeGetEnvelopeExpirationPeriod1 = EnvelopeGetEnvelopeExpirationPeriod1{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetEnvelopeExpirationPeriod1, "", true, nil); err == nil {
+		u.EnvelopeGetEnvelopeExpirationPeriod1 = &envelopeGetEnvelopeExpirationPeriod1
+		u.Type = EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod1
+		return nil
+	}
+
+	var envelopeGetEnvelopeExpirationPeriod2 EnvelopeGetEnvelopeExpirationPeriod2 = EnvelopeGetEnvelopeExpirationPeriod2{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetEnvelopeExpirationPeriod2, "", true, nil); err == nil {
+		u.EnvelopeGetEnvelopeExpirationPeriod2 = &envelopeGetEnvelopeExpirationPeriod2
+		u.Type = EnvelopeGetEnvelopeExpirationPeriodUnionTypeEnvelopeGetEnvelopeExpirationPeriod2
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeGetEnvelopeExpirationPeriodUnion", string(data))
+}
+
+func (u EnvelopeGetEnvelopeExpirationPeriodUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeGetEnvelopeExpirationPeriod1 != nil {
+		return utils.MarshalJSON(u.EnvelopeGetEnvelopeExpirationPeriod1, "", true)
+	}
+
+	if u.EnvelopeGetEnvelopeExpirationPeriod2 != nil {
+		return utils.MarshalJSON(u.EnvelopeGetEnvelopeExpirationPeriod2, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeGetEnvelopeExpirationPeriodUnion: all fields are null")
+}
+
 type EnvelopeGetDocumentMeta struct {
-	SigningOrder           EnvelopeGetSigningOrder       `json:"signingOrder"`
-	DistributionMethod     EnvelopeGetDistributionMethod `json:"distributionMethod"`
-	ID                     string                        `json:"id"`
-	Subject                *string                       `json:"subject"`
-	Message                *string                       `json:"message"`
-	Timezone               *string                       `json:"timezone"`
-	DateFormat             *string                       `json:"dateFormat"`
-	RedirectURL            *string                       `json:"redirectUrl"`
-	TypedSignatureEnabled  bool                          `json:"typedSignatureEnabled"`
-	UploadSignatureEnabled bool                          `json:"uploadSignatureEnabled"`
-	DrawSignatureEnabled   bool                          `json:"drawSignatureEnabled"`
-	AllowDictateNextSigner bool                          `json:"allowDictateNextSigner"`
-	Language               string                        `json:"language"`
-	EmailSettings          *EnvelopeGetEmailSettings     `json:"emailSettings"`
-	EmailID                *string                       `json:"emailId"`
-	EmailReplyTo           *string                       `json:"emailReplyTo"`
+	SigningOrder             EnvelopeGetSigningOrder                   `json:"signingOrder"`
+	DistributionMethod       EnvelopeGetDistributionMethod             `json:"distributionMethod"`
+	ID                       string                                    `json:"id"`
+	Subject                  *string                                   `json:"subject"`
+	Message                  *string                                   `json:"message"`
+	Timezone                 *string                                   `json:"timezone"`
+	DateFormat               *string                                   `json:"dateFormat"`
+	RedirectURL              *string                                   `json:"redirectUrl"`
+	TypedSignatureEnabled    bool                                      `json:"typedSignatureEnabled"`
+	UploadSignatureEnabled   bool                                      `json:"uploadSignatureEnabled"`
+	DrawSignatureEnabled     bool                                      `json:"drawSignatureEnabled"`
+	AllowDictateNextSigner   bool                                      `json:"allowDictateNextSigner"`
+	Language                 string                                    `json:"language"`
+	EmailSettings            *EnvelopeGetEmailSettings                 `json:"emailSettings"`
+	EmailID                  *string                                   `json:"emailId"`
+	EmailReplyTo             *string                                   `json:"emailReplyTo"`
+	EnvelopeExpirationPeriod *EnvelopeGetEnvelopeExpirationPeriodUnion `json:"envelopeExpirationPeriod"`
 }
 
 func (e *EnvelopeGetDocumentMeta) GetSigningOrder() EnvelopeGetSigningOrder {
@@ -576,6 +749,13 @@ func (e *EnvelopeGetDocumentMeta) GetEmailReplyTo() *string {
 		return nil
 	}
 	return e.EmailReplyTo
+}
+
+func (e *EnvelopeGetDocumentMeta) GetEnvelopeExpirationPeriod() *EnvelopeGetEnvelopeExpirationPeriodUnion {
+	if e == nil {
+		return nil
+	}
+	return e.EnvelopeExpirationPeriod
 }
 
 type EnvelopeGetRole string
@@ -697,8 +877,9 @@ func (e *EnvelopeGetSendStatus) UnmarshalJSON(data []byte) error {
 type EnvelopeGetAccessAuth string
 
 const (
-	EnvelopeGetAccessAuthAccount       EnvelopeGetAccessAuth = "ACCOUNT"
-	EnvelopeGetAccessAuthTwoFactorAuth EnvelopeGetAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeGetAccessAuthAccount               EnvelopeGetAccessAuth = "ACCOUNT"
+	EnvelopeGetAccessAuthTwoFactorAuth         EnvelopeGetAccessAuth = "TWO_FACTOR_AUTH"
+	EnvelopeGetAccessAuthExternalTwoFactorAuth EnvelopeGetAccessAuth = "EXTERNAL_TWO_FACTOR_AUTH"
 )
 
 func (e EnvelopeGetAccessAuth) ToPointer() *EnvelopeGetAccessAuth {
@@ -713,6 +894,8 @@ func (e *EnvelopeGetAccessAuth) UnmarshalJSON(data []byte) error {
 	case "ACCOUNT":
 		fallthrough
 	case "TWO_FACTOR_AUTH":
+		fallthrough
+	case "EXTERNAL_TWO_FACTOR_AUTH":
 		*e = EnvelopeGetAccessAuth(v)
 		return nil
 	default:
@@ -775,21 +958,23 @@ func (e *EnvelopeGetRecipientAuthOptions) GetActionAuth() []EnvelopeGetActionAut
 }
 
 type EnvelopeGetRecipient struct {
-	EnvelopeID        string                           `json:"envelopeId"`
-	Role              EnvelopeGetRole                  `json:"role"`
-	ReadStatus        EnvelopeGetReadStatus            `json:"readStatus"`
-	SigningStatus     EnvelopeGetSigningStatus         `json:"signingStatus"`
-	SendStatus        EnvelopeGetSendStatus            `json:"sendStatus"`
-	ID                float64                          `json:"id"`
-	Email             string                           `json:"email"`
-	Name              string                           `json:"name"`
-	Token             string                           `json:"token"`
-	DocumentDeletedAt *string                          `json:"documentDeletedAt"`
-	Expired           *string                          `json:"expired"`
-	SignedAt          *string                          `json:"signedAt"`
-	AuthOptions       *EnvelopeGetRecipientAuthOptions `json:"authOptions"`
-	SigningOrder      *float64                         `json:"signingOrder"`
-	RejectionReason   *string                          `json:"rejectionReason"`
+	EnvelopeID           string                           `json:"envelopeId"`
+	Role                 EnvelopeGetRole                  `json:"role"`
+	ReadStatus           EnvelopeGetReadStatus            `json:"readStatus"`
+	SigningStatus        EnvelopeGetSigningStatus         `json:"signingStatus"`
+	SendStatus           EnvelopeGetSendStatus            `json:"sendStatus"`
+	ID                   float64                          `json:"id"`
+	Email                string                           `json:"email"`
+	Name                 string                           `json:"name"`
+	Token                string                           `json:"token"`
+	DocumentDeletedAt    *string                          `json:"documentDeletedAt"`
+	Expired              *string                          `json:"expired"`
+	ExpiresAt            *string                          `json:"expiresAt"`
+	ExpirationNotifiedAt *string                          `json:"expirationNotifiedAt"`
+	SignedAt             *string                          `json:"signedAt"`
+	AuthOptions          *EnvelopeGetRecipientAuthOptions `json:"authOptions"`
+	SigningOrder         *float64                         `json:"signingOrder"`
+	RejectionReason      *string                          `json:"rejectionReason"`
 }
 
 func (e *EnvelopeGetRecipient) GetEnvelopeID() string {
@@ -867,6 +1052,20 @@ func (e *EnvelopeGetRecipient) GetExpired() *string {
 		return nil
 	}
 	return e.Expired
+}
+
+func (e *EnvelopeGetRecipient) GetExpiresAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpiresAt
+}
+
+func (e *EnvelopeGetRecipient) GetExpirationNotifiedAt() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExpirationNotifiedAt
 }
 
 func (e *EnvelopeGetRecipient) GetSignedAt() *string {
@@ -950,6 +1149,38 @@ func (e *EnvelopeGetFieldType) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EnvelopeGetOverflow10 string
+
+const (
+	EnvelopeGetOverflow10Auto       EnvelopeGetOverflow10 = "auto"
+	EnvelopeGetOverflow10Horizontal EnvelopeGetOverflow10 = "horizontal"
+	EnvelopeGetOverflow10Vertical   EnvelopeGetOverflow10 = "vertical"
+	EnvelopeGetOverflow10Crop       EnvelopeGetOverflow10 = "crop"
+)
+
+func (e EnvelopeGetOverflow10) ToPointer() *EnvelopeGetOverflow10 {
+	return &e
+}
+func (e *EnvelopeGetOverflow10) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow10(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow10: %v", v)
+	}
+}
+
 type EnvelopeGetTypeDropdown string
 
 const (
@@ -1001,6 +1232,7 @@ type EnvelopeGetFieldMetaDropdown struct {
 	Required     *bool                   `json:"required,omitempty"`
 	ReadOnly     *bool                   `json:"readOnly,omitempty"`
 	FontSize     *float64                `default:"12" json:"fontSize"`
+	Overflow     *EnvelopeGetOverflow10  `json:"overflow,omitempty"`
 	Type         EnvelopeGetTypeDropdown `json:"type"`
 	Values       []EnvelopeGetValue3     `json:"values,omitempty"`
 	DefaultValue *string                 `json:"defaultValue,omitempty"`
@@ -1052,6 +1284,13 @@ func (e *EnvelopeGetFieldMetaDropdown) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaDropdown) GetOverflow() *EnvelopeGetOverflow10 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaDropdown) GetType() EnvelopeGetTypeDropdown {
 	if e == nil {
 		return EnvelopeGetTypeDropdown("")
@@ -1071,6 +1310,38 @@ func (e *EnvelopeGetFieldMetaDropdown) GetDefaultValue() *string {
 		return nil
 	}
 	return e.DefaultValue
+}
+
+type EnvelopeGetOverflow9 string
+
+const (
+	EnvelopeGetOverflow9Auto       EnvelopeGetOverflow9 = "auto"
+	EnvelopeGetOverflow9Horizontal EnvelopeGetOverflow9 = "horizontal"
+	EnvelopeGetOverflow9Vertical   EnvelopeGetOverflow9 = "vertical"
+	EnvelopeGetOverflow9Crop       EnvelopeGetOverflow9 = "crop"
+)
+
+func (e EnvelopeGetOverflow9) ToPointer() *EnvelopeGetOverflow9 {
+	return &e
+}
+func (e *EnvelopeGetOverflow9) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow9(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow9: %v", v)
+	}
 }
 
 type EnvelopeGetTypeCheckbox string
@@ -1166,7 +1437,9 @@ type EnvelopeGetFieldMetaCheckbox struct {
 	Required         *bool                   `json:"required,omitempty"`
 	ReadOnly         *bool                   `json:"readOnly,omitempty"`
 	FontSize         *float64                `default:"12" json:"fontSize"`
+	Overflow         *EnvelopeGetOverflow9   `json:"overflow,omitempty"`
 	Type             EnvelopeGetTypeCheckbox `json:"type"`
+	HideLabel        *bool                   `json:"hideLabel,omitempty"`
 	Values           []EnvelopeGetValue2     `json:"values,omitempty"`
 	ValidationRule   *string                 `json:"validationRule,omitempty"`
 	ValidationLength *float64                `json:"validationLength,omitempty"`
@@ -1219,11 +1492,25 @@ func (e *EnvelopeGetFieldMetaCheckbox) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaCheckbox) GetOverflow() *EnvelopeGetOverflow9 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaCheckbox) GetType() EnvelopeGetTypeCheckbox {
 	if e == nil {
 		return EnvelopeGetTypeCheckbox("")
 	}
 	return e.Type
+}
+
+func (e *EnvelopeGetFieldMetaCheckbox) GetHideLabel() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.HideLabel
 }
 
 func (e *EnvelopeGetFieldMetaCheckbox) GetValues() []EnvelopeGetValue2 {
@@ -1252,6 +1539,38 @@ func (e *EnvelopeGetFieldMetaCheckbox) GetDirection() *EnvelopeGetDirection2 {
 		return nil
 	}
 	return e.Direction
+}
+
+type EnvelopeGetOverflow8 string
+
+const (
+	EnvelopeGetOverflow8Auto       EnvelopeGetOverflow8 = "auto"
+	EnvelopeGetOverflow8Horizontal EnvelopeGetOverflow8 = "horizontal"
+	EnvelopeGetOverflow8Vertical   EnvelopeGetOverflow8 = "vertical"
+	EnvelopeGetOverflow8Crop       EnvelopeGetOverflow8 = "crop"
+)
+
+func (e EnvelopeGetOverflow8) ToPointer() *EnvelopeGetOverflow8 {
+	return &e
+}
+func (e *EnvelopeGetOverflow8) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow8(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow8: %v", v)
+	}
 }
 
 type EnvelopeGetTypeRadio string
@@ -1347,7 +1666,9 @@ type EnvelopeGetFieldMetaRadio struct {
 	Required    *bool                  `json:"required,omitempty"`
 	ReadOnly    *bool                  `json:"readOnly,omitempty"`
 	FontSize    *float64               `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow8  `json:"overflow,omitempty"`
 	Type        EnvelopeGetTypeRadio   `json:"type"`
+	HideLabel   *bool                  `json:"hideLabel,omitempty"`
 	Values      []EnvelopeGetValue1    `json:"values,omitempty"`
 	Direction   *EnvelopeGetDirection1 `default:"vertical" json:"direction"`
 }
@@ -1398,11 +1719,25 @@ func (e *EnvelopeGetFieldMetaRadio) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaRadio) GetOverflow() *EnvelopeGetOverflow8 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaRadio) GetType() EnvelopeGetTypeRadio {
 	if e == nil {
 		return EnvelopeGetTypeRadio("")
 	}
 	return e.Type
+}
+
+func (e *EnvelopeGetFieldMetaRadio) GetHideLabel() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.HideLabel
 }
 
 func (e *EnvelopeGetFieldMetaRadio) GetValues() []EnvelopeGetValue1 {
@@ -1417,6 +1752,38 @@ func (e *EnvelopeGetFieldMetaRadio) GetDirection() *EnvelopeGetDirection1 {
 		return nil
 	}
 	return e.Direction
+}
+
+type EnvelopeGetOverflow7 string
+
+const (
+	EnvelopeGetOverflow7Auto       EnvelopeGetOverflow7 = "auto"
+	EnvelopeGetOverflow7Horizontal EnvelopeGetOverflow7 = "horizontal"
+	EnvelopeGetOverflow7Vertical   EnvelopeGetOverflow7 = "vertical"
+	EnvelopeGetOverflow7Crop       EnvelopeGetOverflow7 = "crop"
+)
+
+func (e EnvelopeGetOverflow7) ToPointer() *EnvelopeGetOverflow7 {
+	return &e
+}
+func (e *EnvelopeGetOverflow7) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow7(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow7: %v", v)
+	}
 }
 
 type EnvelopeGetTypeNumber string
@@ -1506,6 +1873,7 @@ type EnvelopeGetFieldMetaNumber struct {
 	Required      *bool                      `json:"required,omitempty"`
 	ReadOnly      *bool                      `json:"readOnly,omitempty"`
 	FontSize      *float64                   `default:"12" json:"fontSize"`
+	Overflow      *EnvelopeGetOverflow7      `json:"overflow,omitempty"`
 	Type          EnvelopeGetTypeNumber      `json:"type"`
 	NumberFormat  *string                    `json:"numberFormat,omitempty"`
 	Value         *string                    `json:"value,omitempty"`
@@ -1561,6 +1929,13 @@ func (e *EnvelopeGetFieldMetaNumber) GetFontSize() *float64 {
 		return nil
 	}
 	return e.FontSize
+}
+
+func (e *EnvelopeGetFieldMetaNumber) GetOverflow() *EnvelopeGetOverflow7 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
 }
 
 func (e *EnvelopeGetFieldMetaNumber) GetType() EnvelopeGetTypeNumber {
@@ -1626,26 +2001,58 @@ func (e *EnvelopeGetFieldMetaNumber) GetVerticalAlign() *EnvelopeGetVerticalAlig
 	return e.VerticalAlign
 }
 
-type EnvelopeGetTypeText string
+type EnvelopeGetOverflow6 string
 
 const (
-	EnvelopeGetTypeTextText EnvelopeGetTypeText = "text"
+	EnvelopeGetOverflow6Auto       EnvelopeGetOverflow6 = "auto"
+	EnvelopeGetOverflow6Horizontal EnvelopeGetOverflow6 = "horizontal"
+	EnvelopeGetOverflow6Vertical   EnvelopeGetOverflow6 = "vertical"
+	EnvelopeGetOverflow6Crop       EnvelopeGetOverflow6 = "crop"
 )
 
-func (e EnvelopeGetTypeText) ToPointer() *EnvelopeGetTypeText {
+func (e EnvelopeGetOverflow6) ToPointer() *EnvelopeGetOverflow6 {
 	return &e
 }
-func (e *EnvelopeGetTypeText) UnmarshalJSON(data []byte) error {
+func (e *EnvelopeGetOverflow6) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow6(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow6: %v", v)
+	}
+}
+
+type EnvelopeGetFieldMetaTypeText string
+
+const (
+	EnvelopeGetFieldMetaTypeTextText EnvelopeGetFieldMetaTypeText = "text"
+)
+
+func (e EnvelopeGetFieldMetaTypeText) ToPointer() *EnvelopeGetFieldMetaTypeText {
+	return &e
+}
+func (e *EnvelopeGetFieldMetaTypeText) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "text":
-		*e = EnvelopeGetTypeText(v)
+		*e = EnvelopeGetFieldMetaTypeText(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for EnvelopeGetTypeText: %v", v)
+		return fmt.Errorf("invalid value for EnvelopeGetFieldMetaTypeText: %v", v)
 	}
 }
 
@@ -1708,18 +2115,19 @@ func (e *EnvelopeGetVerticalAlign1) UnmarshalJSON(data []byte) error {
 }
 
 type EnvelopeGetFieldMetaText struct {
-	Label          *string                    `json:"label,omitempty"`
-	Placeholder    *string                    `json:"placeholder,omitempty"`
-	Required       *bool                      `json:"required,omitempty"`
-	ReadOnly       *bool                      `json:"readOnly,omitempty"`
-	FontSize       *float64                   `default:"12" json:"fontSize"`
-	Type           EnvelopeGetTypeText        `json:"type"`
-	Text           *string                    `json:"text,omitempty"`
-	CharacterLimit *float64                   `json:"characterLimit,omitempty"`
-	TextAlign      *EnvelopeGetTextAlign5     `json:"textAlign,omitempty"`
-	LineHeight     *float64                   `json:"lineHeight,omitempty"`
-	LetterSpacing  *float64                   `json:"letterSpacing,omitempty"`
-	VerticalAlign  *EnvelopeGetVerticalAlign1 `json:"verticalAlign,omitempty"`
+	Label          *string                      `json:"label,omitempty"`
+	Placeholder    *string                      `json:"placeholder,omitempty"`
+	Required       *bool                        `json:"required,omitempty"`
+	ReadOnly       *bool                        `json:"readOnly,omitempty"`
+	FontSize       *float64                     `default:"12" json:"fontSize"`
+	Overflow       *EnvelopeGetOverflow6        `json:"overflow,omitempty"`
+	Type           EnvelopeGetFieldMetaTypeText `json:"type"`
+	Text           *string                      `json:"text,omitempty"`
+	CharacterLimit *float64                     `json:"characterLimit,omitempty"`
+	TextAlign      *EnvelopeGetTextAlign5       `json:"textAlign,omitempty"`
+	LineHeight     *float64                     `json:"lineHeight,omitempty"`
+	LetterSpacing  *float64                     `json:"letterSpacing,omitempty"`
+	VerticalAlign  *EnvelopeGetVerticalAlign1   `json:"verticalAlign,omitempty"`
 }
 
 func (e EnvelopeGetFieldMetaText) MarshalJSON() ([]byte, error) {
@@ -1768,9 +2176,16 @@ func (e *EnvelopeGetFieldMetaText) GetFontSize() *float64 {
 	return e.FontSize
 }
 
-func (e *EnvelopeGetFieldMetaText) GetType() EnvelopeGetTypeText {
+func (e *EnvelopeGetFieldMetaText) GetOverflow() *EnvelopeGetOverflow6 {
 	if e == nil {
-		return EnvelopeGetTypeText("")
+		return nil
+	}
+	return e.Overflow
+}
+
+func (e *EnvelopeGetFieldMetaText) GetType() EnvelopeGetFieldMetaTypeText {
+	if e == nil {
+		return EnvelopeGetFieldMetaTypeText("")
 	}
 	return e.Type
 }
@@ -1815,6 +2230,38 @@ func (e *EnvelopeGetFieldMetaText) GetVerticalAlign() *EnvelopeGetVerticalAlign1
 		return nil
 	}
 	return e.VerticalAlign
+}
+
+type EnvelopeGetOverflow5 string
+
+const (
+	EnvelopeGetOverflow5Auto       EnvelopeGetOverflow5 = "auto"
+	EnvelopeGetOverflow5Horizontal EnvelopeGetOverflow5 = "horizontal"
+	EnvelopeGetOverflow5Vertical   EnvelopeGetOverflow5 = "vertical"
+	EnvelopeGetOverflow5Crop       EnvelopeGetOverflow5 = "crop"
+)
+
+func (e EnvelopeGetOverflow5) ToPointer() *EnvelopeGetOverflow5 {
+	return &e
+}
+func (e *EnvelopeGetOverflow5) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow5(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow5: %v", v)
+	}
 }
 
 type EnvelopeGetTypeDate string
@@ -1875,6 +2322,7 @@ type EnvelopeGetFieldMetaDate struct {
 	Required    *bool                  `json:"required,omitempty"`
 	ReadOnly    *bool                  `json:"readOnly,omitempty"`
 	FontSize    *float64               `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow5  `default:"auto" json:"overflow"`
 	Type        EnvelopeGetTypeDate    `json:"type"`
 	TextAlign   *EnvelopeGetTextAlign4 `json:"textAlign,omitempty"`
 }
@@ -1925,6 +2373,13 @@ func (e *EnvelopeGetFieldMetaDate) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaDate) GetOverflow() *EnvelopeGetOverflow5 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaDate) GetType() EnvelopeGetTypeDate {
 	if e == nil {
 		return EnvelopeGetTypeDate("")
@@ -1937,6 +2392,38 @@ func (e *EnvelopeGetFieldMetaDate) GetTextAlign() *EnvelopeGetTextAlign4 {
 		return nil
 	}
 	return e.TextAlign
+}
+
+type EnvelopeGetOverflow4 string
+
+const (
+	EnvelopeGetOverflow4Auto       EnvelopeGetOverflow4 = "auto"
+	EnvelopeGetOverflow4Horizontal EnvelopeGetOverflow4 = "horizontal"
+	EnvelopeGetOverflow4Vertical   EnvelopeGetOverflow4 = "vertical"
+	EnvelopeGetOverflow4Crop       EnvelopeGetOverflow4 = "crop"
+)
+
+func (e EnvelopeGetOverflow4) ToPointer() *EnvelopeGetOverflow4 {
+	return &e
+}
+func (e *EnvelopeGetOverflow4) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow4(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow4: %v", v)
+	}
 }
 
 type EnvelopeGetTypeEmail string
@@ -1997,6 +2484,7 @@ type EnvelopeGetFieldMetaEmail struct {
 	Required    *bool                  `json:"required,omitempty"`
 	ReadOnly    *bool                  `json:"readOnly,omitempty"`
 	FontSize    *float64               `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow4  `default:"auto" json:"overflow"`
 	Type        EnvelopeGetTypeEmail   `json:"type"`
 	TextAlign   *EnvelopeGetTextAlign3 `json:"textAlign,omitempty"`
 }
@@ -2047,6 +2535,13 @@ func (e *EnvelopeGetFieldMetaEmail) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaEmail) GetOverflow() *EnvelopeGetOverflow4 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaEmail) GetType() EnvelopeGetTypeEmail {
 	if e == nil {
 		return EnvelopeGetTypeEmail("")
@@ -2059,6 +2554,38 @@ func (e *EnvelopeGetFieldMetaEmail) GetTextAlign() *EnvelopeGetTextAlign3 {
 		return nil
 	}
 	return e.TextAlign
+}
+
+type EnvelopeGetOverflow3 string
+
+const (
+	EnvelopeGetOverflow3Auto       EnvelopeGetOverflow3 = "auto"
+	EnvelopeGetOverflow3Horizontal EnvelopeGetOverflow3 = "horizontal"
+	EnvelopeGetOverflow3Vertical   EnvelopeGetOverflow3 = "vertical"
+	EnvelopeGetOverflow3Crop       EnvelopeGetOverflow3 = "crop"
+)
+
+func (e EnvelopeGetOverflow3) ToPointer() *EnvelopeGetOverflow3 {
+	return &e
+}
+func (e *EnvelopeGetOverflow3) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow3(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow3: %v", v)
+	}
 }
 
 type EnvelopeGetTypeName string
@@ -2119,6 +2646,7 @@ type EnvelopeGetFieldMetaName struct {
 	Required    *bool                  `json:"required,omitempty"`
 	ReadOnly    *bool                  `json:"readOnly,omitempty"`
 	FontSize    *float64               `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow3  `json:"overflow,omitempty"`
 	Type        EnvelopeGetTypeName    `json:"type"`
 	TextAlign   *EnvelopeGetTextAlign2 `json:"textAlign,omitempty"`
 }
@@ -2169,6 +2697,13 @@ func (e *EnvelopeGetFieldMetaName) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaName) GetOverflow() *EnvelopeGetOverflow3 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaName) GetType() EnvelopeGetTypeName {
 	if e == nil {
 		return EnvelopeGetTypeName("")
@@ -2181,6 +2716,38 @@ func (e *EnvelopeGetFieldMetaName) GetTextAlign() *EnvelopeGetTextAlign2 {
 		return nil
 	}
 	return e.TextAlign
+}
+
+type EnvelopeGetOverflow2 string
+
+const (
+	EnvelopeGetOverflow2Auto       EnvelopeGetOverflow2 = "auto"
+	EnvelopeGetOverflow2Horizontal EnvelopeGetOverflow2 = "horizontal"
+	EnvelopeGetOverflow2Vertical   EnvelopeGetOverflow2 = "vertical"
+	EnvelopeGetOverflow2Crop       EnvelopeGetOverflow2 = "crop"
+)
+
+func (e EnvelopeGetOverflow2) ToPointer() *EnvelopeGetOverflow2 {
+	return &e
+}
+func (e *EnvelopeGetOverflow2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow2: %v", v)
+	}
 }
 
 type EnvelopeGetTypeInitials string
@@ -2235,14 +2802,42 @@ func (e *EnvelopeGetTextAlign1) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type EnvelopeGetFontFamily string
+
+const (
+	EnvelopeGetFontFamilySansSerif   EnvelopeGetFontFamily = "sans-serif"
+	EnvelopeGetFontFamilyHandwriting EnvelopeGetFontFamily = "handwriting"
+)
+
+func (e EnvelopeGetFontFamily) ToPointer() *EnvelopeGetFontFamily {
+	return &e
+}
+func (e *EnvelopeGetFontFamily) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "sans-serif":
+		fallthrough
+	case "handwriting":
+		*e = EnvelopeGetFontFamily(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetFontFamily: %v", v)
+	}
+}
+
 type EnvelopeGetFieldMetaInitials struct {
 	Label       *string                 `json:"label,omitempty"`
 	Placeholder *string                 `json:"placeholder,omitempty"`
 	Required    *bool                   `json:"required,omitempty"`
 	ReadOnly    *bool                   `json:"readOnly,omitempty"`
 	FontSize    *float64                `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow2   `json:"overflow,omitempty"`
 	Type        EnvelopeGetTypeInitials `json:"type"`
 	TextAlign   *EnvelopeGetTextAlign1  `json:"textAlign,omitempty"`
+	FontFamily  *EnvelopeGetFontFamily  `json:"fontFamily,omitempty"`
 }
 
 func (e EnvelopeGetFieldMetaInitials) MarshalJSON() ([]byte, error) {
@@ -2291,6 +2886,13 @@ func (e *EnvelopeGetFieldMetaInitials) GetFontSize() *float64 {
 	return e.FontSize
 }
 
+func (e *EnvelopeGetFieldMetaInitials) GetOverflow() *EnvelopeGetOverflow2 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
+}
+
 func (e *EnvelopeGetFieldMetaInitials) GetType() EnvelopeGetTypeInitials {
 	if e == nil {
 		return EnvelopeGetTypeInitials("")
@@ -2303,6 +2905,45 @@ func (e *EnvelopeGetFieldMetaInitials) GetTextAlign() *EnvelopeGetTextAlign1 {
 		return nil
 	}
 	return e.TextAlign
+}
+
+func (e *EnvelopeGetFieldMetaInitials) GetFontFamily() *EnvelopeGetFontFamily {
+	if e == nil {
+		return nil
+	}
+	return e.FontFamily
+}
+
+type EnvelopeGetOverflow1 string
+
+const (
+	EnvelopeGetOverflow1Auto       EnvelopeGetOverflow1 = "auto"
+	EnvelopeGetOverflow1Horizontal EnvelopeGetOverflow1 = "horizontal"
+	EnvelopeGetOverflow1Vertical   EnvelopeGetOverflow1 = "vertical"
+	EnvelopeGetOverflow1Crop       EnvelopeGetOverflow1 = "crop"
+)
+
+func (e EnvelopeGetOverflow1) ToPointer() *EnvelopeGetOverflow1 {
+	return &e
+}
+func (e *EnvelopeGetOverflow1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "auto":
+		fallthrough
+	case "horizontal":
+		fallthrough
+	case "vertical":
+		fallthrough
+	case "crop":
+		*e = EnvelopeGetOverflow1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetOverflow1: %v", v)
+	}
 }
 
 type EnvelopeGetTypeSignature string
@@ -2334,6 +2975,7 @@ type EnvelopeGetFieldMetaSignature struct {
 	Required    *bool                    `json:"required,omitempty"`
 	ReadOnly    *bool                    `json:"readOnly,omitempty"`
 	FontSize    *float64                 `default:"12" json:"fontSize"`
+	Overflow    *EnvelopeGetOverflow1    `default:"auto" json:"overflow"`
 	Type        EnvelopeGetTypeSignature `json:"type"`
 }
 
@@ -2381,6 +3023,13 @@ func (e *EnvelopeGetFieldMetaSignature) GetFontSize() *float64 {
 		return nil
 	}
 	return e.FontSize
+}
+
+func (e *EnvelopeGetFieldMetaSignature) GetOverflow() *EnvelopeGetOverflow1 {
+	if e == nil {
+		return nil
+	}
+	return e.Overflow
 }
 
 func (e *EnvelopeGetFieldMetaSignature) GetType() EnvelopeGetTypeSignature {
@@ -2644,6 +3293,8 @@ type EnvelopeGetField struct {
 	CustomText     string                     `json:"customText"`
 	Inserted       bool                       `json:"inserted"`
 	FieldMeta      *EnvelopeGetFieldMetaUnion `json:"fieldMeta"`
+	GroupID        *string                    `json:"groupId"`
+	ExternalID     *string                    `json:"externalId"`
 }
 
 func (e *EnvelopeGetField) GetEnvelopeID() string {
@@ -2744,11 +3395,962 @@ func (e *EnvelopeGetField) GetFieldMeta() *EnvelopeGetFieldMetaUnion {
 	return e.FieldMeta
 }
 
+func (e *EnvelopeGetField) GetGroupID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.GroupID
+}
+
+func (e *EnvelopeGetField) GetExternalID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ExternalID
+}
+
+type EnvelopeGetTypeImage string
+
+const (
+	EnvelopeGetTypeImageImage EnvelopeGetTypeImage = "image"
+)
+
+func (e EnvelopeGetTypeImage) ToPointer() *EnvelopeGetTypeImage {
+	return &e
+}
+func (e *EnvelopeGetTypeImage) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "image":
+		*e = EnvelopeGetTypeImage(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetTypeImage: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaImage struct {
+	Page      int64                `json:"page"`
+	PositionX float64              `json:"positionX"`
+	PositionY float64              `json:"positionY"`
+	Width     float64              `json:"width"`
+	Height    float64              `json:"height"`
+	ZIndex    *int64               `default:"0" json:"zIndex"`
+	Type      EnvelopeGetTypeImage `json:"type"`
+	Rotation  *float64             `default:"0" json:"rotation"`
+}
+
+func (e EnvelopeGetContentMetaImage) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetContentMetaImage) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"page", "positionX", "positionY", "width", "height", "type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetContentMetaImage) GetPage() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Page
+}
+
+func (e *EnvelopeGetContentMetaImage) GetPositionX() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionX
+}
+
+func (e *EnvelopeGetContentMetaImage) GetPositionY() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionY
+}
+
+func (e *EnvelopeGetContentMetaImage) GetWidth() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Width
+}
+
+func (e *EnvelopeGetContentMetaImage) GetHeight() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Height
+}
+
+func (e *EnvelopeGetContentMetaImage) GetZIndex() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ZIndex
+}
+
+func (e *EnvelopeGetContentMetaImage) GetType() EnvelopeGetTypeImage {
+	if e == nil {
+		return EnvelopeGetTypeImage("")
+	}
+	return e.Type
+}
+
+func (e *EnvelopeGetContentMetaImage) GetRotation() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.Rotation
+}
+
+type EnvelopeGetTypeHighlight string
+
+const (
+	EnvelopeGetTypeHighlightHighlight EnvelopeGetTypeHighlight = "highlight"
+)
+
+func (e EnvelopeGetTypeHighlight) ToPointer() *EnvelopeGetTypeHighlight {
+	return &e
+}
+func (e *EnvelopeGetTypeHighlight) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "highlight":
+		*e = EnvelopeGetTypeHighlight(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetTypeHighlight: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaHighlight struct {
+	Page        int64                    `json:"page"`
+	PositionX   float64                  `json:"positionX"`
+	PositionY   float64                  `json:"positionY"`
+	Width       float64                  `json:"width"`
+	Height      float64                  `json:"height"`
+	ZIndex      *int64                   `default:"0" json:"zIndex"`
+	Type        EnvelopeGetTypeHighlight `json:"type"`
+	Color       *string                  `default:"#ffe600" json:"color"`
+	FillOpacity *float64                 `default:"0.4" json:"fillOpacity"`
+}
+
+func (e EnvelopeGetContentMetaHighlight) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetContentMetaHighlight) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"page", "positionX", "positionY", "width", "height", "type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetPage() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Page
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetPositionX() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionX
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetPositionY() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionY
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetWidth() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Width
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetHeight() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Height
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetZIndex() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ZIndex
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetType() EnvelopeGetTypeHighlight {
+	if e == nil {
+		return EnvelopeGetTypeHighlight("")
+	}
+	return e.Type
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetColor() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Color
+}
+
+func (e *EnvelopeGetContentMetaHighlight) GetFillOpacity() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.FillOpacity
+}
+
+type EnvelopeGetTypeShape string
+
+const (
+	EnvelopeGetTypeShapeShape EnvelopeGetTypeShape = "shape"
+)
+
+func (e EnvelopeGetTypeShape) ToPointer() *EnvelopeGetTypeShape {
+	return &e
+}
+func (e *EnvelopeGetTypeShape) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "shape":
+		*e = EnvelopeGetTypeShape(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetTypeShape: %v", v)
+	}
+}
+
+type EnvelopeGetShape string
+
+const (
+	EnvelopeGetShapeRectangle EnvelopeGetShape = "rectangle"
+)
+
+func (e EnvelopeGetShape) ToPointer() *EnvelopeGetShape {
+	return &e
+}
+func (e *EnvelopeGetShape) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "rectangle":
+		*e = EnvelopeGetShape(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetShape: %v", v)
+	}
+}
+
+type EnvelopeGetStrokeStyle2 string
+
+const (
+	EnvelopeGetStrokeStyle2Solid  EnvelopeGetStrokeStyle2 = "solid"
+	EnvelopeGetStrokeStyle2Dashed EnvelopeGetStrokeStyle2 = "dashed"
+	EnvelopeGetStrokeStyle2Dotted EnvelopeGetStrokeStyle2 = "dotted"
+)
+
+func (e EnvelopeGetStrokeStyle2) ToPointer() *EnvelopeGetStrokeStyle2 {
+	return &e
+}
+func (e *EnvelopeGetStrokeStyle2) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "solid":
+		fallthrough
+	case "dashed":
+		fallthrough
+	case "dotted":
+		*e = EnvelopeGetStrokeStyle2(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetStrokeStyle2: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaRectangle struct {
+	Page        int64                    `json:"page"`
+	PositionX   float64                  `json:"positionX"`
+	PositionY   float64                  `json:"positionY"`
+	Width       float64                  `json:"width"`
+	Height      float64                  `json:"height"`
+	ZIndex      *int64                   `default:"0" json:"zIndex"`
+	Type        EnvelopeGetTypeShape     `json:"type"`
+	Shape       EnvelopeGetShape         `json:"shape"`
+	Rotation    *float64                 `default:"0" json:"rotation"`
+	StrokeWidth *float64                 `default:"1" json:"strokeWidth"`
+	StrokeColor *string                  `default:"#000000" json:"strokeColor"`
+	StrokeStyle *EnvelopeGetStrokeStyle2 `default:"solid" json:"strokeStyle"`
+	FillColor   *string                  `default:"null" json:"fillColor"`
+	FillOpacity *float64                 `default:"1" json:"fillOpacity"`
+}
+
+func (e EnvelopeGetContentMetaRectangle) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetContentMetaRectangle) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"page", "positionX", "positionY", "width", "height", "type", "shape"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetPage() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Page
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetPositionX() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionX
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetPositionY() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionY
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetWidth() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Width
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetHeight() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Height
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetZIndex() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ZIndex
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetType() EnvelopeGetTypeShape {
+	if e == nil {
+		return EnvelopeGetTypeShape("")
+	}
+	return e.Type
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetShape() EnvelopeGetShape {
+	if e == nil {
+		return EnvelopeGetShape("")
+	}
+	return e.Shape
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetRotation() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.Rotation
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetStrokeWidth() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeWidth
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetStrokeColor() *string {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeColor
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetStrokeStyle() *EnvelopeGetStrokeStyle2 {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeStyle
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetFillColor() *string {
+	if e == nil {
+		return nil
+	}
+	return e.FillColor
+}
+
+func (e *EnvelopeGetContentMetaRectangle) GetFillOpacity() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.FillOpacity
+}
+
+type EnvelopeGetTypeLine string
+
+const (
+	EnvelopeGetTypeLineLine EnvelopeGetTypeLine = "line"
+)
+
+func (e EnvelopeGetTypeLine) ToPointer() *EnvelopeGetTypeLine {
+	return &e
+}
+func (e *EnvelopeGetTypeLine) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "line":
+		*e = EnvelopeGetTypeLine(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetTypeLine: %v", v)
+	}
+}
+
+type EnvelopeGetStrokeStyle1 string
+
+const (
+	EnvelopeGetStrokeStyle1Solid  EnvelopeGetStrokeStyle1 = "solid"
+	EnvelopeGetStrokeStyle1Dashed EnvelopeGetStrokeStyle1 = "dashed"
+	EnvelopeGetStrokeStyle1Dotted EnvelopeGetStrokeStyle1 = "dotted"
+)
+
+func (e EnvelopeGetStrokeStyle1) ToPointer() *EnvelopeGetStrokeStyle1 {
+	return &e
+}
+func (e *EnvelopeGetStrokeStyle1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "solid":
+		fallthrough
+	case "dashed":
+		fallthrough
+	case "dotted":
+		*e = EnvelopeGetStrokeStyle1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetStrokeStyle1: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaLine struct {
+	Page        int64                    `json:"page"`
+	ZIndex      *int64                   `default:"0" json:"zIndex"`
+	Type        EnvelopeGetTypeLine      `json:"type"`
+	X1          float64                  `json:"x1"`
+	Y1          float64                  `json:"y1"`
+	X2          float64                  `json:"x2"`
+	Y2          float64                  `json:"y2"`
+	StrokeWidth *float64                 `default:"1" json:"strokeWidth"`
+	StrokeColor *string                  `default:"#000000" json:"strokeColor"`
+	StrokeStyle *EnvelopeGetStrokeStyle1 `default:"solid" json:"strokeStyle"`
+}
+
+func (e EnvelopeGetContentMetaLine) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetContentMetaLine) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"page", "type", "x1", "y1", "x2", "y2"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetContentMetaLine) GetPage() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Page
+}
+
+func (e *EnvelopeGetContentMetaLine) GetZIndex() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ZIndex
+}
+
+func (e *EnvelopeGetContentMetaLine) GetType() EnvelopeGetTypeLine {
+	if e == nil {
+		return EnvelopeGetTypeLine("")
+	}
+	return e.Type
+}
+
+func (e *EnvelopeGetContentMetaLine) GetX1() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.X1
+}
+
+func (e *EnvelopeGetContentMetaLine) GetY1() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Y1
+}
+
+func (e *EnvelopeGetContentMetaLine) GetX2() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.X2
+}
+
+func (e *EnvelopeGetContentMetaLine) GetY2() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Y2
+}
+
+func (e *EnvelopeGetContentMetaLine) GetStrokeWidth() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeWidth
+}
+
+func (e *EnvelopeGetContentMetaLine) GetStrokeColor() *string {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeColor
+}
+
+func (e *EnvelopeGetContentMetaLine) GetStrokeStyle() *EnvelopeGetStrokeStyle1 {
+	if e == nil {
+		return nil
+	}
+	return e.StrokeStyle
+}
+
+type EnvelopeGetContentMetaTypeText string
+
+const (
+	EnvelopeGetContentMetaTypeTextText EnvelopeGetContentMetaTypeText = "text"
+)
+
+func (e EnvelopeGetContentMetaTypeText) ToPointer() *EnvelopeGetContentMetaTypeText {
+	return &e
+}
+func (e *EnvelopeGetContentMetaTypeText) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "text":
+		*e = EnvelopeGetContentMetaTypeText(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetContentMetaTypeText: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaTextAlign string
+
+const (
+	EnvelopeGetContentMetaTextAlignLeft   EnvelopeGetContentMetaTextAlign = "left"
+	EnvelopeGetContentMetaTextAlignCenter EnvelopeGetContentMetaTextAlign = "center"
+	EnvelopeGetContentMetaTextAlignRight  EnvelopeGetContentMetaTextAlign = "right"
+)
+
+func (e EnvelopeGetContentMetaTextAlign) ToPointer() *EnvelopeGetContentMetaTextAlign {
+	return &e
+}
+func (e *EnvelopeGetContentMetaTextAlign) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "left":
+		fallthrough
+	case "center":
+		fallthrough
+	case "right":
+		*e = EnvelopeGetContentMetaTextAlign(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetContentMetaTextAlign: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaVerticalAlign string
+
+const (
+	EnvelopeGetContentMetaVerticalAlignTop    EnvelopeGetContentMetaVerticalAlign = "top"
+	EnvelopeGetContentMetaVerticalAlignMiddle EnvelopeGetContentMetaVerticalAlign = "middle"
+	EnvelopeGetContentMetaVerticalAlignBottom EnvelopeGetContentMetaVerticalAlign = "bottom"
+)
+
+func (e EnvelopeGetContentMetaVerticalAlign) ToPointer() *EnvelopeGetContentMetaVerticalAlign {
+	return &e
+}
+func (e *EnvelopeGetContentMetaVerticalAlign) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "top":
+		fallthrough
+	case "middle":
+		fallthrough
+	case "bottom":
+		*e = EnvelopeGetContentMetaVerticalAlign(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for EnvelopeGetContentMetaVerticalAlign: %v", v)
+	}
+}
+
+type EnvelopeGetContentMetaText struct {
+	Page          int64                                `json:"page"`
+	PositionX     float64                              `json:"positionX"`
+	PositionY     float64                              `json:"positionY"`
+	Width         float64                              `json:"width"`
+	Height        float64                              `json:"height"`
+	ZIndex        *int64                               `default:"0" json:"zIndex"`
+	Type          EnvelopeGetContentMetaTypeText       `json:"type"`
+	Text          *string                              `default:"" json:"text"`
+	TextAlign     *EnvelopeGetContentMetaTextAlign     `default:"left" json:"textAlign"`
+	VerticalAlign *EnvelopeGetContentMetaVerticalAlign `default:"middle" json:"verticalAlign"`
+	LineHeight    *float64                             `default:"1" json:"lineHeight"`
+	LetterSpacing *float64                             `default:"0" json:"letterSpacing"`
+	FontSize      *float64                             `default:"10" json:"fontSize"`
+	Color         *string                              `default:"#000000" json:"color"`
+}
+
+func (e EnvelopeGetContentMetaText) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnvelopeGetContentMetaText) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, []string{"page", "positionX", "positionY", "width", "height", "type"}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (e *EnvelopeGetContentMetaText) GetPage() int64 {
+	if e == nil {
+		return 0
+	}
+	return e.Page
+}
+
+func (e *EnvelopeGetContentMetaText) GetPositionX() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionX
+}
+
+func (e *EnvelopeGetContentMetaText) GetPositionY() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.PositionY
+}
+
+func (e *EnvelopeGetContentMetaText) GetWidth() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Width
+}
+
+func (e *EnvelopeGetContentMetaText) GetHeight() float64 {
+	if e == nil {
+		return 0.0
+	}
+	return e.Height
+}
+
+func (e *EnvelopeGetContentMetaText) GetZIndex() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ZIndex
+}
+
+func (e *EnvelopeGetContentMetaText) GetType() EnvelopeGetContentMetaTypeText {
+	if e == nil {
+		return EnvelopeGetContentMetaTypeText("")
+	}
+	return e.Type
+}
+
+func (e *EnvelopeGetContentMetaText) GetText() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Text
+}
+
+func (e *EnvelopeGetContentMetaText) GetTextAlign() *EnvelopeGetContentMetaTextAlign {
+	if e == nil {
+		return nil
+	}
+	return e.TextAlign
+}
+
+func (e *EnvelopeGetContentMetaText) GetVerticalAlign() *EnvelopeGetContentMetaVerticalAlign {
+	if e == nil {
+		return nil
+	}
+	return e.VerticalAlign
+}
+
+func (e *EnvelopeGetContentMetaText) GetLineHeight() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.LineHeight
+}
+
+func (e *EnvelopeGetContentMetaText) GetLetterSpacing() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.LetterSpacing
+}
+
+func (e *EnvelopeGetContentMetaText) GetFontSize() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.FontSize
+}
+
+func (e *EnvelopeGetContentMetaText) GetColor() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Color
+}
+
+type EnvelopeGetContentMetaUnionType string
+
+const (
+	EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaText      EnvelopeGetContentMetaUnionType = "envelope_get_contentMeta_Text"
+	EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaLine      EnvelopeGetContentMetaUnionType = "envelope_get_contentMeta_Line"
+	EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaRectangle EnvelopeGetContentMetaUnionType = "envelope_get_contentMeta_Rectangle"
+	EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaHighlight EnvelopeGetContentMetaUnionType = "envelope_get_contentMeta_Highlight"
+	EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaImage     EnvelopeGetContentMetaUnionType = "envelope_get_contentMeta_Image"
+)
+
+type EnvelopeGetContentMetaUnion struct {
+	EnvelopeGetContentMetaText      *EnvelopeGetContentMetaText      `queryParam:"inline" union:"member"`
+	EnvelopeGetContentMetaLine      *EnvelopeGetContentMetaLine      `queryParam:"inline" union:"member"`
+	EnvelopeGetContentMetaRectangle *EnvelopeGetContentMetaRectangle `queryParam:"inline" union:"member"`
+	EnvelopeGetContentMetaHighlight *EnvelopeGetContentMetaHighlight `queryParam:"inline" union:"member"`
+	EnvelopeGetContentMetaImage     *EnvelopeGetContentMetaImage     `queryParam:"inline" union:"member"`
+
+	Type EnvelopeGetContentMetaUnionType
+}
+
+func CreateEnvelopeGetContentMetaUnionEnvelopeGetContentMetaText(envelopeGetContentMetaText EnvelopeGetContentMetaText) EnvelopeGetContentMetaUnion {
+	typ := EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaText
+
+	return EnvelopeGetContentMetaUnion{
+		EnvelopeGetContentMetaText: &envelopeGetContentMetaText,
+		Type:                       typ,
+	}
+}
+
+func CreateEnvelopeGetContentMetaUnionEnvelopeGetContentMetaLine(envelopeGetContentMetaLine EnvelopeGetContentMetaLine) EnvelopeGetContentMetaUnion {
+	typ := EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaLine
+
+	return EnvelopeGetContentMetaUnion{
+		EnvelopeGetContentMetaLine: &envelopeGetContentMetaLine,
+		Type:                       typ,
+	}
+}
+
+func CreateEnvelopeGetContentMetaUnionEnvelopeGetContentMetaRectangle(envelopeGetContentMetaRectangle EnvelopeGetContentMetaRectangle) EnvelopeGetContentMetaUnion {
+	typ := EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaRectangle
+
+	return EnvelopeGetContentMetaUnion{
+		EnvelopeGetContentMetaRectangle: &envelopeGetContentMetaRectangle,
+		Type:                            typ,
+	}
+}
+
+func CreateEnvelopeGetContentMetaUnionEnvelopeGetContentMetaHighlight(envelopeGetContentMetaHighlight EnvelopeGetContentMetaHighlight) EnvelopeGetContentMetaUnion {
+	typ := EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaHighlight
+
+	return EnvelopeGetContentMetaUnion{
+		EnvelopeGetContentMetaHighlight: &envelopeGetContentMetaHighlight,
+		Type:                            typ,
+	}
+}
+
+func CreateEnvelopeGetContentMetaUnionEnvelopeGetContentMetaImage(envelopeGetContentMetaImage EnvelopeGetContentMetaImage) EnvelopeGetContentMetaUnion {
+	typ := EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaImage
+
+	return EnvelopeGetContentMetaUnion{
+		EnvelopeGetContentMetaImage: &envelopeGetContentMetaImage,
+		Type:                        typ,
+	}
+}
+
+func (u *EnvelopeGetContentMetaUnion) UnmarshalJSON(data []byte) error {
+
+	var envelopeGetContentMetaRectangle EnvelopeGetContentMetaRectangle = EnvelopeGetContentMetaRectangle{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetContentMetaRectangle, "", true, nil); err == nil {
+		u.EnvelopeGetContentMetaRectangle = &envelopeGetContentMetaRectangle
+		u.Type = EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaRectangle
+		return nil
+	}
+
+	var envelopeGetContentMetaText EnvelopeGetContentMetaText = EnvelopeGetContentMetaText{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetContentMetaText, "", true, nil); err == nil {
+		u.EnvelopeGetContentMetaText = &envelopeGetContentMetaText
+		u.Type = EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaText
+		return nil
+	}
+
+	var envelopeGetContentMetaLine EnvelopeGetContentMetaLine = EnvelopeGetContentMetaLine{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetContentMetaLine, "", true, nil); err == nil {
+		u.EnvelopeGetContentMetaLine = &envelopeGetContentMetaLine
+		u.Type = EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaLine
+		return nil
+	}
+
+	var envelopeGetContentMetaHighlight EnvelopeGetContentMetaHighlight = EnvelopeGetContentMetaHighlight{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetContentMetaHighlight, "", true, nil); err == nil {
+		u.EnvelopeGetContentMetaHighlight = &envelopeGetContentMetaHighlight
+		u.Type = EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaHighlight
+		return nil
+	}
+
+	var envelopeGetContentMetaImage EnvelopeGetContentMetaImage = EnvelopeGetContentMetaImage{}
+	if err := utils.UnmarshalJSON(data, &envelopeGetContentMetaImage, "", true, nil); err == nil {
+		u.EnvelopeGetContentMetaImage = &envelopeGetContentMetaImage
+		u.Type = EnvelopeGetContentMetaUnionTypeEnvelopeGetContentMetaImage
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnvelopeGetContentMetaUnion", string(data))
+}
+
+func (u EnvelopeGetContentMetaUnion) MarshalJSON() ([]byte, error) {
+	if u.EnvelopeGetContentMetaText != nil {
+		return utils.MarshalJSON(u.EnvelopeGetContentMetaText, "", true)
+	}
+
+	if u.EnvelopeGetContentMetaLine != nil {
+		return utils.MarshalJSON(u.EnvelopeGetContentMetaLine, "", true)
+	}
+
+	if u.EnvelopeGetContentMetaRectangle != nil {
+		return utils.MarshalJSON(u.EnvelopeGetContentMetaRectangle, "", true)
+	}
+
+	if u.EnvelopeGetContentMetaHighlight != nil {
+		return utils.MarshalJSON(u.EnvelopeGetContentMetaHighlight, "", true)
+	}
+
+	if u.EnvelopeGetContentMetaImage != nil {
+		return utils.MarshalJSON(u.EnvelopeGetContentMetaImage, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnvelopeGetContentMetaUnion: all fields are null")
+}
+
+type EnvelopeGetContent struct {
+	ID             string                      `json:"id"`
+	EnvelopeID     string                      `json:"envelopeId"`
+	EnvelopeItemID string                      `json:"envelopeItemId"`
+	ContentMeta    EnvelopeGetContentMetaUnion `json:"contentMeta"`
+	DataContentID  *string                     `json:"dataContentId"`
+}
+
+func (e *EnvelopeGetContent) GetID() string {
+	if e == nil {
+		return ""
+	}
+	return e.ID
+}
+
+func (e *EnvelopeGetContent) GetEnvelopeID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeID
+}
+
+func (e *EnvelopeGetContent) GetEnvelopeItemID() string {
+	if e == nil {
+		return ""
+	}
+	return e.EnvelopeItemID
+}
+
+func (e *EnvelopeGetContent) GetContentMeta() EnvelopeGetContentMetaUnion {
+	if e == nil {
+		return EnvelopeGetContentMetaUnion{}
+	}
+	return e.ContentMeta
+}
+
+func (e *EnvelopeGetContent) GetDataContentID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.DataContentID
+}
+
 type EnvelopeGetEnvelopeItem struct {
-	EnvelopeID string  `json:"envelopeId"`
-	ID         string  `json:"id"`
-	Title      string  `json:"title"`
-	Order      float64 `json:"order"`
+	EnvelopeID     string  `json:"envelopeId"`
+	DocumentDataID string  `json:"documentDataId"`
+	ID             string  `json:"id"`
+	Title          string  `json:"title"`
+	Order          float64 `json:"order"`
 }
 
 func (e *EnvelopeGetEnvelopeItem) GetEnvelopeID() string {
@@ -2756,6 +4358,13 @@ func (e *EnvelopeGetEnvelopeItem) GetEnvelopeID() string {
 		return ""
 	}
 	return e.EnvelopeID
+}
+
+func (e *EnvelopeGetEnvelopeItem) GetDocumentDataID() string {
+	if e == nil {
+		return ""
+	}
+	return e.DocumentDataID
 }
 
 func (e *EnvelopeGetEnvelopeItem) GetID() string {
@@ -2887,6 +4496,7 @@ type EnvelopeGetResponseBody struct {
 	DocumentMeta      EnvelopeGetDocumentMeta          `json:"documentMeta"`
 	Recipients        []EnvelopeGetRecipient           `json:"recipients"`
 	Fields            []EnvelopeGetField               `json:"fields"`
+	Contents          []EnvelopeGetContent             `json:"contents"`
 	EnvelopeItems     []EnvelopeGetEnvelopeItem        `json:"envelopeItems"`
 	DirectLink        *EnvelopeGetDirectLink           `json:"directLink"`
 	Team              EnvelopeGetTeam                  `json:"team"`
@@ -3066,6 +4676,13 @@ func (e *EnvelopeGetResponseBody) GetFields() []EnvelopeGetField {
 		return []EnvelopeGetField{}
 	}
 	return e.Fields
+}
+
+func (e *EnvelopeGetResponseBody) GetContents() []EnvelopeGetContent {
+	if e == nil {
+		return []EnvelopeGetContent{}
+	}
+	return e.Contents
 }
 
 func (e *EnvelopeGetResponseBody) GetEnvelopeItems() []EnvelopeGetEnvelopeItem {

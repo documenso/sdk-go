@@ -12,6 +12,6 @@ envelopeCreateIdentifier8 := operations.CreateEnvelopeCreateIdentifier8Str(strin
 ### 
 
 ```go
-envelopeCreateIdentifier8 := operations.CreateEnvelopeCreateIdentifier8Number(float64{/* values here */})
+envelopeCreateIdentifier8 := operations.CreateEnvelopeCreateIdentifier8Integer(int64{/* values here */})
 ```
 

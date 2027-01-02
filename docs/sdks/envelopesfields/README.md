@@ -93,7 +93,7 @@ func main() {
 
     res, err := s.Envelopes.Fields.CreateMany(ctx, operations.EnvelopeFieldCreateManyRequest{
         EnvelopeID: "<id>",
-        Data: []operations.EnvelopeFieldCreateManyDataUnion{},
+        Data: []operations.EnvelopeFieldCreateManyDataUnion1{},
     })
     if err != nil {
         log.Fatal(err)
